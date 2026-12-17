@@ -30,6 +30,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | --- | --- | --- | --- |
 | 2026-12-17 | Instinct | Added WORKLOG.md | this commit |
 | 2026-12-17 | Instinct | Added REFERENCES.md: reference links, product requirements, video and PDF rules, publish rule, fixed bugs, current state | this commit |
+| 2026-12-17 | Instinct | Rewrote REFERENCES.md: one entry per reference (type, link, where used, decisions, gaps) plus copyright note | this commit |
 
 ## Repo map
 
