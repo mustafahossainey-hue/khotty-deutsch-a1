@@ -15,7 +15,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 
 | Who | What | Since | State |
 | --- | --- | --- | --- |
-| Instinct | Arabic grammar videos (u1–u22): card timing, local build only, not published | 2026-12-17 | u1–u14 built and verified locally, u15–u22 in progress |
+| — | Nothing claimed right now | — | — |
 
 ## Done
 
@@ -23,6 +23,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | --- | --- |
 | 2026-12-17 | 44 English edition videos live with corrected card timing (`videos/en/`) |
 | 2026-12-17 | u4 Arabic lesson video rebuilt and verified (`videos/cards/u4.mp4`) |
+| 2026-12-18 | Arabic grammar videos u1–u22 built and verified locally (card timing, coverage 93–100%, no gaps over 13 s). Not published; the site still serves the old masters. |
 
 ## Changelog
 
@@ -31,6 +32,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-17 | Instinct | Added WORKLOG.md | this commit |
 | 2026-12-17 | Instinct | Added REFERENCES.md: reference links, product requirements, video and PDF rules, publish rule, fixed bugs, current state | this commit |
 | 2026-12-17 | Instinct | Rewrote REFERENCES.md: one entry per reference (type, link, where used, decisions, gaps) plus copyright note | this commit |
+| 2026-12-18 | Instinct | Finished Arabic grammar videos u1–u22 locally; moved the claim to Done | this commit |
 
 ## Repo map
 
