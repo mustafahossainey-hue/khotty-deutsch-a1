@@ -1,0 +1,44 @@
+# WORKLOG
+
+**Nothing goes live without Mostfa's explicit OK.** No publishing, no deploying, and no push that changes what visitors see, unless he approved that specific thing. Building locally is fine.
+
+This file is the shared ground truth for every assistant working on this repo. **Read it before you touch anything.**
+
+## Rules
+
+1. Read this file first. Claim what you are about to work on in **Working now**, with your name and a timestamp.
+2. Stay inside your claim. Do not edit files someone else has claimed.
+3. When you finish, move your item to **Done** with the date and what changed.
+4. Log every push in **Changelog**: date, who, what, commit.
+
+## Working now
+
+| Who | What | Since | State |
+| --- | --- | --- | --- |
+| Instinct | Arabic grammar videos (u1–u22): card timing, local build only, not published | 2026-12-17 | u1–u14 built and verified locally, u15–u22 in progress |
+
+## Done
+
+| Date | What changed |
+| --- | --- |
+| 2026-12-17 | 44 English edition videos live with corrected card timing (`videos/en/`) |
+| 2026-12-17 | u4 Arabic lesson video rebuilt and verified (`videos/cards/u4.mp4`) |
+
+## Changelog
+
+| Date | Who | What | Commit |
+| --- | --- | --- | --- |
+| 2026-12-17 | Instinct | Added WORKLOG.md | this commit |
+
+## Repo map
+
+- `index.html` — the single-page app (lessons, grammar, dialogues, video grid).
+- `audioidx.js` — index of the dialogue audio files.
+- `a/` — dialogue audio, `dlg-u<N>.mp3`.
+- `p/` — Arabic lesson PDFs, including the grammar lesson PDFs (`deutsch-a1-ar-lesson-u<N>gram.pdf`).
+- `pdfs/` — conversation PDFs, `deutsch-a1-ar-conv-u<N>.pdf`.
+- `posters/` — conversation video thumbnails, `conv-u<N>.jpg`.
+- `videos/` — conversation videos, `conv-u<N>.mp4`.
+- `videos/cards/` — Arabic lesson card videos, 22 files (`u1.mp4` … `u22.mp4`).
+- `videos/en/` — English edition, 44 files (`u<N>en.mp4`, `u<N>gramen.mp4`).
+- `videos/grammar/` — Arabic grammar card videos (`u1gram.mp4`, `u2gram.mp4`). These exist in the repo but are **not** referenced by `index.html`; the site still points at the older grammar masters.
