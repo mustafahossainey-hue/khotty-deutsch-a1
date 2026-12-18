@@ -24,6 +24,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-17 | 44 English edition videos live with corrected card timing (`videos/en/`) |
 | 2026-12-17 | u4 Arabic lesson video rebuilt and verified (`videos/cards/u4.mp4`) |
 | 2026-12-18 | Arabic grammar videos u1–u22 built and verified locally (card timing, coverage 93–100%, no gaps over 13 s). Not published; the site still serves the old masters. |
+| 2026-12-18 | Muse applied and published the new lean s0 with Mostfa's explicit approval to publish live: 7 stations (letters/spelling+email, hello/intro, numbers, money/price, time/days, dialogue alone, training alone), a per-station drill opening on its own page, fresh questions on every retry, and save-one-question-as-image. Follow-ups still open: audio clips for many new items, explanation videos for hello/money/time/dialogue/training, gateway dialogue recording, and PDF updates. Grammar-video work untouched. |
 
 ## Changelog
 
@@ -33,6 +34,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-17 | Instinct | Added REFERENCES.md: reference links, product requirements, video and PDF rules, publish rule, fixed bugs, current state | this commit |
 | 2026-12-17 | Instinct | Rewrote REFERENCES.md: one entry per reference (type, link, where used, decisions, gaps) plus copyright note | this commit |
 | 2026-12-18 | Instinct | Finished Arabic grammar videos u1–u22 locally; moved the claim to Done | this commit |
+| 2026-12-18 | Muse | Published lean s0 (7 stations, per-station drill page, changing questions, save question as image) with Mostfa's explicit live-publish approval | this commit |
 
 ## Repo map
 

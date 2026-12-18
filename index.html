@@ -316,6 +316,22 @@ table.g th,table.g td{overflow-wrap:anywhere;word-break:break-word;padding:7px 6
   font-size:14px;line-height:1.45;max-width:96%;direction:ltr;unicode-bidi:isolate}
 .capline:empty{display:none}
 
+
+/* s0 per-station drills */
+.s0drill{margin-top:14px}
+.s0drill-toggle{width:100%;min-height:52px;font-size:17px}
+.s0drill-panel[hidden]{display:none!important}
+.s0drill-close{width:100%;margin-top:14px;min-height:48px}
+.s0savebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.s0imgov{position:fixed;inset:0;z-index:999;background:rgba(10,20,17,.82);display:flex;align-items:center;justify-content:center;padding:16px}
+.s0imgcard{background:#fff;color:#1b1f1d;border-radius:18px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px;text-align:center}
+.s0imgcard img{max-width:100%;height:auto;border:1px solid #ddd;border-radius:12px}
+.s0imgcard .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.s0savebar .btn{width:auto}
+.s0ans{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--muted);font-weight:700}
+.s0saved{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.s0saved details{margin-top:8px;background:rgba(0,0,0,.02);border:1px solid var(--line);border-radius:11px;padding:9px 11px}
+.s0saved summary{cursor:pointer;font-weight:700;font-size:13px}
 </style>
 </head>
 <body>
@@ -327,9 +343,9 @@ const COURSE={starter:null,units:[]};
 
 COURSE.starter={
   id:'s0',num:'0',de:'Die Grundlagen',
-  title:{ar:'قبل ما تبدأ: الحروف والنطق',en:'Before you start: letters and sounds'},
-  sub:{ar:'من أول حرف لحد ما تقرا كلمة ألمانية وتسلّم على حد',en:'From the first letter to reading a German word and greeting someone'},
-  steps:['alphabet','sounds','numbers','dlg','vocab','ex'],
+  title:{ar:'قبل ما تبدأ: الأساسيات الخفيفة',en:'Before you start: the light basics'},
+  sub:{ar:'سبع محطات قصيرة: حروف وتهجئة، سلام وتعريف، أرقام، فلوس وسعر، ساعة وأيام، حوار، وتدريب',en:'Seven short stations: letters and spelling, greetings and intro, numbers, money and prices, time and days, dialogue, and training'},
+  steps:['letters','hello','numbers','money','time','dialogue','training'],
   alphabet:{
     title:{ar:'الأبجدية الألمانية',en:'The German alphabet'},
     intro:{ar:'٢٦ حرف زي الإنجليزي، وزيهم ٤ حروف زيادة: ä ö ü و ß. دوس على أي حرف تسمعه.',
@@ -405,8 +421,71 @@ COURSE.starter={
         ex:[{de:'LEHrer · verstehen',ar:'مدرّس · يفهم',en:'teacher · to understand'}]}
     ]
   },
+  spelling:[
+      {
+            "de": "der Buchstabe",
+            "ar": "الحرف",
+            "en": "letter of the alphabet"
+      },
+      {
+            "de": "Wie schreibt man das?",
+            "ar": "بتتكتب إزاي؟",
+            "en": "How do you write that?"
+      },
+      {
+            "de": "Buchstabieren Sie bitte Ihren Namen.",
+            "ar": "اتهجّى اسم حضرتك لو سمحت.",
+            "en": "Please spell your name."
+      },
+      {
+            "de": "die E-Mail-Adresse",
+            "ar": "عنوان الإيميل",
+            "en": "email address"
+      },
+      {
+            "de": "@ = at",
+            "ar": "علامة الإيميل: at",
+            "en": "at sign"
+      },
+      {
+            "de": "Punkt = der Punkt",
+            "ar": "النقطة في الإيميل",
+            "en": "dot"
+      },
+      {
+            "de": "Bindestrich = der Bindestrich",
+            "ar": "الشرطة -",
+            "en": "hyphen"
+      },
+      {
+            "de": "Unterstrich = der Unterstrich",
+            "ar": "الشرطة السفلية _",
+            "en": "underscore"
+      },
+      {
+            "de": "ä = a Umlaut",
+            "ar": "a عليها نقطتين",
+            "en": "a with umlaut"
+      },
+      {
+            "de": "ö = o Umlaut",
+            "ar": "o عليها نقطتين",
+            "en": "o with umlaut"
+      },
+      {
+            "de": "ü = u Umlaut",
+            "ar": "u عليها نقطتين",
+            "en": "u with umlaut"
+      },
+      {
+            "de": "ß = Eszett / scharfes S",
+            "ar": "حرف ß",
+            "en": "sharp S"
+      }
+],
   numbers:{
-    title:{ar:'الأرقام من ٠ لـ ١٠٠',en:'Numbers 0 to 100'},
+    title:{ar:'الأرقام',en:'Numbers'},
+    titleOld:{ar:'الأرقام من ٠ لـ ١٠٠',en:'Numbers 0 to 100'},
     intro:{ar:'دوس على أي رقم تسمعه. الأرقام هتحتاجها في كل حاجة: السعر، الساعة، السن، التليفون.',
       en:'Tap a number to hear it. You will need these for prices, times, age and phone numbers.'},
     items:[
@@ -422,74 +501,882 @@ COURSE.starter={
       {digits:'70',de:'siebzig',p:'zeep-tsish'},{digits:'80',de:'achtzig',p:'akht-sish'},{digits:'90',de:'neunzig',p:'noin-tsish'},
       {digits:'100',de:'hundert',p:'hun-dert'}
     ],
+    basics:[
+      {
+            "de": "hundert",
+            "ar": "مائة",
+            "en": "one hundred"
+      },
+      {
+            "de": "der Euro",
+            "ar": "اليورو",
+            "en": "euro"
+      },
+      {
+            "de": "der Cent",
+            "ar": "السنت",
+            "en": "cent"
+      },
+      {
+            "de": "das Geld",
+            "ar": "الفلوس",
+            "en": "money"
+      },
+      {
+            "de": "der Preis",
+            "ar": "السعر",
+            "en": "price"
+      },
+      {
+            "de": "kosten",
+            "ar": "يكلّف/سعره",
+            "en": "to cost"
+      },
+      {
+            "de": "Das macht drei Euro fünfzig.",
+            "ar": "الحساب تلاتة يورو وخمسين سنت.",
+            "en": "That comes to three euros fifty."
+      },
+      {
+            "de": "die Minute",
+            "ar": "الدقيقة",
+            "en": "minute"
+      },
+      {
+            "de": "die Stunde",
+            "ar": "الساعة (مدة)",
+            "en": "hour"
+      },
+      {
+            "de": "der Montag",
+            "ar": "الاثنين",
+            "en": "Monday"
+      },
+      {
+            "de": "der Dienstag",
+            "ar": "الثلاثاء",
+            "en": "Tuesday"
+      },
+      {
+            "de": "der Mittwoch",
+            "ar": "الأربعاء",
+            "en": "Wednesday"
+      },
+      {
+            "de": "der Donnerstag",
+            "ar": "الخميس",
+            "en": "Thursday"
+      },
+      {
+            "de": "der Freitag",
+            "ar": "الجمعة",
+            "en": "Friday"
+      },
+      {
+            "de": "der Samstag",
+            "ar": "السبت",
+            "en": "Saturday"
+      },
+      {
+            "de": "der Sonntag",
+            "ar": "الأحد",
+            "en": "Sunday"
+      },
+      {
+            "de": "heute",
+            "ar": "النهارده",
+            "en": "today"
+      },
+      {
+            "de": "morgen",
+            "ar": "بكرة",
+            "en": "tomorrow"
+      },
+      {
+            "de": "Wie viel Uhr ist es?",
+            "ar": "الساعة كام؟",
+            "en": "What time is it?"
+      },
+      {
+            "de": "Es ist sieben Uhr.",
+            "ar": "الساعة سبعة.",
+            "en": "It is seven o’clock."
+      },
+      {
+            "de": "Es ist halb acht.",
+            "ar": "الساعة سبعة ونص (نص قبل تمانية).",
+            "en": "It is half past seven."
+      },
+      {
+            "de": "um sieben Uhr",
+            "ar": "الساعة سبعة (ميعاد)",
+            "en": "at seven o’clock"
+      }
+],
     note:{ar:'من ٢١ لفوق بنقول الوحدات الأول وبعدها العشرات، وبينهم "und": ٢١ = ein-und-zwanzig (واحد وعشرين). و ٤٢ = zweiundvierzig.',
       en:'From 21 up, say the units first, then the tens, joined by und: 21 = ein-und-zwanzig, 42 = zweiundvierzig.'}
   },
   dlg:{
-    title:{ar:'أول حوار: التحيات',en:'First dialogue: greetings'},
+    title:{ar:'حوار البوابة',en:'Gateway dialogue'},
     lines:[
-      {who:'Anna',de:'Guten Morgen!',ar:'صباح الخير!',en:'Good morning!'},
-      {who:'Omar',de:'Guten Morgen! Wie geht es dir?',ar:'صباح الخير! إزيك؟',en:'Good morning! How are you?'},
-      {who:'Anna',de:'Mir geht es gut, danke. Und dir?',ar:'أنا كويسة، شكرًا. وانت؟',en:'I am well, thanks. And you?'},
-      {who:'Omar',de:'Auch gut. Ich heiße Omar.',ar:'كويس برضه. أنا اسمي عمر.',en:'Also good. My name is Omar.'},
-      {who:'Anna',de:'Freut mich! Ich bin Anna.',ar:'تسعدني معرفتك! أنا آنا.',en:'Nice to meet you! I am Anna.'},
-      {who:'Omar',de:'Tschüss, bis morgen!',ar:'سلام، لبكرة!',en:'Bye, see you tomorrow!'},
-      {who:'Anna',de:'Auf Wiedersehen!',ar:'مع السلامة!',en:'Goodbye!'}
-    ]
+      {
+            "who": "Anna",
+            "de": "Guten Tag! Wie heißt du?",
+            "ar": "نهارك سعيد! اسمك إيه؟",
+            "en": "Hello! What is your name?"
+      },
+      {
+            "who": "Omar",
+            "de": "Hallo! Mein Vorname ist Omar, mein Nachname ist Hassan.",
+            "ar": "أهلاً! اسمي الأول عمر واسم عيلتي حسن.",
+            "en": "Hi! My first name is Omar, my last name is Hassan."
+      },
+      {
+            "who": "Anna",
+            "de": "Wie schreibt man das?",
+            "ar": "بتتكتب إزاي؟",
+            "en": "How do you write that?"
+      },
+      {
+            "who": "Omar",
+            "de": "O-M-A-R. Ich komme aus Ägypten und spreche Arabisch. Ich spreche ein bisschen Deutsch.",
+            "ar": "O-M-A-R. أنا من مصر وبتكلم عربي، وبتكلم ألماني شوية.",
+            "en": "O-M-A-R. I come from Egypt and speak Arabic. I speak a little German."
+      },
+      {
+            "who": "Anna",
+            "de": "Wie viel Uhr ist es?",
+            "ar": "الساعة كام؟",
+            "en": "What time is it?"
+      },
+      {
+            "who": "Omar",
+            "de": "Es ist halb acht. Heute ist Montag.",
+            "ar": "الساعة سبعة ونص. النهارده الاثنين.",
+            "en": "It is half past seven. Today is Monday."
+      },
+      {
+            "who": "Omar",
+            "de": "Gern. Bis morgen!",
+            "ar": "حاضر. لبكرة!",
+            "en": "Sure. See you tomorrow!"
+      }
+]
   },
   vocab:[
-    {de:'Hallo',p:'ha-loh',ar:'أهلاً / سلام',en:'hello'},
-    {de:'Guten Morgen',p:'goo-ten mor-gen',ar:'صباح الخير',en:'good morning'},
-    {de:'Guten Tag',p:'goo-ten tahk',ar:'نهارك سعيد (تحية النهار)',en:'good day'},
-    {de:'Guten Abend',p:'goo-ten ah-bent',ar:'مساء الخير',en:'good evening'},
-    {de:'Gute Nacht',p:'goo-te nakht',ar:'تصبح على خير',en:'good night'},
-    {de:'Tschüss',p:'chuess',ar:'سلام (وداع عادي)',en:'bye'},
-    {de:'Auf Wiedersehen',p:'auf vee-der-zayn',ar:'مع السلامة',en:'goodbye (formal)'},
-    {de:'bitte',p:'bit-te',ar:'لو سمحت / العفو',en:'please / you are welcome'},
-    {de:'danke',p:'dan-ke',ar:'شكرًا',en:'thank you'},
-    {de:'Entschuldigung',p:'ent-shul-dee-goong',ar:'آسف / لو سمحت',en:'sorry / excuse me'},
-    {de:'ja',p:'yah',ar:'أيوه',en:'yes'},
-    {de:'nein',p:'nine',ar:'لأ',en:'no'},
-    {de:'Wie geht es dir?',p:'vee gayt es deer',ar:'إزيك؟',en:'how are you? (informal)'},
-    {de:'Mir geht es gut',p:'meer gayt es goot',ar:'أنا كويس',en:'I am fine'},
-    {de:'Freut mich',p:'froyt mish',ar:'تسعدني معرفتك',en:'nice to meet you'},
-    {de:'bis morgen',p:'bis mor-gen',ar:'لبكرة',en:'see you tomorrow'}
-  ],
+      {
+            "de": "Hallo",
+            "ar": "أهلاً / سلام",
+            "en": "hello",
+            "p": "ha-loh"
+      },
+      {
+            "de": "Guten Morgen",
+            "ar": "صباح الخير",
+            "en": "good morning",
+            "p": "goo-ten mor-gen"
+      },
+      {
+            "de": "Guten Tag",
+            "ar": "نهارك سعيد",
+            "en": "good day",
+            "p": "goo-ten tahk"
+      },
+      {
+            "de": "Guten Abend",
+            "ar": "مساء الخير",
+            "en": "good evening",
+            "p": "goo-ten ah-bent"
+      },
+      {
+            "de": "Tschüss",
+            "ar": "سلام",
+            "en": "bye",
+            "p": "chuess"
+      },
+      {
+            "de": "Auf Wiedersehen",
+            "ar": "مع السلامة",
+            "en": "goodbye",
+            "p": "auf vee-der-zayn"
+      },
+      {
+            "de": "bitte",
+            "ar": "لو سمحت / العفو",
+            "en": "please / you're welcome",
+            "p": "bit-te"
+      },
+      {
+            "de": "danke",
+            "ar": "شكرًا",
+            "en": "thank you",
+            "p": "dan-ke"
+      },
+      {
+            "de": "Entschuldigung",
+            "ar": "آسف / لو سمحت",
+            "en": "sorry / excuse me",
+            "p": "ent-shul-dee-goong"
+      },
+      {
+            "de": "ja",
+            "ar": "أيوه",
+            "en": "yes",
+            "p": "yah"
+      },
+      {
+            "de": "nein",
+            "ar": "لأ",
+            "en": "no",
+            "p": "nine"
+      },
+      {
+            "de": "Wie geht es dir?",
+            "ar": "إزيك؟",
+            "en": "how are you?",
+            "p": "vee gayt es deer"
+      },
+      {
+            "de": "Mir geht es gut",
+            "ar": "أنا كويس",
+            "en": "I am fine",
+            "p": "meer gayt es goot"
+      },
+      {
+            "de": "Freut mich",
+            "ar": "تسعدني معرفتك",
+            "en": "nice to meet you",
+            "p": "froyt mish"
+      },
+      {
+            "de": "Herr",
+            "ar": "السيد",
+            "en": "Mr"
+      },
+      {
+            "de": "Frau",
+            "ar": "السيدة",
+            "en": "Ms/Mrs"
+      },
+      {
+            "de": "der Vorname",
+            "ar": "الاسم الأول",
+            "en": "first name",
+            "pl": "die Vornamen"
+      },
+      {
+            "de": "der Nachname",
+            "ar": "اسم العيلة",
+            "en": "last name",
+            "pl": "die Nachnamen"
+      },
+      {
+            "de": "der Name",
+            "ar": "الاسم",
+            "en": "name",
+            "pl": "die Namen"
+      },
+      {
+            "de": "Mein Vorname ist Omar.",
+            "ar": "اسمي الأول عمر.",
+            "en": "My first name is Omar."
+      },
+      {
+            "de": "Mein Nachname ist Hassan.",
+            "ar": "اسم عيلتي حسن.",
+            "en": "My last name is Hassan."
+      },
+      {
+            "de": "Ich wohne in Kairo.",
+            "ar": "أنا ساكن في القاهرة.",
+            "en": "I live in Cairo."
+      },
+      {
+            "de": "Meine Telefonnummer ist …",
+            "ar": "رقم تليفوني هو …",
+            "en": "My phone number is …"
+      },
+      {
+            "de": "Ägypten",
+            "ar": "مصر",
+            "en": "Egypt"
+      },
+      {
+            "de": "Deutschland",
+            "ar": "ألمانيا",
+            "en": "Germany"
+      },
+      {
+            "de": "Arabisch",
+            "ar": "العربي",
+            "en": "Arabic"
+      },
+      {
+            "de": "Deutsch",
+            "ar": "الألماني",
+            "en": "German"
+      },
+      {
+            "de": "Ich komme aus Ägypten und spreche Arabisch.",
+            "ar": "أنا من مصر وبتكلم عربي.",
+            "en": "I come from Egypt and speak Arabic."
+      },
+      {
+            "de": "Ich spreche ein bisschen Deutsch.",
+            "ar": "أنا بتكلم ألماني شوية.",
+            "en": "I speak a little German."
+      }
+],
   ex:[
-    {type:'mc',q:{ar:'إيه معنى "Guten Abend"؟',en:'What does "Guten Abend" mean?'},de:'Guten Abend',
-      options:[{t:'صباح الخير',ok:false,why:{ar:'دي Guten Morgen.',en:'That is Guten Morgen.'}},
-        {t:'مساء الخير',ok:true},{t:'تصبح على خير',ok:false,why:{ar:'دي Gute Nacht، بتتقال قبل النوم.',en:'That is Gute Nacht, said before sleeping.'}}],
-      why:{ar:'Guten Abend بتتقال من بعد العصر.',en:'Guten Abend is used from late afternoon.'}},
-    {type:'listen',q:{ar:'اسمع واختار اللي سمعته',en:'Listen and choose what you heard'},audio:'Guten Morgen',
-      options:[{t:'Guten Morgen',ok:true},{t:'Guten Abend',ok:false,why:{ar:'دي مساء الخير.',en:'That is good evening.'}},
-        {t:'Gute Nacht',ok:false,why:{ar:'دي تصبح على خير.',en:'That is good night.'}}],
-      why:{ar:'Morgen = الصبح.',en:'Morgen = morning.'}},
-    {type:'mc',q:{ar:'إزاي بتتنطق "ei" في nein؟',en:'How is "ei" pronounced in nein?'},de:'nein',
-      options:[{t:'زي "إي" طويلة',ok:false,why:{ar:'دي قاعدة ie، زي sie.',en:'That is the ie rule, as in sie.'}},
-        {t:'زي "آي"',ok:true},{t:'زي "أوي"',ok:false,why:{ar:'دي قاعدة eu، زي neu.',en:'That is eu, as in neu.'}}],
-      why:{ar:'ei = آي، و ie = إيي طويلة.',en:'ei = eye, ie = long ee.'}},
-    {type:'mc',q:{ar:'أنهي كلمة فيها صوت "ش"؟',en:'Which word contains the "sh" sound?'},de:'',
-      options:[{t:'Schule',ok:true},{t:'Sonne',ok:false,why:{ar:'Sonne فيها s = ز.',en:'Sonne starts with z.'}},
-        {t:'sechs',ok:false,why:{ar:'sechs فيها s = ز برضه.',en:'sechs starts with z too.'}}],
-      why:{ar:'sch = ش دايمًا.',en:'sch is always sh.'}},
-    {type:'fill',q:{ar:'كمّل التحية الصباحية',en:'Complete the morning greeting'},de:'Guten ___!',
-      answers:['Morgen','morgen'],show:'Guten Morgen!',hint:{ar:'يعني "الصبح".',en:'It means morning.'},
-      why:{ar:'Guten Morgen = صباح الخير.',en:'Guten Morgen = good morning.'}},
-    {type:'fill',q:{ar:'اكتب الرقم ٣ بالحروف',en:'Write the number 3 in words'},de:'___',answers:['drei'],
-      show:'drei',why:{ar:'drei = ٣.',en:'drei = three.'}},
-    {type:'order',q:{ar:'رتّب: إزيك؟',en:'Put in order: how are you?'},words:['geht','Wie','es','dir?'],
-      solution:['Wie','geht','es','dir?'],why:{ar:'السؤال بـ Wie بيبدأ بـ Wie، والفعل بعدها على طول.',en:'A Wie-question starts with Wie, then the verb.'}},
-    {type:'mc',q:{ar:'إزاي بتتنطق z في Zeit؟',en:'How is z pronounced in Zeit?'},de:'Zeit',
-      options:[{t:'تس',ok:true},{t:'ز',ok:false,why:{ar:'ز دي بتبقى s في أول الكلمة، زي Sonne.',en:'z as in zoo is s at the start, as in Sonne.'}},
-        {t:'ك',ok:false,why:{ar:'ك دي k أو ch.',en:'That would be k or ch.'}}],
-      why:{ar:'z = تس دايمًا.',en:'z is always ts.'}},
-    {type:'fill',q:{ar:'كمّل: شكرًا',en:'Complete: thank you'},de:'___ schön!',answers:['Danke','danke'],show:'Danke schön!',
-      why:{ar:'Danke schön = شكرًا جزيلًا.',en:'Danke schön = thank you very much.'}},
-    {type:'mc',q:{ar:'واحد بيقولك "Wie geht es dir؟" ترد بإيه؟',en:'Someone asks "Wie geht es dir?" What do you answer?'},de:'',
-      options:[{t:'Mir geht es gut, danke.',ok:true},{t:'Guten Morgen.',ok:false,why:{ar:'دي تحية، مش رد على السؤال.',en:'That is a greeting, not an answer.'}},
-        {t:'Auf Wiedersehen.',ok:false,why:{ar:'دي وداع.',en:'That is goodbye.'}}],
-      why:{ar:'Mir geht es gut = أنا كويس.',en:'Mir geht es gut = I am fine.'}}
-  ]
+      {
+            "type": "listen",
+            "q": {
+                  "ar": "اسمع واختار الاسم اللي اتهجّى",
+                  "en": "Listen and choose the spelled name"
+            },
+            "audio": "O-M-A-R",
+            "options": [
+                  {
+                        "t": "Omar",
+                        "ok": true
+                  },
+                  {
+                        "t": "Omer",
+                        "ok": false
+                  },
+                  {
+                        "t": "Amar",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "الحروف O-M-A-R تعمل Omar.",
+                  "en": "O-M-A-R spells Omar."
+            }
+      },
+      {
+            "type": "fill",
+            "q": {
+                  "ar": "كمّل: اسمي الأول عمر",
+                  "en": "Complete: My first name is Omar"
+            },
+            "de": "Mein ___ ist Omar.",
+            "answers": [
+                  "Vorname"
+            ],
+            "show": "Mein Vorname ist Omar.",
+            "why": {
+                  "ar": "Vorname هو الاسم الأول.",
+                  "en": "Vorname is the first name."
+            }
+      },
+      {
+            "type": "trans",
+            "q": {
+                  "ar": "ترجم: أنا من مصر",
+                  "en": "Translate: I come from Egypt"
+            },
+            "de": "",
+            "answers": [
+                  "Ich komme aus Ägypten"
+            ],
+            "show": "Ich komme aus Ägypten.",
+            "why": {
+                  "ar": "kommen aus + بلد.",
+                  "en": "kommen aus + country."
+            }
+      },
+      {
+            "type": "order",
+            "q": {
+                  "ar": "رتّب: اتهجّى اسمك لو سمحت",
+                  "en": "Put in order: Please spell your name"
+            },
+            "words": [
+                  "bitte",
+                  "Buchstabieren",
+                  "Ihren",
+                  "Sie",
+                  "Namen."
+            ],
+            "solution": [
+                  "Buchstabieren",
+                  "Sie",
+                  "bitte",
+                  "Ihren",
+                  "Namen."
+            ],
+            "why": {
+                  "ar": "الأمر المؤدب بيبدأ بالفعل وبعده Sie.",
+                  "en": "The polite command starts with the verb, then Sie."
+            }
+      },
+      {
+            "type": "dict",
+            "q": {
+                  "ar": "اسمع واكتب رقم التليفون بالأرقام",
+                  "en": "Listen and write the phone number in digits"
+            },
+            "de": "",
+            "answers": [
+                  "0176123456",
+                  "0176 123456"
+            ],
+            "show": "0176 123456",
+            "why": {
+                  "ar": "الأرقام في التليفون بتتقال رقم رقم غالبًا.",
+                  "en": "Phone numbers are usually said digit by digit."
+            },
+            "audio": "null eins sieben sechs, eins zwei drei vier fünf sechs"
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "واحد مش عارف يكتب اسمك. تقوله إيه؟",
+                  "en": "Someone cannot write your name. What do you say?"
+            },
+            "de": "",
+            "options": [
+                  {
+                        "t": "Ich buchstabiere: O-M-A-R.",
+                        "ok": true
+                  },
+                  {
+                        "t": "Guten Abend.",
+                        "ok": false
+                  },
+                  {
+                        "t": "Auf Wiedersehen.",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "buchstabieren يعني يتهجّى.",
+                  "en": "buchstabieren means to spell."
+            }
+      },
+      {
+            "type": "listen",
+            "q": {
+                  "ar": "اسمع السعر واختاره",
+                  "en": "Listen to the price and choose it"
+            },
+            "audio": "Das macht drei Euro fünfzig.",
+            "options": [
+                  {
+                        "t": "3,50 €",
+                        "ok": true
+                  },
+                  {
+                        "t": "3,15 €",
+                        "ok": false
+                  },
+                  {
+                        "t": "5,30 €",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "drei Euro fünfzig = 3,50 €.",
+                  "en": "drei Euro fünfzig = €3.50."
+            }
+      },
+      {
+            "type": "trans",
+            "q": {
+                  "ar": "ترجم: ده بـ٥ يورو",
+                  "en": "Translate: That costs five euros"
+            },
+            "de": "",
+            "answers": [
+                  "Das kostet fünf Euro"
+            ],
+            "show": "Das kostet fünf Euro.",
+            "why": {
+                  "ar": "kosten + السعر.",
+                  "en": "kosten + price."
+            }
+      },
+      {
+            "type": "dict",
+            "q": {
+                  "ar": "اسمع واكتب السعر بالأرقام",
+                  "en": "Listen and write the price in digits"
+            },
+            "de": "",
+            "answers": [
+                  "12,99",
+                  "12.99",
+                  "12,99 €"
+            ],
+            "show": "12,99 €",
+            "why": {
+                  "ar": "zwölf Euro neunundneunzig.",
+                  "en": "zwölf Euro neunundneunzig."
+            },
+            "audio": "zwölf Euro neunundneunzig"
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "عايز تسأل عن السعر. تقول إيه؟",
+                  "en": "You want to ask the price. What do you say?"
+            },
+            "de": "",
+            "options": [
+                  {
+                        "t": "Was kostet das?",
+                        "ok": true
+                  },
+                  {
+                        "t": "Wie viel Uhr ist es?",
+                        "ok": false,
+                        "why": {
+                              "ar": "دي الساعة كام.",
+                              "en": "That asks the time."
+                        }
+                  },
+                  {
+                        "t": "Wo ist die Kasse?",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "Was kostet das? = ده بكام؟",
+                  "en": "Was kostet das? = How much is that?"
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "إيه اليوم اللي بعد Freitag؟",
+                  "en": "Which day comes after Friday?"
+            },
+            "de": "Freitag → ?",
+            "options": [
+                  {
+                        "t": "Samstag",
+                        "ok": true
+                  },
+                  {
+                        "t": "Sonntag",
+                        "ok": false,
+                        "why": {
+                              "ar": "Sonntag بعد Samstag.",
+                              "en": "Sonntag comes after Samstag."
+                        }
+                  },
+                  {
+                        "t": "Donnerstag",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "Freitag، Samstag، Sonntag.",
+                  "en": "Friday, Saturday, Sunday."
+            }
+      },
+      {
+            "type": "listen",
+            "q": {
+                  "ar": "اسمع واختار الميعاد",
+                  "en": "Listen and choose the appointment"
+            },
+            "audio": "Der Kurs ist am Montag um neun Uhr.",
+            "options": [
+                  {
+                        "t": "Montag, 9:00",
+                        "ok": true
+                  },
+                  {
+                        "t": "Montag, 19:00",
+                        "ok": false
+                  },
+                  {
+                        "t": "Dienstag, 9:00",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "am Montag um neun Uhr.",
+                  "en": "on Monday at nine."
+            }
+      },
+      {
+            "type": "order",
+            "q": {
+                  "ar": "رتّب: الساعة سبعة وربع",
+                  "en": "Put in order: It is quarter past seven"
+            },
+            "words": [
+                  "sieben.",
+                  "Viertel",
+                  "Es",
+                  "nach",
+                  "ist"
+            ],
+            "solution": [
+                  "Es",
+                  "ist",
+                  "Viertel",
+                  "nach",
+                  "sieben."
+            ],
+            "why": {
+                  "ar": "Viertel nach sieben = سبعة وربع.",
+                  "en": "Viertel nach sieben = quarter past seven."
+            }
+      },
+      {
+            "type": "tf",
+            "q": {
+                  "ar": "صح ولا غلط؟",
+                  "en": "True or false?"
+            },
+            "de": "Halb acht ist 8:30.",
+            "options": [
+                  {
+                        "t": "Wahr",
+                        "ok": false
+                  },
+                  {
+                        "t": "Falsch",
+                        "ok": true
+                  }
+            ],
+            "why": {
+                  "ar": "غلط: halb acht = 7:30، نص ساعة قبل تمانية.",
+                  "en": "False: halb acht = 7:30, half an hour before eight."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "عايز تسأل الساعة كام. تقول إيه؟",
+                  "en": "You want to ask the time. What do you say?"
+            },
+            "de": "",
+            "options": [
+                  {
+                        "t": "Wie viel Uhr ist es?",
+                        "ok": true
+                  },
+                  {
+                        "t": "Wie alt bist du?",
+                        "ok": false
+                  },
+                  {
+                        "t": "Wann ist dein Geburtstag?",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "Wie viel Uhr ist es? = الساعة كام؟",
+                  "en": "Wie viel Uhr ist es? = What time is it?"
+            }
+      },
+      {
+            "type": "fill",
+            "q": {
+                  "ar": "كمّل: أنا من مصر وبتكلم عربي",
+                  "en": "Complete: I come from Egypt and speak Arabic"
+            },
+            "de": "Ich komme aus ___ und spreche Arabisch.",
+            "answers": [
+                  "Ägypten"
+            ],
+            "show": "Ich komme aus Ägypten und spreche Arabisch.",
+            "why": {
+                  "ar": "البلد Ägypten واللغة Arabisch.",
+                  "en": "Country Ägypten, language Arabisch."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "واحد سألك بتتكلم لغات إيه. ترد؟",
+                  "en": "Someone asks which languages you speak. You answer:"
+            },
+            "de": "",
+            "options": [
+                  {
+                        "t": "Ich spreche Arabisch und ein bisschen Deutsch.",
+                        "ok": true
+                  },
+                  {
+                        "t": "Ich wohne in Kairo.",
+                        "ok": false
+                  },
+                  {
+                        "t": "Ich bin müde.",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "sprechen + لغة.",
+                  "en": "sprechen + language."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "حرف ß بيتهجّى إزاي؟",
+                  "en": "How is ß spelled?"
+            },
+            "de": "ß",
+            "options": [
+                  {
+                        "t": "Eszett",
+                        "ok": true
+                  },
+                  {
+                        "t": "Bindestrich",
+                        "ok": false
+                  },
+                  {
+                        "t": "Punkt",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "ß = Eszett / scharfes S.",
+                  "en": "ß = Eszett."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "إيميل فيه @ بتتقال إيه؟",
+                  "en": "How do you say @ in an email?"
+            },
+            "de": "@",
+            "options": [
+                  {
+                        "t": "at",
+                        "ok": true
+                  },
+                  {
+                        "t": "Punkt",
+                        "ok": false
+                  },
+                  {
+                        "t": "Unterstrich",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "@ = at، والنقطة Punkt.",
+                  "en": "@ = at."
+            }
+      },
+      {
+            "type": "fill",
+            "q": {
+                  "ar": "كمّل التحية: صباح الخير",
+                  "en": "Complete: good morning"
+            },
+            "de": "Guten ___!",
+            "answers": [
+                  "Morgen"
+            ],
+            "show": "Guten Morgen!",
+            "why": {
+                  "ar": "Guten Morgen = صباح الخير.",
+                  "en": "Guten Morgen = good morning."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "21 بالألماني؟",
+                  "en": "21 in German?"
+            },
+            "de": "21",
+            "options": [
+                  {
+                        "t": "einundzwanzig",
+                        "ok": true
+                  },
+                  {
+                        "t": "zwanzigeins",
+                        "ok": false
+                  },
+                  {
+                        "t": "einsundzwanzig",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "الآحاد الأول: ein-und-zwanzig.",
+                  "en": "Ones first."
+            }
+      },
+      {
+            "type": "order",
+            "q": {
+                  "ar": "رتّب التعريف بنفسك",
+                  "en": "Order the introduction"
+            },
+            "words": [
+                  "aus",
+                  "Ich",
+                  "Ägypten.",
+                  "komme"
+            ],
+            "solution": [
+                  "Ich",
+                  "komme",
+                  "aus",
+                  "Ägypten."
+            ],
+            "why": {
+                  "ar": "Ich komme aus + بلد.",
+                  "en": "Ich komme aus + country."
+            }
+      },
+      {
+            "type": "mc",
+            "q": {
+                  "ar": "halb acht يعني الساعة كام؟",
+                  "en": "halb acht is what time?"
+            },
+            "de": "halb acht",
+            "options": [
+                  {
+                        "t": "7:30",
+                        "ok": true
+                  },
+                  {
+                        "t": "8:30",
+                        "ok": false
+                  },
+                  {
+                        "t": "7:15",
+                        "ok": false
+                  }
+            ],
+            "why": {
+                  "ar": "نص ساعة قبل تمانية = 7:30.",
+                  "en": "Half before eight = 7:30."
+            }
+      },
+      {
+            "type": "fill",
+            "q": {
+                  "ar": "كمّل: النهارده الاثنين، بكرة ___",
+                  "en": "Today is Monday, tomorrow is ___"
+            },
+            "de": "Heute ist Montag, morgen ist ___.",
+            "answers": [
+                  "Dienstag"
+            ],
+            "show": "Heute ist Montag, morgen ist Dienstag.",
+            "why": {
+                  "ar": "بعد Montag ييجي Dienstag.",
+                  "en": "Tuesday follows Monday."
+            }
+      }
+]
 };
 
 
@@ -12508,8 +13395,19 @@ window.WORDCLIP={"guten-morgen-wie-geht-es-dir": "guten-morgen-omar-wie-geht-es-
 
 /* ---------- state ---------- */
 const KEY='deutsch-a1-v1';
-const DEF={lang:'ar',done:{},scores:{},srs:{},art:{},voiceSeen:false,lis:{},unlockAll:false,xp:0,xpToday:0,week:{},goal:30,badges:{},ch:{},gk:'',freeze:0,sound:true,fx:true,streak:{last:'',n:0},lastUnit:'s0',voiceWarn:false};
+const DEF={lang:'ar',done:{},scores:{},srs:{},art:{},voiceSeen:false,lis:{},unlockAll:false,xp:0,xpToday:0,week:{},goal:30,badges:{},ch:{},gk:'',freeze:0,sound:true,fx:true,streak:{last:'',n:0},lastUnit:'s0',voiceWarn:false,s0v:0,s0saved:[],s0last:{}};
 let S=load();
+/* s0 light (7 stations): carry old step progress into the new station keys.
+   alphabet/sounds -> letters, vocab -> hello, dlg -> dialogue, ex -> training.
+   A completed combined 'gate' station grants both dialogue and training.
+   The old combined numbers station (numbers + money + time) grants all three
+   split stations, once only: the s0v marker stops a later numbers completion
+   from granting money/time to a learner who has not done them. */
+(function migrateS0(){try{S.done=S.done||{};const m={letters:['alphabet','sounds'],hello:['vocab'],dialogue:['dlg','gate'],training:['ex','gate']};
+  Object.keys(m).forEach(k=>{if(!S.done['s0:'+k]&&m[k].some(o=>S.done['s0:'+o]))S.done['s0:'+k]=Math.max.apply(null,m[k].map(o=>S.done['s0:'+o]||0));});
+  if(!S.s0v){if(S.done['s0:numbers']){['money','time'].forEach(k=>{if(!S.done['s0:'+k])S.done['s0:'+k]=S.done['s0:numbers'];});}
+    S.s0v=7;save();}
+}catch(e){}})();
 function load(){try{const r=JSON.parse(localStorage.getItem(KEY));return Object.assign({},DEF,r||{});}catch(e){return Object.assign({},DEF);}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function touchDay(){const d=new Date();const k=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
@@ -12535,7 +13433,7 @@ const UI={
   due:'كلمة مستنية المراجعة', dueNone:'مفيش كلمات مستنية', reviewNow:'راجع دلوقتي',
   streak:'يوم متواصل', words:'كلمة', done:'مكتمل',
   lesson:'الدرس', vocab:'الكلمات', gram:'القواعد', ex:'التدريبات',
-  dlg:'الحوار', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'الأرقام',
+  dlg:'الحوار', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · الحوار', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
   step1:'حوار قصير', step2:'كلمات بنطقها', step3:'القواعد في صفحة', step4:'تدريبات بتصحح نفسها',
   play:'اسمع', slow:'بالراحة', playAll:'شغّل الحوار كله',
   plural:'الجمع', meaning:'المعنى',
@@ -12585,7 +13483,7 @@ const EN={
   due:'words due for review', dueNone:'Nothing due', reviewNow:'Review now',
   streak:'day streak', words:'words', done:'done',
   lesson:'Dialogue', vocab:'Vocabulary', gram:'Grammar', ex:'Exercises',
-  dlg:'Dialogue', alphabet:'Alphabet', sounds:'Reading rules', numbers:'Numbers',
+  dlg:'Dialogue', alphabet:'Alphabet', sounds:'Reading rules', numbers:'3 · Numbers', money:'4 · Money and prices', time:'5 · Time and days', letters:'1 · Letters, sounds and spelling', hello:'2 · Greetings and simple intro', gate:'6 · Gateway dialogue and check', dialogue:'6 · Dialogue', training:'7 · Training and check', lettersSub:'Letters, sound patterns, spelling your name and email', helloSub:'Greetings and a simple self-introduction', numbersSub:'Numbers 0–100, the 21–99 rule and hundert', moneySub:'Euros, cents, prices and simple payment', timeSub:'Weekdays, telling the time and halb', gateSub:'A dialogue that combines it all, then a light check', dialogueSub:'A dialogue that combines it all, on its own', trainingSub:'24 exercises with instant marking, on their own',
   step1:'Short dialogue', step2:'Words with pronunciation', step3:'Grammar on one page', step4:'Exercises that mark themselves',
   play:'Listen', slow:'Slowly', playAll:'Play the whole dialogue',
   plural:'plural', meaning:'meaning',
@@ -12776,11 +13674,12 @@ function markDone(uid,k){
 /* one canonical step order for every lesson: words, listen, grammar, dialogue, drills.
    the starter unit keeps its own order (alphabet, sounds, numbers first). */
 const STEP_ORDER=['dlg','vocab','lis','gram','ex'];
-const STEP_ORDER_S0=['dlg','vocab','alphabet','sounds','numbers','ex'];
+const STEP_ORDER_S0=['letters','hello','numbers','money','time','dialogue','training'];
 function unitSteps(u){const st=(u.steps||['dlg','vocab','gram','ex']).filter(k=>k!=='lis');
-  const starter=st.indexOf('alphabet')>=0||st.indexOf('sounds')>=0||st.indexOf('numbers')>=0;
+  const starter=u.id==='s0'||st.indexOf('letters')>=0;
   const ord=starter?STEP_ORDER_S0:STEP_ORDER;
   return st.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});}
+function stepName(k){const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),gate:t('gate'),conv:(S.lang==='en'?'Conversation':'المحادثة')};return names[k]||k;}
 function unitProgress(u){const st=unitSteps(u);const n=st.filter(k=>isDone(u.id,k)).length;return {n,total:st.length,pct:Math.round(100*n/st.length)};}
 function totalProgress(){const us=COURSE.units;let n=0,tot=0;us.forEach(u=>{const p=unitProgress(u);n+=p.n;tot+=p.total;});
   const s=unitProgress(COURSE.starter);n+=s.n;tot+=s.total;return {n,tot,pct:Math.round(100*n/tot)};}
@@ -12800,6 +13699,7 @@ function go(hash){location.hash=hash;}
 function parseHash(){const h=location.hash.replace(/^#\/?/,'');const p=h.split('/').filter(Boolean);
   if(!p.length)return {name:'home'};
   if(p[0]==='unit')return {name:'unit',id:p[1],step:p[2]||null};
+  if(p[0]==='drill')return {name:'drill',station:p[1]||'letters'};
   if(p[0]==='review')return {name:'review'};
   if(p[0]==='dict')return {name:'dict'};
   if(p[0]==='settings')return {name:'settings'};
@@ -12814,7 +13714,7 @@ function parseHash(){const h=location.hash.replace(/^#\/?/,'');const p=h.split('
   return {name:'home'};
 }
 function render(){ROUTE=parseHash();const app=document.getElementById('app');
-  const v={home:viewHome,unit:viewUnit,review:viewReview,dict:viewDict,settings:viewSettings,articles:viewArticles,placement:viewPlacement,progress:viewProgress,challenge:viewChallenge,exam:viewExam,sentences:viewSentences,voice:viewVoice,videos:viewVideos}[ROUTE.name]||viewHome;
+  const v={home:viewHome,unit:viewUnit,drill:viewS0DrillPage,review:viewReview,dict:viewDict,settings:viewSettings,articles:viewArticles,placement:viewPlacement,progress:viewProgress,challenge:viewChallenge,exam:viewExam,sentences:viewSentences,voice:viewVoice,videos:viewVideos}[ROUTE.name]||viewHome;
   app.innerHTML=topBar()+v()+navBar();
   window.scrollTo(0,0);
   if(typeof vidHydrate==='function')setTimeout(vidHydrate,0);
@@ -12887,7 +13787,7 @@ function viewHome(){
     <div class="row between" style="margin-bottom:6px"><b>${esc(L(s.title))}</b><span class="pill ${sp.pct===100?'on':''}">${sp.pct}%</span></div>
     <div class="small muted" style="margin-bottom:10px">${esc(L(s.sub))}</div>
     <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${(s.vocab||[]).length?`<span class="pill">${(s.vocab||[]).length} ${esc(t('words'))}</span>`:''}
-      <span class="pill">${esc(t('alphabet'))}</span><span class="pill">${esc(t('sounds'))}</span><span class="pill">${esc(t('numbers'))}</span></div>
+      <span class="pill">${esc(t('letters'))}</span><span class="pill">${esc(t('hello'))}</span><span class="pill">${esc(t('numbers'))}</span><span class="pill">${esc(t('dialogue'))}</span><span class="pill">${esc(t('training'))}</span></div>
     <button class="btn" onclick="go('#/unit/${s.id}')">${esc(t('continueT'))}</button>
   </div>
   <div class="sec-title">${esc(t('units'))} · ${esc(t('unitsSub'))}</div>
@@ -12897,7 +13797,7 @@ function viewHome(){
 
 /* ---------- unit overview ---------- */
 const STEP_META={dlg:[icon('chat',20),'step1'],vocab:[icon('cards',20),'step2'],gram:[icon('abc',20),'step3'],ex:[icon('pencil',20),'step4'],
-  alphabet:[icon('abc',20),'alphabet'],sounds:[icon('speaker',20),'sounds'],numbers:[icon('hash',20),'numbers'],
+  alphabet:[icon('abc',20),'alphabet'],sounds:[icon('speaker',20),'sounds'],numbers:[icon('hash',20),'numbersSub'],money:[icon('cards',20),'moneySub'],time:[icon('speaker',20),'timeSub'],letters:[icon('abc',20),'lettersSub'],hello:[icon('chat',20),'helloSub'],dialogue:[icon('chat',20),'dialogueSub'],training:[icon('pencil',20),'trainingSub'],gate:[icon('pencil',20),'gateSub'],
   conv:[icon('play',20),'convdesc']};
 function viewUnit(){
   const u=unitById(ROUTE.id);if(!u)return '<div class="card">Not found</div>';
@@ -12909,9 +13809,8 @@ function viewUnit(){
   const disp=unitSteps(u).slice();const gAt=disp.indexOf('gram');
   if(typeof CONV!=='undefined'&&CONV[u.id])disp.splice(gAt>=0?gAt+1:disp.length,0,'conv');
   const steps=disp.map(k=>{const m=STEP_META[k]||['•',''];const d=isDone(u.id,k);
-    const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),conv:(S.lang==='en'?'Conversation':'المحادثة')};
     return `<button class="step ${d?'done':''}" onclick="go('#/unit/${u.id}/${k}')">
-      <div class="ic">${m[0]}</div><div class="txt"><b>${esc(names[k]||k)}</b><span>${esc(k==='conv'?(S.lang==='en'?'Timed video, transcript and translation':'فيديو بترجمة ونص متزامن'):(t(m[1])||''))}</span></div>
+      <div class="ic">${m[0]}</div><div class="txt"><b>${esc(stepName(k))}</b><span>${esc(k==='conv'?(S.lang==='en'?'Timed video, transcript and translation':'فيديو بترجمة ونص متزامن'):(t(m[1])||''))}</span></div>
       <div class="go">${d?'✓':'›'}</div></button>`;}).join('');
   return `<div class="top row" style="position:static;background:none;padding-inline:0">
       <button class="icobtn" onclick="go('#/')">${S.lang==='ar'?'→':'←'}</button>
@@ -12936,12 +13835,23 @@ function stepHeader(u,title,stepKey){return `<div class="top row" style="positio
   <button class="icobtn" onclick="openPdf('${pdfKey(u.id,stepKey)}')" title="${esc(t('pdf'))}" aria-label="${esc(t('pdf'))}">${icon('book',19)}</button></div><div class="spacer"></div>`;}
 function pdfKey(uid,step){
   if(uid!=='s0')return uid;
-  if(step==='alphabet')return 's0a';
-  if(step==='sounds')return 's0b';
-  return 's0c';
+  if(step==='letters'||step==='alphabet')return 's0a';
+  if(step==='numbers')return 's0c';
+  return 's0a';
 }
 function renderStep(u,k){
-  const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),conv:(S.lang==='en'?'Conversation':'المحادثة')};
+  const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),gate:t('gate'),conv:(S.lang==='en'?'Conversation':'المحادثة')};
+  if(u.id==='s0'&&(k==='alphabet'||k==='sounds'))k='letters';
+  if(u.id==='s0'&&k==='vocab')k='hello';
+  if(u.id==='s0'&&k==='dlg')k='dialogue';
+  if(u.id==='s0'&&k==='ex')k='training';
+  if(u.id==='s0'&&k==='gate')k='dialogue';
+  if(k==='letters')return stepHeader(u,names.letters,'letters')+stepLetters(u);
+  if(k==='hello')return stepHeader(u,names.hello,'hello')+stepVocab(u,'hello');
+  if(k==='money')return stepHeader(u,names.money,'money')+stepMoney(u);
+  if(k==='time')return stepHeader(u,names.time,'time')+stepTime(u);
+  if(k==='dialogue')return stepHeader(u,names.dialogue,'dialogue')+stepDlg(u);
+  if(k==='training')return stepHeader(u,names.training,'training')+stepTraining(u);
   if(k==='conv')return stepHeader(u,names.conv,'conv')+convBlock(u);
   if(k==='dlg')return stepHeader(u,names.dlg,'dlg')+stepDlg(u);
   if(k==='vocab')return stepHeader(u,names.vocab,'vocab')+stepVocab(u);
@@ -12958,13 +13868,27 @@ function finishBar(u,k,label){return `<div class="spacer"></div><button class="b
 
 /* ---------- video player (urls come from window.VIDEO_BASE) ---------- */
 function videoFile(kind,uid){return kind==='gram'?('deutsch-a1-grammar-'+uid+'.mp4'):('deutsch-a1-video-'+uid+'.mp4');}
-function videoBlock(kind,u){
+function videoPlaceholder(station){
+  const titles={hello:{ar:'سلام وتعريف بسيط',en:'Greetings and simple intro'},money:{ar:'الفلوس والسعر',en:'Money and prices'},time:{ar:'الساعة والأيام',en:'Time and days'},
+    dialogue:{ar:'الحوار',en:'Dialogue'},training:{ar:'التدريب والاختبار',en:'Training and check'}};
+  const title=titles[station]?L(titles[station]):station;
+  return `<div class="card vidcard">
+    <div class="row between" style="align-items:center;margin-bottom:8px">
+      <b style="font-size:14px">${S.lang==='ar'?'فيديو الشرح':'Explanation video'}</b>
+      <span class="tiny muted">${esc(title)}</span></div>
+    <div class="vidwrap"><div class="vidnote" style="display:flex">
+      <span style="color:var(--muted)">${icon('play',34)}</span>
+      <b>${S.lang==='ar'?'فيديو الشرح قيد الإعداد':'Explanation video in preparation'}</b>
+      <span class="tiny muted">${S.lang==='ar'?'لسه ما اتسجلش فيديو للمحطة دي. كمّل الدرس عادي من البطاقات اللي تحت.':'No video has been recorded for this station yet. Carry on with the cards below.'}</span>
+    </div></div></div>`;
+}
+function videoBlock(kind,u,forceKey){
   /* starter lessons get their own three videos: alphabet, reading, numbers */
   let key=u.id;
   if(kind==='gram')key=u.id+'gram';
   else if(u.id==='s0'){
     const st=(ROUTE&&ROUTE.step)||'';
-    key=(st==='sounds')?'s0read':(st==='numbers')?'s0num':'s0abc';
+    key=forceKey||((st==='numbers')?'s0num':'s0abc');
   }
   const f=(kind==='gram')?('deutsch-a1-grammar-'+u.id+'.mp4'):('deutsch-a1-video-'+key+'.mp4');
   const raw=(typeof window!=='undefined'&&window.VIDEO_BASE)||'';
@@ -12975,26 +13899,26 @@ function videoBlock(kind,u){
   const isDrive=/drive\.google\.com/.test(url);
   const title=L(u.title);
   const label=kind==='gram'?(S.lang==='ar'?'فيديو القاعدة':'Grammar video'):(S.lang==='ar'?'فيديو الدرس':'Lesson video');
-  const note=`<div class="vidnote" id="vidnote-${kind}-${u.id}" style="display:${url?'none':'flex'}">
+  const note=`<div class="vidnote" id="vidnote-${kind}-${u.id}${forceKey?'-'+forceKey:''}" style="display:${url?'none':'flex'}">
         <b>${S.lang==='ar'?'الفيديو بينزل':'Video is downloading'}</b>
         <span>${esc(title)}</span>
         <span class="tiny muted">${S.lang==='ar'?'هيتفتح هنا أول ما ينزل. كمّل الدرس عادي.':'It will play here once it arrives. Carry on with the lesson.'}</span>
       </div>`;
   const player=isDrive
-    ? `<iframe class="vidplayer vidframe" id="vid-${kind}-${u.id}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}"
+    ? `<iframe class="vidplayer vidframe" id="vid-${kind}-${u.id}${forceKey?'-'+forceKey:''}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}"
         src="${esc(url)}" allow="autoplay; fullscreen" allowfullscreen style="height:56vh;border:0"></iframe>`
-    : `<video class="vidplayer" id="vid-${kind}-${u.id}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}" data-capkey="${key}"
+    : `<video class="vidplayer" id="vid-${kind}-${u.id}${forceKey?'-'+forceKey:''}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}" data-capkey="${key}"
         style="display:${url?'':'none'}" controls playsinline preload="metadata"
         poster="${posterFor(key)}" ${url?`src="${esc(url)}"`:''}
-        onerror="vidFail('${kind}','${u.id}')" onloadeddata="vidOk('${kind}','${u.id}')"></video>`;
+        onerror="vidFail('${kind}','${u.id}${forceKey?'-'+forceKey:''}')" onloadeddata="vidOk('${kind}','${u.id}${forceKey?'-'+forceKey:''}')"></video>`;
   return `<div class="card vidcard">
     <div class="row between" style="align-items:center;margin-bottom:8px">
       <b style="font-size:14px">${esc(label)}</b><span class="tiny muted">${esc(u.de||'')}</span></div>
-    <div class="vidwrap" id="vidwrap-${kind}-${u.id}">
+    <div class="vidwrap" id="vidwrap-${kind}-${u.id}${forceKey?'-'+forceKey:''}">
       ${player}
       ${capOverlay(key)}
       ${note}
-    </div>${isDrive?'':speedRow('vid-'+kind+'-'+u.id)}${capRow(key)}</div>`;
+    </div>${isDrive?'':speedRow('vid-'+kind+'-'+u.id+(forceKey?'-'+forceKey:''))}${capRow(key)}</div>`;
 }
 /* ---------- captions over the lesson videos (text from the narration scripts,
    times measured against the published file; the video itself stays untouched) ---------- */
@@ -13129,7 +14053,7 @@ function convBlock(u){
 }
 
 /* ---------- dialogue ---------- */
-function stepDlg(u){
+function stepDlg(u,noFinish){
   const d=u.dlg;
   const lines=d.lines.map((l,li)=>`<div class="dlg" id="dlg-${u.id}-${li}"><div class="who">${esc(l.who)}</div>
     <div class="line"><span class="de" dir="ltr">${esc(l.de)}</span></div>
@@ -13137,11 +14061,11 @@ function stepDlg(u){
     </div>`).join('');
   const rec=dialogB64(u.id)?`<button class="btn" style="margin-bottom:12px" onclick="playDialog('${u.id}')">▶ ${esc(t('playDialog'))}</button>
     <div class="tiny muted" style="margin:-6px 0 12px">${esc(t('playDialogSub'))}</div>`:'';
-  return videoBlock('lesson',u)+`<div class="card"><div class="row between" style="margin-bottom:12px"><b>${esc(L(d.title))}</b>
+  return (u.id==='s0'?videoPlaceholder('dialogue'):videoBlock('lesson',u))+`<div class="card"><div class="row between" style="margin-bottom:12px"><b>${esc(L(d.title))}</b>
       <button class="btn sm ghost" onclick="playDialog('${u.id}')" > ${esc(t('playAll'))}</button></div>
     ${rec}${lines}</div>
     ${(hasDe()||dialogB64(u.id))?'':`<div class="audio-none">${esc(t('voiceNoHint'))}</div>`}
-    ${finishBar(u,'dlg')}`;
+    ${noFinish?'':finishBar(u,u.id==='s0'?'dialogue':'dlg')}`;
 }
 
 /* ---------- vocab ---------- */
@@ -13162,16 +14086,16 @@ function vocabRow(v){
       ${showPron(v)?`<span class="pron">${esc(showPron(v))}</span>`:''}
     </div></div>`;
 }
-function stepVocab(u){
+function stepVocab(u,finishKey){
   const vs=vocabOf(u);vs.forEach(srsAdd);
-  return `<div class="card"><div class="row between"><b>${esc(t('vocab'))}</b><span class="pill">${vs.length}</span></div>
+  return (finishKey==='hello'?videoPlaceholder('hello'):'')+`<div class="card"><div class="row between"><b>${esc(t('vocab'))}</b><span class="pill">${vs.length}</span></div>
     <div class="tiny muted" style="margin:4px 0 8px">${esc(t('step2'))}</div>
     <div class="tiny muted" style="margin-bottom:10px">${esc(t('artCols'))}</div>
     ${vocabColumns(vs)}
     <button class="btn ghost sm" style="margin-top:12px" onclick="go('#/articles')">${esc(t('artTrain'))}</button>
     <button class="btn ghost sm" style="margin-top:8px" onclick="prOpen('${u.id}')">${esc(S.lang==='ar'?'تدرّب على النطق':'Practise pronunciation')}</button></div>
     ${hasDe()?'':`<div class="audio-none">${esc(t('voiceNoHint'))}</div>`}
-    ${finishBar(u,'vocab')}`;
+    ${finishBar(u,finishKey||'vocab')}`;
 }
 
 /* ---------- grammar ---------- */
@@ -13223,11 +14147,59 @@ function stepNumbers(u){
   const cells=N.items.map(n=>`<button class="opt" style="margin:0;padding:9px 4px;flex-direction:column;gap:0;align-items:center;min-width:0;width:100%;box-sizing:border-box" onclick="speak(&quot;${esc(n.de).replace(/"/g,'')}&quot;)">
     <b class="de" style="font-size:15px;max-width:100%;overflow-wrap:anywhere">${esc(n.de)}</b><span class="tiny muted">${esc(n.digits)}</span>
     <span class="tiny" style="color:var(--muted)">${esc(n.p||'')}</span></button>`).join('');
-  return videoBlock('lesson',u)+`<div class="card"><b>${mix(L(N.title))}</b><p class="small muted" style="margin:6px 0 10px">${mix(L(N.intro))}</p>
+  return videoBlock('lesson',u,'s0num')+`<div class="card"><b>${mix(L(N.title))}</b><p class="small muted" style="margin:6px 0 10px">${mix(L(N.intro))}</p>
     <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px">${cells}</div>
-    ${N.note?`<div class="tip" style="margin-top:12px"><b>${S.lang==='ar'?'قاعدة':'Rule'}</b>${mix(L(N.note))}</div>`:''}</div>
+    ${N.note?`<div class="tip" style="margin-top:12px"><b>${S.lang==='ar'?'قاعدة':'Rule'}</b>${mix(L(N.note))}</div>`:''}
+    ${(N.basics&&N.basics.length)?`<div style="margin-top:14px">${N.basics.filter(v=>v.de==='hundert').map(v=>vocabRow(v)).join('')}</div>`:''}</div>
     ${hasDe()?'':`<div class="audio-none">${esc(t('voiceNoHint'))}</div>`}
     ${finishBar(u,'numbers')}`;
+}
+
+function stepBasics(u,key,items,title,intro){
+  return videoPlaceholder(key)+`<div class="card"><b>${mix(L(title))}</b><p class="small muted" style="margin:6px 0 10px">${mix(L(intro))}</p>
+    <div>${items.map(v=>vocabRow(v)).join('')}</div></div>
+    ${hasDe()?'':`<div class="audio-none">${esc(t('voiceNoHint'))}</div>`}
+    ${finishBar(u,key)}`;
+}
+function stepMoney(u){
+  const items=(u.numbers.basics||[]).slice(1,7);
+  return stepBasics(u,'money',items,
+    {ar:'الفلوس والسعر',en:'Money and prices'},
+    {ar:'يورو وسنت وسعر، وإزاي تقول الحساب كام.',en:'Euros, cents and prices, and how to say what the total comes to.'});
+}
+function stepTime(u){
+  const items=(u.numbers.basics||[]).slice(7);
+  return stepBasics(u,'time',items,
+    {ar:'الساعة والأيام',en:'Time and days'},
+    {ar:'أيام الأسبوع، النهاردة وبكرة، وإزاي تقول الساعة كام.',en:'The days of the week, today and tomorrow, and how to tell the time.'});
+}
+
+/* ---------- s0 light stations ---------- */
+function stepLetters(u){
+  const A=u.alphabet,R=u.sounds;
+  const rows=A.letters.map(l=>`<button class="vrow" style="width:100%;display:block" onclick='speak(${JSON.stringify(l.say||l.ch)})'>
+    <div class="vtop"><b class="de" dir="ltr" style="font-size:19px">${esc(l.ch)}</b>
+      <span class="pl" style="direction:ltr">${esc(l.name)}</span><span class="grow"></span>
+      <span class="icobtn">${icon('speaker',15)}</span></div>
+    <div class="vbot"><span class="mean" style="font-weight:400">${mix(L(l))}</span>
+      ${l.hint?`<span class="alt">${esc(l.hint)}</span>`:''}</div></button>`).join('');
+  const sounds=R.items.map(it=>`<div class="gsec"><h3><span class="de" dir="ltr">${esc(it.ch)}</span></h3>
+    <p>${mix(L(it.body))}</p>
+    ${(it.ex||[]).map(e=>`<div class="ex"><span class="de" dir="ltr">${esc(e.de)}</span><span class="tr">${mix(L(e))}</span></div>`).join('')}
+    ${it.tip?`<div class="tip"><b>${S.lang==='ar'?'خد بالك':'Watch out'}</b>${mix(L(it.tip))}</div>`:''}</div>`).join('');
+  const spelling=(u.spelling||[]).map(v=>vocabRow(v)).join('');
+  return videoBlock('lesson',u,'s0abc')
+    +`<div class="card"><b>${mix(L(A.title))}</b><p class="small muted" style="margin:6px 0 10px">${mix(L(A.intro))}</p>${rows}</div>`
+    +videoBlock('lesson',u,'s0read')
+    +`<div class="card"><b>${mix(L(R.title))}</b><p class="small muted" style="margin:6px 0 10px">${mix(L(R.intro))}</p>${sounds}</div>`
+    +`<div class="card"><b>${S.lang==='ar'?'التهجئة والإيميل':'Spelling and email'}</b>
+      <p class="small muted" style="margin:6px 0 10px">${S.lang==='ar'?'اتهجّى اسمك وإيميلك: @ بتتقال at، والنقطة Punkt، والشرطة Bindestrich.':'Spell your name and email: @ is at, the dot is Punkt, the hyphen is Bindestrich.'}</p>${spelling}</div>`
+    +(hasDe()?'':`<div class="audio-none">${esc(t('voiceNoHint'))}</div>`)
+    +finishBar(u,'letters');
+}
+function stepTraining(u){
+  AFTER=()=>exStart(u.id);
+  return videoPlaceholder('training')+`<div id="exwrap"></div>`;
 }
 
 /* ---------- exercises ---------- */
@@ -13428,7 +14400,7 @@ function exFinish(){
       exDraw();return;
     }
     if(r===n&&n>0)award(10,'perfect');
-    if(r/Math.max(1,n)>=0.7)markDone(u.id,'ex');else save();
+    if(r/Math.max(1,n)>=0.7)markDone(u.id,u.id==='s0'?'training':'ex');else save();
     return exResult(u,{right:r,total:n},null);
   }
   /* listening part: it completes the drills card */
@@ -13436,7 +14408,7 @@ function exFinish(){
   S.lis=S.lis||{};S.lis[u.id]={right:r,total:n};
   const tr=prev.right+r,tn=prev.total+n;
   if(tr===tn&&tn>0)award(10,'perfect');
-  if(tr/Math.max(1,tn)>=0.7)markDone(u.id,'ex');else save();
+  if(tr/Math.max(1,tn)>=0.7)markDone(u.id,u.id==='s0'?'training':'ex');else save();
   exResult(u,prev,{right:r,total:n});
 }
 function exResult(u,written,lis){
@@ -13739,8 +14711,7 @@ function lockInfo(u){
   const i=unitIndex(u);if(i<=0)return null;
   const prev=allUnits()[i-1];
   const st=unitSteps(prev),done=st.filter(k=>isDone(prev.id,k)).length;
-  const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers')};
-  const left=st.filter(k=>!isDone(prev.id,k)).map(k=>names[k]||k);
+  const left=st.filter(k=>!isDone(prev.id,k)).map(k=>stepName(k));
   return {prev,done,total:st.length,left};
 }
 function lockNote(u){
@@ -14310,6 +15281,7 @@ function dlgHighlight(uid,lines,dur){
   }
   var units=allUnits();
   units.forEach(function(u){
+    if(u.id==='s0')return; /* s0 light: fixed stations and exercises */
     /* --- listening block for units that have none --- */
     if(!(u.lis&&u.lis.qs&&u.lis.qs.length)&&u.dlg&&u.dlg.lines&&u.dlg.lines.length>=3){
       var lines=u.dlg.lines.filter(function(l){return l.de&&clipFor(l.de);});
@@ -14952,6 +15924,601 @@ function openPdf(key){
   if(!w){const a=document.createElement("a");a.href=url;a.download=e.n;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();toast(t("pdfSaved"));}
 }
 function pdfSizeKb(){let n=0;for(const ed in PDFS)for(const k in PDFS[ed])n+=PDFS[ed][k].s;return Math.round(n/1024);}
+
+
+/* ===== s0 per-station drills: changing questions + save as image =====
+   Scope: s0 only. A1 units keep their existing exercise system.
+   Each station draws a fresh attempt from a larger generator pool; retrying
+   regenerates values (names, emails, numbers, prices, times, days) and
+   avoids repeating the previous attempt signature. */
+const S0_STATIONS=['letters','hello','numbers','money','time','dialogue','training'];
+const S0_DRILL_COUNT={letters:8,hello:8,numbers:8,money:8,time:8,dialogue:8,training:24};
+function s0Rng(seed){let a=(seed>>>0)||1;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function s0Pick(r,arr){return arr[Math.floor(r()*arr.length)];}
+function s0Shuffle(r,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=a[i];a[i]=a[j];a[j]=x;}return a;}
+function s0Sample(r,arr,n){return s0Shuffle(r,arr).slice(0,Math.min(n,arr.length));}
+function s0Int(r,min,max){return min+Math.floor(r()*(max-min+1));}
+function s0Opts(r,correct,wrongs){
+  const seen=new Set([String(correct)]),opts=[{t:String(correct),ok:true}];
+  for(const w of s0Shuffle(r,wrongs)){const s=String(w);if(!seen.has(s)){seen.add(s);opts.push({t:s,ok:false});if(opts.length>=4)break;}}
+  return s0Shuffle(r,opts);
+}
+function s0Q(station,type,ar,en,de,extra){
+  return Object.assign({station:station,type:type,q:{ar:ar,en:en},de:de||'',why:{ar:'',en:''}},extra||{});
+}
+const S0_NAMES=['Omar','Sara','Lena','Karim','Mona','Jonas','Nour','Ali','Mia','Hassan','Fatima','Paul','Layla','Adam','Emma','Youssef'];
+const S0_SURNAMES=['Hassan','Ali','Müller','Schmidt','Ibrahim','Fischer','Khalil','Weber','Nasser','Braun'];
+const S0_CITIES=[['Kairo','القاهرة','Cairo'],['Berlin','برلين','Berlin'],['Alexandria','إسكندرية','Alexandria'],['München','ميونخ','Munich'],['Gizeh','الجيزة','Giza'],['Hamburg','هامبورج','Hamburg']];
+const S0_COUNTRIES=[['Ägypten','مصر','Egypt','Arabisch','العربي','Arabic'],['Deutschland','ألمانيا','Germany','Deutsch','الألماني','German']];
+function s0NumWord(n){
+  const ones=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn','elf','zwölf','dreizehn','vierzehn','fünfzehn','sechzehn','siebzehn','achtzehn','neunzehn'];
+  const tens=['','','zwanzig','dreißig','vierzig','fünfzig','sechzig','siebzig','achtzig','neunzig'];
+  if(n===100)return 'hundert';if(n<20)return ones[n];
+  const t=Math.floor(n/10),o=n%10;if(!o)return tens[t];
+  return (o===1?'ein':ones[o])+'und'+tens[t];
+}
+function s0Price(e,c){return e+','+String(c).padStart(2,'0')+' €';}
+function s0PriceWords(e,c){
+  const ew=e===1?'ein Euro':s0NumWord(e)+' Euro';
+  if(!c)return ew;
+  return ew+' '+(c===1?'ein Cent':s0NumWord(c)+' Cent');
+}
+function s0Clock(h,half){
+  if(!half)return 'Es ist '+s0NumWord(h)+' Uhr.';
+  return 'Es ist halb '+s0NumWord(h===12?1:h+1)+'.';
+}
+function s0ClockDigits(h,half){return h+':'+(half?'30':'00');}
+
+function s0GenLetters(r){
+  const u=COURSE.starter,qs=[];
+  const letters=s0Sample(r,u.alphabet.letters,3);
+  letters.forEach(l=>{
+    const wrong=s0Sample(r,u.alphabet.letters.filter(x=>x.ch!==l.ch),3).map(x=>x.name);
+    qs.push(s0Q('letters','mc','الحرف ده اسمه إيه في الألماني؟','What is this letter called in German?',l.ch,
+      {options:s0Opts(r,l.name,wrong),why:{ar:l.ch+' اسمه '+l.name+'.',en:l.ch+' is called '+l.name+'.'}}));
+  });
+  const name=s0Pick(r,S0_NAMES),spelled=name.toUpperCase().split('').join('-');
+  const variants=[name.slice(0,-1)+(name.endsWith('a')?'e':'a'),name[0]+name.slice(2),name+'h'];
+  qs.push(s0Q('letters','mc','اسمع التهجئة في دماغك واختار الاسم','Read the spelling and choose the name',spelled,
+    {options:s0Opts(r,name,variants),why:{ar:spelled+' تعمل '+name+'.',en:spelled+' spells '+name+'.'}}));
+  const first=s0Pick(r,S0_NAMES).toLowerCase(),last=s0Pick(r,S0_SURNAMES).toLowerCase().replace('ü','ue');
+  const sep=s0Pick(r,[['.','Punkt'],['-','Bindestrich'],['_','Unterstrich']]);
+  const email=first+sep[0]+last+'@mail.de';
+  qs.push(s0Q('letters','mc','الرمز اللي بين الاسمين في الإيميل بيتقال إيه؟','How do you say the symbol between the two names in this email?',email,
+    {options:s0Opts(r,sep[1],['Punkt','Bindestrich','Unterstrich','at']),why:{ar:'الرمز '+sep[0]+' بيتقال '+sep[1]+'.',en:'The symbol '+sep[0]+' is said '+sep[1]+'.'}}));
+  const sym=s0Pick(r,[['@','at'],['ß','Eszett'],['ä','a Umlaut'],['ö','o Umlaut'],['ü','u Umlaut']]);
+  qs.push(s0Q('letters','mc','الرمز أو الحرف ده بيتقال إيه وانت بتتهجى؟','How do you say this symbol or letter when spelling?',sym[0],
+    {options:s0Opts(r,sym[1],['at','Eszett','a Umlaut','o Umlaut','u Umlaut','Punkt']),why:{ar:sym[0]+' = '+sym[1]+'.',en:sym[0]+' = '+sym[1]+'.'}}));
+  const rules=s0Sample(r,u.sounds.items,2);
+  rules.forEach(rule=>{
+    const ex=(rule.ex&&rule.ex[0]&&rule.ex[0].de)||'';
+    const wrong=s0Sample(r,u.sounds.items.filter(x=>x.ch!==rule.ch),3).map(x=>x.ch);
+    qs.push(s0Q('letters','mc','الكلمات دي بتتمرن على أنهي قاعدة نطق؟','Which reading rule do these words practise?',ex,
+      {options:s0Opts(r,rule.ch,wrong),why:rule.body}));
+  });
+  return s0Shuffle(r,qs).slice(0,8);
+}
+function s0GenHello(r){
+  const u=COURSE.starter,qs=[];
+  s0Sample(r,u.vocab,3).forEach(v=>{
+    const wrong=s0Sample(r,u.vocab.filter(x=>x.de!==v.de),3).map(x=>S.lang==='ar'?x.ar:x.en);
+    qs.push(s0Q('hello','mc','يعني إيه؟','What does it mean?',v.de,
+      {options:s0Opts(r,S.lang==='ar'?v.ar:v.en,wrong),why:{ar:v.de+' = '+v.ar+'.',en:v.de+' = '+v.en+'.'}}));
+  });
+  const name=s0Pick(r,S0_NAMES),sur=s0Pick(r,S0_SURNAMES),city=s0Pick(r,S0_CITIES),co=s0Pick(r,S0_COUNTRIES);
+  qs.push(s0Q('hello','fill','كمّل باسم العيلة','Complete with the family name','Mein ___ ist '+sur+'.',
+    {answers:['Nachname'],show:'Mein Nachname ist '+sur+'.',why:{ar:'Nachname هو اسم العيلة.',en:'Nachname is the family name.'}}));
+  qs.push(s0Q('hello','order','رتّب الجملة','Put the sentence in order','',
+    {words:['in',city[0]+'.','wohne','Ich'],solution:['Ich','wohne','in',city[0]+'.'],
+     why:{ar:'Ich wohne in + مدينة.',en:'Ich wohne in + city.'}}));
+  qs.push(s0Q('hello','trans','ترجم: أنا من '+co[1]+' وبتكلم '+co[4],'Translate: I come from '+co[2]+' and speak '+co[5],'',
+    {answers:['Ich komme aus '+co[0]+' und spreche '+co[3]],show:'Ich komme aus '+co[0]+' und spreche '+co[3]+'.',
+     why:{ar:'kommen aus + بلد، وspreche + لغة.',en:'kommen aus + country, spreche + language.'}}));
+  const greet=s0Pick(r,[['الصبح','in the morning','Guten Morgen'],['النهار','during the day','Guten Tag'],['بالليل','in the evening','Guten Abend']]);
+  qs.push(s0Q('hello','mc','بتسلّم '+greet[0]+'. تقول إيه؟','You greet someone '+greet[1]+'. What do you say?','',
+    {options:s0Opts(r,greet[2],['Guten Morgen','Guten Tag','Guten Abend','Auf Wiedersehen']),
+     why:{ar:greet[2]+' هي التحية المناسبة.',en:greet[2]+' is the right greeting.'}}));
+  const phone='01'+s0Int(r,10,99)+' '+s0Int(r,100000,999999);
+  qs.push(s0Q('hello','fill','كمّل: رقم تليفوني هو '+phone,'Complete: My phone number is '+phone,'Meine ___ ist '+phone+'.',
+    {answers:['Telefonnummer'],show:'Meine Telefonnummer ist '+phone+'.',why:{ar:'Telefonnummer يعني رقم التليفون.',en:'Telefonnummer means phone number.'}}));
+  return s0Shuffle(r,qs).slice(0,8);
+}
+function s0GenNumbers(r){
+  const qs=[],used=new Set();
+  const fresh=(min,max)=>{let n;do{n=s0Int(r,min,max);}while(used.has(n));used.add(n);return n;};
+  for(let i=0;i<3;i++){const n=fresh(0,100);
+    qs.push(s0Q('numbers','mc','الرقم ده بالألماني إيه؟','How do you say this number in German?',String(n),
+      {options:s0Opts(r,s0NumWord(n),[s0NumWord(Math.max(0,n-1)),s0NumWord(Math.min(100,n+1)),s0NumWord((n+10)%101)]),
+       why:{ar:n+' = '+s0NumWord(n)+'.',en:n+' = '+s0NumWord(n)+'.'}}));}
+  for(let i=0;i<2;i++){const n=fresh(11,99);
+    qs.push(s0Q('numbers','mc','الكلمة دي رقم كام؟','Which number is this?',s0NumWord(n),
+      {options:s0Opts(r,String(n),[String(n-10),String(n+1),String(Math.floor(n/10)+(n%10)*10)]),
+       why:{ar:s0NumWord(n)+' = '+n+'.',en:s0NumWord(n)+' = '+n+'.'}}));}
+  const a=fresh(21,98);
+  qs.push(s0Q('numbers','fill','كمّل الرقم اللي بعد '+a,'Complete the next number',(a)+' → ___',
+    {answers:[s0NumWord(a+1),String(a+1)],show:(a+1)+' = '+s0NumWord(a+1),
+     why:{ar:'اللي بعد '+a+' هو '+(a+1)+' = '+s0NumWord(a+1)+'.',en:'After '+a+' comes '+(a+1)+' = '+s0NumWord(a+1)+'.'}}));
+  const t=s0Int(r,2,9)*10,o=s0Int(r,2,9),n=t+o;
+  qs.push(s0Q('numbers','mc','إزاي بنبني الرقم '+n+'؟','How is the number '+n+' built?','',
+    {options:s0Opts(r,s0NumWord(o)+' + und + '+s0NumWord(t),[s0NumWord(t)+' + und + '+s0NumWord(o),s0NumWord(o)+' + '+s0NumWord(t),s0NumWord(t)+' + '+s0NumWord(o)]),
+     why:{ar:'الوحدات الأول وبعدها العشرات: '+s0NumWord(n)+'.',en:'Units first, then tens: '+s0NumWord(n)+'.'}}));
+  const phone=Array.from({length:6},()=>s0Int(r,0,9));
+  qs.push(s0Q('numbers','fill','اكتب الأرقام دي بالألماني: '+phone.join(' '),'Write these digits in German words: '+phone.join(' '),'___',
+    {answers:[phone.map(s0NumWord).join(' ')],show:phone.map(s0NumWord).join(' '),
+     why:{ar:'أرقام التليفون بتتقال رقم رقم.',en:'Phone digits are said one by one.'}}));
+  return s0Shuffle(r,qs).slice(0,8);
+}
+function s0GenMoney(r){
+  const qs=[],items=[['der Kaffee','القهوة','coffee'],['das Buch','الكتاب','book'],['die Fahrkarte','التذكرة','ticket'],['das Brot','العيش','bread'],['der Tee','الشاي','tea']];
+  for(let i=0;i<3;i++){const e=s0Int(r,1,30),c=s0Pick(r,[0,10,20,25,50,75,90,95,99]);
+    qs.push(s0Q('money','mc','السعر ده بيتقال إزاي؟','How do you say this price?',s0Price(e,c),
+      {options:s0Opts(r,s0PriceWords(e,c),[s0PriceWords(e,Math.abs(c-15)),s0PriceWords(e+1,c),s0PriceWords(Math.max(1,e-1),c)]),
+       why:{ar:s0Price(e,c)+' = '+s0PriceWords(e,c)+'.',en:s0Price(e,c)+' = '+s0PriceWords(e,c)+'.'}}));}
+  for(let i=0;i<2;i++){const e=s0Int(r,1,50),c=s0Pick(r,[0,5,20,50,80,99]);
+    qs.push(s0Q('money','mc','الحساب كام؟','What is the total?','Das macht '+s0PriceWords(e,c)+'.',
+      {options:s0Opts(r,s0Price(e,c),[s0Price(e+1,c),s0Price(e,Math.abs(c-20)),s0Price(c||1,e)]),
+       why:{ar:'Das macht يعني الحساب.',en:'Das macht means the total comes to.'}}));}
+  const it=s0Pick(r,items),e=s0Int(r,2,20);
+  qs.push(s0Q('money','trans','ترجم: '+it[1]+' بـ'+e+' يورو','Translate: The '+it[2]+' costs '+e+' euros','',
+    {answers:[it[0]+' kostet '+s0NumWord(e)+' Euro'],show:it[0]+' kostet '+s0NumWord(e)+' Euro.',
+     why:{ar:'kosten + السعر.',en:'kosten + price.'}}));
+  const vocab=[['der Euro','اليورو','euro'],['der Cent','السنت','cent'],['das Geld','الفلوس','money'],['der Preis','السعر','price'],['kosten','يكلّف','to cost']];
+  s0Sample(r,vocab,2).forEach(v=>{
+    qs.push(s0Q('money','mc','يعني إيه؟','What does it mean?',v[0],
+      {options:s0Opts(r,S.lang==='ar'?v[1]:v[2],vocab.filter(x=>x[0]!==v[0]).map(x=>S.lang==='ar'?x[1]:x[2])),
+       why:{ar:v[0]+' = '+v[1]+'.',en:v[0]+' = '+v[2]+'.'}}));});
+  return s0Shuffle(r,qs).slice(0,8);
+}
+function s0GenTime(r){
+  const days=[['Montag','الاثنين','Monday'],['Dienstag','الثلاثاء','Tuesday'],['Mittwoch','الأربعاء','Wednesday'],['Donnerstag','الخميس','Thursday'],['Freitag','الجمعة','Friday'],['Samstag','السبت','Saturday'],['Sonntag','الأحد','Sunday']];
+  const qs=[];
+  for(let i=0;i<2;i++){const ix=s0Int(r,0,6),d=days[ix],next=days[(ix+1)%7];
+    qs.push(s0Q('time','mc','إيه اليوم اللي بعد '+d[0]+'؟','Which day comes after '+d[0]+'?',d[0]+' → ?',
+      {options:s0Opts(r,next[0],days.filter(x=>x[0]!==next[0]).map(x=>x[0])),
+       why:{ar:d[0]+' وبعده '+next[0]+'.',en:d[0]+' is followed by '+next[0]+'.'}}));}
+  const ix=s0Int(r,0,6),today=days[ix],tom=days[(ix+1)%7];
+  qs.push(s0Q('time','fill','النهارده '+today[1]+'. بكرة يبقى إيه؟','Today is '+today[2]+'. What is tomorrow?','Heute ist '+today[0]+'. Morgen ist ___.',
+    {answers:[tom[0]],show:'Morgen ist '+tom[0]+'.',why:{ar:'heute النهارده وmorgen بكرة.',en:'heute is today, morgen is tomorrow.'}}));
+  for(let i=0;i<2;i++){const h=s0Int(r,1,12),half=r()<0.5;
+    qs.push(s0Q('time','mc','الساعة كام؟','What time is it?',s0Clock(h,half),
+      {options:s0Opts(r,s0ClockDigits(h,half),[s0ClockDigits(h,!half),s0ClockDigits(h===12?1:h+1,half),s0ClockDigits(h===1?12:h-1,half)]),
+       why:{ar:s0Clock(h,half)+' يعني '+s0ClockDigits(h,half)+'.',en:s0Clock(h,half)+' means '+s0ClockDigits(h,half)+'.'}}));}
+  const h=s0Int(r,1,12),half=r()<0.5;
+  qs.push(s0Q('time','fill','اكتب الساعة بالألماني: '+s0ClockDigits(h,half),'Write the time in German: '+s0ClockDigits(h,half),'Es ist ___.',
+    {answers:[half?'halb '+s0NumWord(h===12?1:h+1):s0NumWord(h)+' Uhr'],show:s0Clock(h,half),
+     why:{ar:half?'halb قبل الساعة اللي جاية.':'الساعة الكاملة بنقول Uhr.',en:half?'halb points to the next hour.':'For a full hour, say Uhr.'}}));
+  const d=s0Pick(r,days),hh=s0Int(r,1,12);
+  qs.push(s0Q('time','mc','الميعاد إمتى؟','When is the appointment?','Der Kurs ist am '+d[0]+' um '+s0NumWord(hh)+' Uhr.',
+    {options:s0Opts(r,d[0]+', '+hh+':00',[d[0]+', '+(hh+1)+':00',days[(days.indexOf(d)+1)%7][0]+', '+hh+':00',d[0]+', '+hh+':30']),
+     why:{ar:'am + يوم، وum + ساعة للميعاد.',en:'am + day, um + time for an appointment.'}}));
+  const vocab=[['die Minute','الدقيقة','minute'],['die Stunde','الساعة (مدة)','hour'],['heute','النهارده','today'],['morgen','بكرة','tomorrow']];
+  const v=s0Pick(r,vocab);
+  qs.push(s0Q('time','mc','يعني إيه؟','What does it mean?',v[0],
+    {options:s0Opts(r,S.lang==='ar'?v[1]:v[2],vocab.filter(x=>x[0]!==v[0]).map(x=>S.lang==='ar'?x[1]:x[2])),
+     why:{ar:v[0]+' = '+v[1]+'.',en:v[0]+' = '+v[2]+'.'}}));
+  return s0Shuffle(r,qs).slice(0,8);
+}
+function s0GenDialogue(r){
+  const name=s0Pick(r,S0_NAMES),sur=s0Pick(r,S0_SURNAMES),city=s0Pick(r,S0_CITIES),co=s0Pick(r,S0_COUNTRIES);
+  const days=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag','Sonntag'];
+  const day=s0Pick(r,days),h=s0Int(r,1,12),half=r()<0.5;
+  const dlg='Anna: Guten Tag! Wie heißt du?\n'+name+': Hallo! Mein Vorname ist '+name+', mein Nachname ist '+sur+'. Ich wohne in '+city[0]+'.\nAnna: Woher kommst du?\n'+name+': Ich komme aus '+co[0]+' und spreche '+co[3]+'.\nAnna: Wie viel Uhr ist es?\n'+name+': '+s0Clock(h,half)+' Heute ist '+day+'. Bis morgen!';
+  const qs=[];
+  qs.push(s0Q('dialogue','mc','اقرا الحوار: اسم العيلة إيه؟','Read the dialogue: What is the family name?',dlg,
+    {options:s0Opts(r,sur,S0_SURNAMES.filter(x=>x!==sur)),why:{ar:'Mein Nachname ist '+sur+'.',en:'Mein Nachname ist '+sur+'.'}}));
+  qs.push(s0Q('dialogue','mc','اقرا الحوار: ساكن فين؟','Read the dialogue: Where does '+name+' live?',dlg,
+    {options:s0Opts(r,city[0],S0_CITIES.filter(x=>x[0]!==city[0]).map(x=>x[0])),why:{ar:'Ich wohne in '+city[0]+'.',en:'Ich wohne in '+city[0]+'.'}}));
+  qs.push(s0Q('dialogue','mc','اقرا الحوار: منين وبيتكلم إيه؟','Read the dialogue: Where is '+name+' from and what language does '+name+' speak?',dlg,
+    {options:s0Opts(r,co[0]+' · '+co[3],[co[0]+' · Deutsch',co[0]+' · Arabisch','Deutschland · Arabisch','Ägypten · Deutsch']),
+     why:{ar:'Ich komme aus '+co[0]+' und spreche '+co[3]+'.',en:'Ich komme aus '+co[0]+' und spreche '+co[3]+'.'}}));
+  qs.push(s0Q('dialogue','mc','اقرا الحوار: الساعة كام والنهارده إيه؟','Read the dialogue: What time is it and what day is it?',dlg,
+    {options:s0Opts(r,s0ClockDigits(h,half)+' · '+day,[s0ClockDigits(h,!half)+' · '+day,s0ClockDigits(h,half)+' · '+days[(days.indexOf(day)+1)%7],s0ClockDigits(h===12?1:h+1,half)+' · '+day]),
+     why:{ar:s0Clock(h,half)+' Heute ist '+day+'.',en:s0Clock(h,half)+' Heute ist '+day+'.'}}));
+  qs.push(s0Q('dialogue','fill','كمّل من الحوار','Complete from the dialogue','Mein Vorname ist ___.',
+    {answers:[name],show:'Mein Vorname ist '+name+'.',why:{ar:'الاسم الأول '+name+'.',en:'The first name is '+name+'.'}}));
+  qs.push(s0Q('dialogue','order','رتّب رد التعريف','Put the introduction in order','',
+    {words:['aus',co[0]+'.','komme','Ich'],solution:['Ich','komme','aus',co[0]+'.'],
+     why:{ar:'Ich komme aus + بلد.',en:'Ich komme aus + country.'}}));
+  qs.push(s0Q('dialogue','mc','عايز تسأل عن الاسم. تقول إيه؟','You want to ask someone’s name. What do you say?','',
+    {options:s0Opts(r,'Wie heißt du?',['Wie viel Uhr ist es?','Woher kommst du?','Auf Wiedersehen.']),
+     why:{ar:'Wie heißt du? يعني اسمك إيه؟',en:'Wie heißt du? means what is your name?'}}));
+  qs.push(s0Q('dialogue','trans','ترجم: لبكرة!','Translate: See you tomorrow!','',
+    {answers:['Bis morgen'],show:'Bis morgen!',why:{ar:'Bis morgen يعني لبكرة.',en:'Bis morgen means see you tomorrow.'}}));
+  return s0Shuffle(r,qs).slice(0,8);
+}
+const S0_GENERATORS={letters:s0GenLetters,hello:s0GenHello,numbers:s0GenNumbers,money:s0GenMoney,time:s0GenTime,dialogue:s0GenDialogue};
+function s0BankInfo(){
+  return {
+    letters:{attempt:8,pool:'30 letters + 10 reading rules + 16 names + email-symbol variants'},
+    hello:{attempt:8,pool:'29 vocab items + 16 names + 10 surnames + 6 cities + country/language + greetings + phone variants'},
+    numbers:{attempt:8,pool:'generated 0–100 values, sequences, composition and 6-digit strings'},
+    money:{attempt:8,pool:'generated euro/cent prices, totals, items and money vocabulary'},
+    time:{attempt:8,pool:'7 weekdays + generated full/half hours + appointments'},
+    dialogue:{attempt:8,pool:'generated dialogue variants: names, surnames, cities, countries, days and times'},
+    training:{attempt:24,pool:'4 fresh questions from each of the six station generators'}
+  };
+}
+function s0Signature(qs){return qs.map(q=>q.station+'|'+L(q.q)+'|'+(q.de||'')+'|'+s0CorrectText(q)).join(';;');}
+function s0CorrectText(q){
+  if(q.options)return (q.options.find(o=>o.ok)||{}).t||'';
+  if(q.solution)return q.solution.join(' ');
+  return q.show||(q.answers&&q.answers[0])||'';
+}
+function s0Generate(station,seed){
+  const r=s0Rng(seed||((Date.now()%2147483647)+Math.floor(Math.random()*1000000)));
+  if(station==='training'){
+    let qs=[];
+    ['letters','hello','numbers','money','time','dialogue'].forEach((k,i)=>{
+      qs=qs.concat(S0_GENERATORS[k](s0Rng((seed||1)+i*7919)).slice(0,4));
+    });
+    return s0Shuffle(r,qs).slice(0,24);
+  }
+  return S0_GENERATORS[station](r);
+}
+function s0FreshQuestions(station){
+  S.s0last=S.s0last||{};
+  let qs=null,sig='';
+  for(let i=0;i<24;i++){
+    const seed=(Date.now()%2147483647)+Math.floor(Math.random()*1000000000)+i*104729;
+    qs=s0Generate(station,seed);sig=s0Signature(qs);
+    if(S.s0last[station]!==sig)break;
+  }
+  S.s0last[station]=sig;save();
+  return qs;
+}
+
+let S0D=null;
+let S0DOpen=null;
+function s0DrillTitle(station){
+  return station==='training'
+    ?(S.lang==='ar'?'التدريب الشامل':'Full practice')
+    :(S.lang==='ar'?'تدريب المحطة':'Station practice');
+}
+function s0DrillButtonLabel(station,open){
+  if(open)return S.lang==='ar'?'إغلاق التدريب':'Close practice';
+  return station==='training'
+    ?(S.lang==='ar'?'التدريب الشامل':'Full practice')
+    :(S.lang==='ar'?'تدريب':'Practice');
+}
+function s0DrillBlock(station){
+  return `<div class="card s0drill" id="s0drill-${station}">
+    <button type="button" class="btn s0drill-toggle" id="s0drill-toggle-${station}"
+      onclick="go('#/drill/${station}')">${esc(s0DrillButtonLabel(station,false))}</button>
+  </div><div class="spacer"></div>`;
+}
+function viewS0DrillPage(){
+  const station=S0_STATIONS.includes(ROUTE.station)?ROUTE.station:'letters';
+  const back=station==='training'?'#/unit/s0':'#/unit/s0/'+station;
+  AFTER=function(){s0DrillStart(station,false);};
+  return `<div class="top row" style="position:static;background:none;padding-inline:0">
+      <button class="icobtn" onclick="go('${back}')" aria-label="${S.lang==='ar'?'رجوع للدرس':'Back to lesson'}">${S.lang==='ar'?'→':'←'}</button>
+      <div style="flex:1;min-width:0"><div class="tiny muted">${esc(stepName(station))}</div>
+      <h2>${esc(s0DrillTitle(station))}</h2></div>
+      <span class="pill">${S0_DRILL_COUNT[station]} ${S.lang==='ar'?'أسئلة':'questions'}</span></div>
+    <div class="small muted" style="margin:4px 0 12px">${S.lang==='ar'
+      ?'حل التدريب وجيب ٧٠٪ أو أكتر عشان المحطة تتحسب مكتملة. كل محاولة جديدة بأسئلة مختلفة.'
+      :'Score 70% or more to complete this station. Every new attempt has different questions.'}</div>
+    <div class="card s0drill" id="s0drill-${station}">
+      <div id="s0drill-body-${station}"></div>
+      <div class="s0savebar">
+        <button class="btn ghost sm" onclick="s0SaveText('${station}')">${S.lang==='ar'?'حفظ الأسئلة هنا':'Save questions here'}</button>
+        <label class="s0ans"><input type="checkbox" id="s0showans-${station}"> ${S.lang==='ar'?'صورة السؤال بالإجابة':'Include answer in question image'}</label>
+      </div>
+      <div id="s0saved-${station}">${s0SavedList(station)}</div>
+    </div>
+    <button type="button" class="btn ghost s0drill-close" onclick="go('${back}')">${S.lang==='ar'?'رجوع للدرس':'Back to lesson'}</button>
+    <div class="spacer"></div>`;
+}
+function s0SavedList(station){
+  const list=(S.s0saved||[]).filter(x=>x.station===station);
+  if(!list.length)return '';
+  return `<div class="s0saved"><b class="small">${S.lang==='ar'?'أسئلة محفوظة':'Saved question sets'} (${list.length})</b>`+
+    list.slice().reverse().map(x=>`<details><summary>${esc(x.title)} · ${esc(new Date(x.at).toLocaleDateString())}</summary>
+      <div class="small" style="white-space:pre-wrap;margin-top:6px">${esc(x.lines.join('\n'))}</div>
+      <button class="btn ghost sm" style="margin-top:8px" onclick="s0DeleteSaved('${x.id}','${station}')">${S.lang==='ar'?'امسح':'Delete'}</button></details>`).join('')+'</div>';
+}
+function s0DeleteSaved(id,station){
+  S.s0saved=(S.s0saved||[]).filter(x=>x.id!==id);save();
+  const el=document.getElementById('s0saved-'+station);if(el)el.innerHTML=s0SavedList(station);
+}
+function s0DrillStart(station,forceNew){
+  if(!S0D||S0D.station!==station||S0D.lang!==S.lang||forceNew){
+    S0D={station:station,lang:S.lang,qs:s0FreshQuestions(station),i:0,right:0,answered:false,sel:null,typed:'',placed:[],orderUsed:[],orderIdx:null,orderKey:null,done:false};
+  }
+  s0DrillDraw();
+}
+function s0DrillDraw(){
+  if(!S0D)return;
+  const wrap=document.getElementById('s0drill-body-'+S0D.station);if(!wrap)return;
+  if(S0D.done)return s0DrillResult(wrap);
+  const q=S0D.qs[S0D.i],n=S0D.qs.length;
+  let body='';
+  if(q.type==='mc'){
+    body=`<div class="qbox"><div class="small muted" style="margin-bottom:6px">${mix(L(q.q))}</div>
+      ${q.de?`<div class="de" dir="ltr" style="font-size:18px;text-align:start;white-space:pre-wrap">${esc(q.de)}</div>`:''}</div><div class="spacer"></div>`+
+      q.options.map((o,ix)=>{const st=S0D.answered?(o.ok?'ok':(S0D.sel===ix?'bad':'')):(S0D.sel===ix?'sel':'');
+        return `<button class="opt ${st}" onclick="s0DrillPick(${ix})"><span class="k">${String.fromCharCode(65+ix)}</span>
+        <span style="font-weight:600">${esc(o.t)}</span></button>`;}).join('');
+  }else if(q.type==='order'){
+    if(!S0D.orderIdx||S0D.orderKey!==S0D.i){S0D.orderIdx=orderShuffle(q.words.length);S0D.orderKey=S0D.i;}
+    body=`<div class="qbox"><div class="small muted">${mix(L(q.q))}</div></div>
+      <div class="chips" dir="ltr" style="justify-content:flex-start;text-align:left">${S0D.placed.map((w,ix)=>`<button class="placed" onclick="s0DrillUnplace(${ix})">${esc(w)}</button>`).join('')||'<span class="tiny muted">…</span>'}</div>
+      <div class="chips" dir="ltr" style="background:transparent;padding:0;justify-content:flex-start;text-align:left">${S0D.orderIdx.map(k=>`<button class="chip ${S0D.orderUsed.includes(k)?'used':''}" onclick="s0DrillPlace(${k})">${esc(q.words[k])}</button>`).join('')}</div>`;
+  }else{
+    const parts=String(q.de||'___').split('___');
+    body=`<div class="qbox"><div class="small muted" style="margin-bottom:8px">${mix(L(q.q))}</div>
+      <div class="de" dir="ltr" style="font-size:18px;line-height:1.9;text-align:start">${esc(parts[0]||'')}<span class="blank" style="min-width:96px">${S0D.answered?esc(S0D.typed||'…'):''}</span>${esc(parts[1]||'')}</div></div>
+      <div class="spacer"></div>
+      <input class="ans" id="s0fillin" value="${esc(S0D.typed)}" placeholder="…" ${S0D.answered?'disabled':''}
+        oninput="s0DrillType(this)" onkeydown="if(event.key==='Enter')s0DrillCheck()" autocomplete="off" autocorrect="off" spellcheck="false">`;
+  }
+  let fb='';
+  if(S0D.answered){
+    fb=`<div class="fb ${S0D.lastOk?'ok':'bad'}"><b>${S0D.lastOk?'✓ '+esc(t('correct')):'✗ '+esc(t('wrong'))}</b>
+      ${S0D.lastOk?'':`<div class="ansline">${esc(t('correctWas'))} <span class="de" dir="ltr">${esc(s0CorrectText(q))}</span></div>`}
+      <div>${mix(L(q.why))}</div></div>`;
+  }
+  const can=q.type==='order'?S0D.placed.length>0:(q.type==='mc'?S0D.sel!==null:String(S0D.typed||'').trim().length>0);
+  wrap.innerHTML=`<div class="qhead"><div class="bar"><i style="width:${Math.round(100*S0D.i/n)}%"></i></div>
+      <span class="tiny muted">${S0D.i+1}/${n}</span></div>`+body+fb+`<div class="spacer"></div>`+
+    (S0D.answered
+      ?`<button class="btn" onclick="s0DrillNext()">${esc(S0D.i===n-1?t('finish'):t('next'))} ›</button>`
+      :`<button class="btn" id="s0checkbtn" onclick="s0DrillCheck()" ${can?'':'disabled'}>${esc(t('check'))}</button>`)+
+    `<div class="s0savebar"><button type="button" class="btn ghost sm" onclick="s0SaveQuestionImage()">${S.lang==='ar'?'حفظ السؤال كصورة':'Save this question as image'}</button></div>`;
+  if(q.type!=='mc'&&q.type!=='order'&&!S0D.answered){const el=document.getElementById('s0fillin');if(el)el.focus();}
+}
+function s0DrillPick(ix){if(!S0D||S0D.answered)return;S0D.sel=ix;s0DrillDraw();}
+function s0DrillType(el){if(!S0D||S0D.answered)return;S0D.typed=el.value;const b=document.getElementById('s0checkbtn');if(b)b.disabled=!String(S0D.typed||'').trim();}
+function s0DrillPlace(ix){if(!S0D||S0D.answered)return;S0D.orderUsed.push(ix);S0D.placed.push(S0D.qs[S0D.i].words[ix]);s0DrillDraw();}
+function s0DrillUnplace(pos){if(!S0D||S0D.answered)return;S0D.orderUsed.splice(pos,1);S0D.placed.splice(pos,1);s0DrillDraw();}
+function s0DrillCheck(){
+  if(!S0D||S0D.answered)return;const q=S0D.qs[S0D.i];let ok=false;
+  if(q.type==='mc'){if(S0D.sel===null)return;ok=!!q.options[S0D.sel].ok;}
+  else if(q.type==='order'){ok=S0D.placed.join(' ')===q.solution.join(' ');}
+  else{ok=(q.answers||[]).map(norm).includes(norm(S0D.typed));}
+  S0D.answered=true;S0D.lastOk=ok;
+  if(ok){S0D.right++;award(2,'answer');fx('ok');}else fx('bad');
+  s0DrillDraw();
+}
+function s0DrillNext(){
+  if(!S0D)return;
+  if(S0D.i<S0D.qs.length-1){
+    S0D.i++;S0D.answered=false;S0D.sel=null;S0D.typed='';S0D.placed=[];S0D.orderUsed=[];S0D.orderIdx=null;S0D.orderKey=null;
+    s0DrillDraw();
+  }else{
+    S0D.done=true;
+    const n=S0D.qs.length,pct=S0D.right/Math.max(1,n);
+    S.scores=S.scores||{};
+    S.scores['s0:'+S0D.station]={right:S0D.right,total:n};
+    if(S0D.station==='training')S.scores.s0={right:S0D.right,total:n};
+    if(pct>=0.7)markDone('s0',S0D.station);else save();
+    s0DrillDraw();
+  }
+}
+function s0DrillResult(wrap){
+  const n=S0D.qs.length,pct=Math.round(100*S0D.right/Math.max(1,n)),passed=pct>=70;
+  wrap.innerHTML=`<div class="center" style="padding:18px 8px">
+    <div style="color:${passed?'var(--ok)':'var(--gold)'}">${icon(passed?'trophy':'target',32)}</div>
+    <h2 style="margin:6px 0">${S0D.right} ${esc(t('of'))} ${n} ${esc(t('right'))}</h2>
+    <div class="muted small">${esc(t('score'))}: ${pct}%</div>
+    <div class="bar" style="margin:14px 0"><i style="width:${pct}%"></i></div>
+    <div class="small" style="font-weight:700;color:${passed?'var(--ok)':'inherit'}">${passed
+      ?(S.lang==='ar'?'المحطة اتحسبت مكتملة':'Station complete')
+      :(S.lang==='ar'?'محتاج ٧٠٪ عشان المحطة تكمل — جرّب تدريب جديد':'You need 70% to complete the station — try a new set')}</div>
+    </div>
+    <div class="grid2">
+      <button class="btn" onclick="s0DrillStart('${S0D.station}',true)">${S.lang==='ar'?'تدريب جديد بأسئلة مختلفة':'New training, different questions'}</button>
+      <button class="btn ghost" onclick="go('#/unit/s0')">${esc(t('back'))}</button>
+    </div>`;
+}
+function s0QuestionLines(qs,showAnswers){
+  const lines=[],seenLong=new Set();
+  qs.forEach((q,i)=>{
+    lines.push((i+1)+'. '+L(q.q));
+    if(q.de&&q.de.length>80&&seenLong.has(q.de))lines.push(S.lang==='ar'?'(نفس الحوار اللي فوق)':'(same dialogue as above)');
+    else{if(q.de)lines.push(q.de);if(q.de&&q.de.length>80)seenLong.add(q.de);}
+    if(q.type==='order')lines.push(q.words.join('  ·  '));
+    if(q.options)q.options.forEach((o,ix)=>lines.push('   '+String.fromCharCode(65+ix)+') '+o.t));
+    if(showAnswers)lines.push((S.lang==='ar'?'الإجابة: ':'Answer: ')+s0CorrectText(q));
+    lines.push('');
+  });
+  return lines;
+}
+function s0EnsureAttempt(station){
+  if(!S0D||S0D.station!==station)s0DrillStart(station,false);
+  return S0D;
+}
+function s0SaveText(station){
+  const d=s0EnsureAttempt(station);
+  const title=stepName(station)+' — '+s0DrillTitle(station);
+  S.s0saved=S.s0saved||[];
+  S.s0saved.push({id:'q'+Date.now()+'-'+Math.floor(Math.random()*99999),station:station,at:Date.now(),title:title,
+    lines:s0QuestionLines(d.qs,false),answers:d.qs.map(s0CorrectText)});
+  if(S.s0saved.length>30)S.s0saved=S.s0saved.slice(-30);
+  save();
+  const el=document.getElementById('s0saved-'+station);if(el)el.innerHTML=s0SavedList(station);
+  toast(S.lang==='ar'?'الأسئلة اتحفظت هنا':'Questions saved here');
+}
+function s0WrapText(ctx,text,maxWidth){
+  const out=[];
+  String(text).split('\n').forEach(part=>{
+    if(!part){out.push('');return;}
+    const words=part.split(/\s+/);let line='';
+    words.forEach(w=>{
+      const trial=line?line+' '+w:w;
+      if(ctx.measureText(trial).width>maxWidth&&line){out.push(line);line=w;}
+      else line=trial;
+    });
+    if(line)out.push(line);
+  });
+  return out;
+}
+function s0SingleQuestionLines(q,showAnswer){
+  const lines=[L(q.q)];
+  if(q.de)lines.push(q.de);
+  if(q.type==='order')lines.push(q.words.join('  ·  '));
+  if(q.options)q.options.forEach((o,ix)=>lines.push(String.fromCharCode(65+ix)+') '+o.t));
+  if(showAnswer)lines.push((S.lang==='ar'?'الإجابة: ':'Answer: ')+s0CorrectText(q));
+  return lines;
+}
+function s0MakeSingleQuestionImage(station,index,showAnswer){
+  const d=s0EnsureAttempt(station);
+  const q=d.qs[index||0];
+  const title=stepName(station)+' — '+(S.lang==='ar'?'سؤال ':'Question ')+((index||0)+1);
+  const segs=[{t:title,f:'bold 44px Arial, sans-serif',c:'#123f35',h:60},
+    {t:new Date().toLocaleDateString(),f:'30px Arial, sans-serif',c:'#6b7280',h:44},
+    {t:'',f:'34px Arial, sans-serif',c:'#1b1f1d',h:24}];
+  s0SingleQuestionLines(q,!!showAnswer).forEach((line,i)=>{
+    const ans=showAnswer&&i===s0SingleQuestionLines(q,true).length-1;
+    segs.push({t:line,f:(i===0?'bold ':'')+'40px Arial, sans-serif',c:ans?'#137547':'#1b1f1d',h:56});
+  });
+  const W=1080,pad=72;
+  const measure=document.createElement('canvas').getContext('2d');
+  const wrapped=[];
+  segs.forEach(seg=>{measure.font=seg.f;
+    s0WrapText(measure,seg.t,W-pad*2).forEach(line=>wrapped.push({t:line,f:seg.f,c:seg.c,h:seg.h}));});
+  const H=Math.max(720,pad*2+wrapped.reduce((a,x)=>a+x.h,0));
+  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#ffffff';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#123f35';ctx.fillRect(0,0,W,18);
+  ctx.textBaseline='top';
+  let y=pad;
+  wrapped.forEach(line=>{
+    ctx.font=line.f;ctx.fillStyle=line.c;
+    const rtl=/[\u0600-\u06FF]/.test(line.t)&&S.lang==='ar';
+    ctx.direction=rtl?'rtl':'ltr';
+    ctx.textAlign=rtl?'right':'left';
+    ctx.fillText(line.t,rtl?W-pad:pad,y);
+    y+=line.h;
+  });
+  return canvas;
+}
+function s0MakeQuestionImage(station,showAnswers){
+  const d=s0EnsureAttempt(station);
+  return s0MakeSingleQuestionImage(station,d.i,showAnswers);
+}
+function s0CanvasBlob(canvas){
+  try{
+    const parts=canvas.toDataURL('image/png').split(','),bin=atob(parts[1]),arr=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    return new Blob([arr],{type:'image/png'});
+  }catch(e){return null;}
+}
+let S0IMG=null;
+function s0DownloadBlob(blob,dataUrl,filename){
+  try{
+    const url=blob?URL.createObjectURL(blob):dataUrl;
+    const a=document.createElement('a');a.href=url;a.download=filename;a.rel='noopener';
+    document.body.appendChild(a);a.click();a.remove();
+    if(blob)setTimeout(()=>{try{URL.revokeObjectURL(url);}catch(e){}},4000);
+    return true;
+  }catch(e){return false;}
+}
+function s0ShowImagePreview(note){
+  if(!S0IMG)return false;
+  try{
+    let ov=document.getElementById('s0imgov');
+    if(!ov){ov=document.createElement('div');ov.id='s0imgov';document.body.appendChild(ov);}
+    ov.className='s0imgov';
+    ov.innerHTML=`<div class="s0imgcard" role="dialog" aria-modal="true">
+      <b>${S.lang==='ar'?'صورة السؤال جاهزة':'Your question image is ready'}</b>
+      <div class="small muted" style="margin:8px 0 12px">${esc(note||(S.lang==='ar'
+        ?'لو الصورة ما نزلتش لوحدها، اضغط مطولًا على الصورة واختر «حفظ الصورة».'
+        :'If the image did not download by itself, long-press it and choose “Save image”.'))}</div>
+      <img src="${S0IMG.dataUrl}" alt="${S.lang==='ar'?'صورة السؤال':'Question image'}">
+      <div class="row">
+        <button type="button" class="btn sm" onclick="s0DownloadCurrentImage()">${S.lang==='ar'?'تنزيل الصورة':'Download image'}</button>
+        <button type="button" class="btn ghost sm" onclick="s0ShareCurrentImage()">${S.lang==='ar'?'مشاركة / حفظ':'Share / save'}</button>
+        <button type="button" class="btn ghost sm" onclick="s0CloseImagePreview()">${S.lang==='ar'?'إغلاق':'Close'}</button>
+      </div></div>`;
+    ov.style.display='flex';
+    return true;
+  }catch(e){return false;}
+}
+function s0CloseImagePreview(){
+  const ov=document.getElementById('s0imgov');
+  if(ov){ov.style.display='none';ov.innerHTML='';}
+}
+function s0DownloadCurrentImage(){
+  if(!S0IMG)return false;
+  const ok=s0DownloadBlob(S0IMG.blob,S0IMG.dataUrl,S0IMG.filename);
+  toast(ok?(S.lang==='ar'?'بنزّل الصورة… لو ما نزلتش اضغط مطولًا عليها واختر حفظ':'Downloading… if it does not arrive, long-press the image and save it')
+          :(S.lang==='ar'?'التنزيل المباشر ما اشتغلش — اضغط مطولًا على الصورة واختر حفظ':'Direct download did not work — long-press the image and save it'));
+  return ok;
+}
+async function s0ShareCurrentImage(){
+  if(!S0IMG)return {shared:false};
+  try{
+    if(S0IMG.blob&&navigator.share&&navigator.canShare){
+      const file=new File([S0IMG.blob],S0IMG.filename,{type:'image/png'});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:S0IMG.filename});
+        toast(S.lang==='ar'?'الصورة جاهزة للحفظ أو المشاركة':'Image ready to save or share');
+        return {shared:true};
+      }
+    }
+    throw new Error('share-unavailable');
+  }catch(e){
+    const cancelled=!!(e&&e.name==='AbortError');
+    toast(cancelled?(S.lang==='ar'?'اتلغت المشاركة — الصورة قدامك، اضغط مطولًا عليها واختر حفظ':'Sharing cancelled — long-press the image and save it')
+                   :(S.lang==='ar'?'المشاركة ما اشتغلتش — اضغط مطولًا على الصورة واختر حفظ':'Sharing did not work — long-press the image and save it'));
+    s0ShowImagePreview();
+    return {shared:false,cancelled:cancelled};
+  }
+}
+async function s0SaveQuestionImage(){
+  if(!S0D||S0D.done){toast(S.lang==='ar'?'افتح سؤال الأول':'Open a question first');return {path:'none'};}
+  const station=S0D.station,index=S0D.i;
+  const showEl=document.getElementById('s0showans-'+station);
+  const canvas=s0MakeSingleQuestionImage(station,index,!!(showEl&&showEl.checked));
+  const filename='khotty-s0-'+station+'-q'+(index+1)+'.png';
+  const blob=s0CanvasBlob(canvas);
+  let dataUrl='';
+  try{dataUrl=canvas.toDataURL('image/png');}catch(e){}
+  S0IMG={blob:blob,dataUrl:dataUrl,filename:filename,station:station,index:index};
+  const base={width:canvas.width,height:canvas.height,bytes:blob?blob.size:0,filename:filename};
+  /* 1) Web Share with the file (best on phones). Any failure falls through
+        to a visible preview instead of failing silently. */
+  try{
+    if(blob&&navigator.share&&navigator.canShare){
+      const file=new File([blob],filename,{type:'image/png'});
+      if(navigator.canShare({files:[file]})){
+        await navigator.share({files:[file],title:filename});
+        toast(S.lang==='ar'?'الصورة جاهزة للحفظ أو المشاركة':'Image ready to save or share');
+        return Object.assign({path:'share',shared:true},base);
+      }
+    }
+  }catch(e){
+    const cancelled=!!(e&&e.name==='AbortError');
+    s0ShowImagePreview(cancelled?(S.lang==='ar'?'اتلغت المشاركة. اضغط مطولًا على الصورة واختر «حفظ الصورة»، أو دوس تنزيل.':'Sharing cancelled. Long-press the image and choose “Save image”, or tap Download.')
+                                 :(S.lang==='ar'?'المشاركة ما اشتغلتش على الجهاز ده. اضغط مطولًا على الصورة واختر «حفظ الصورة»، أو دوس تنزيل.':'Sharing did not work on this device. Long-press the image and choose “Save image”, or tap Download.'));
+    return Object.assign({path:'preview-after-share-fail',shared:false,cancelled:cancelled},base);
+  }
+  /* 2) Direct download. Its success cannot be detected (and iframes/iOS may
+        block it silently), so always also show the preview as a working
+        long-press fallback. */
+  const attempted=s0DownloadBlob(blob,dataUrl,filename);
+  s0ShowImagePreview(attempted?(S.lang==='ar'?'بدأ تنزيل الصورة. لو ما وصلتش لجهازك، اضغط مطولًا على الصورة دي واختر «حفظ الصورة».':'Download started. If it does not reach your device, long-press this image and choose “Save image”.')
+                               :(S.lang==='ar'?'التنزيل المباشر ما اشتغلش. اضغط مطولًا على الصورة واختر «حفظ الصورة».':'Direct download did not work. Long-press the image and choose “Save image”.'));
+  return Object.assign({path:attempted?'download+preview':'preview',shared:false},base);
+}
+async function s0SaveImage(station){
+  s0EnsureAttempt(station);
+  return s0SaveQuestionImage();
+}
+
+/* Station completion now comes from its drill. The old finish button is
+   replaced inside s0 only; every A1 unit keeps the original behaviour. */
+function finishBar(u,k,label){
+  if(u.id==='s0'&&S0_STATIONS.includes(k)&&k!=='training'){
+    return s0DrillBlock(k);
+  }
+  return `<div class="spacer"></div><button class="btn" onclick="markDone('${u.id}','${k}');go('#/unit/${u.id}')">${esc(label||t('next'))} ›</button>`;
+}
+function stepTraining(u){
+  return videoPlaceholder('training')+s0DrillBlock('training');
+}
 
 </script>
 </body>
