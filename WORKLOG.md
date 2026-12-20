@@ -15,7 +15,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 
 | Who | What | Since | State |
 | --- | --- | --- | --- |
-| — | Nothing claimed right now | — | — |
+| Instinct | Restyle all 88 videos (44 Arabic + 44 English) in the new cream/green card style, original card counts. Arabic grammar u1–u17 rebuilt and verified (/downloads/u<N>gram_new.mp4, slides /downloads/slides_g<N>orig, plans /tmp/gar_u<N>gram.json); u18–u22 next; then the 44 English; the 22 Arabic lessons wait for new Orus narration. Nothing published until all 88 are done. | 2026-12-20 | in progress |
 
 ## Done
 
@@ -34,6 +34,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-17 | Instinct | Added REFERENCES.md: reference links, product requirements, video and PDF rules, publish rule, fixed bugs, current state | this commit |
 | 2026-12-17 | Instinct | Rewrote REFERENCES.md: one entry per reference (type, link, where used, decisions, gaps) plus copyright note | this commit |
 | 2026-12-18 | Instinct | Finished Arabic grammar videos u1–u22 locally; moved the claim to Done | this commit |
+| 2026-12-20 | Instinct | WORKLOG state note for the 88-video restyle (recoverable if a run dies) | this commit |
 | 2026-12-18 | Muse | Published lean s0 (7 stations, per-station drill page, changing questions, save question as image) with Mostfa's explicit live-publish approval | this commit |
 
 ## Repo map
