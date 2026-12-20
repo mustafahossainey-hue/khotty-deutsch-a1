@@ -94,6 +94,7 @@ p{margin:0 0 10px}
 .convline.on.cvtr{min-height:3.1em}
 .convov.ours{background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 100%)}
 .convov.ours .cvde{color:#FFD400}
+.convov.ours .cvde .lesson-word{color:#FF3B30;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(255,59,48,.45)}
 .convov.ours .cvtr{color:#000;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 8px;text-shadow:none}
 .convattr{font-size:10px;color:#7e8f88;margin-top:10px;line-height:1.5}
 
@@ -14025,11 +14026,75 @@ function convSync(uid){
       if(l.s>t)break;}
     if(i!==cur){cur=i;const ln=i>=0?c.lines[i]:null;
       const de=document.getElementById('cvde-'+uid),tr=document.getElementById('cvtr-'+uid);
-      if(de)de.textContent=ln?ln.de:'';
+      if(de){if(ln&&convUnitIdFor(uid))de.innerHTML=convHighlightDe(ln.de,uid);else de.textContent=ln?ln.de:'';}
       if(tr)tr.textContent=ln?((typeof S!=='undefined'&&S.lang==='en')?ln.en:ln.ar):'';}
     requestAnimationFrame(step);
   };
   requestAnimationFrame(step);
+}
+
+
+/* Highlight the current lesson's target vocabulary inside our German transcript.
+   Base line stays yellow; lesson words (incl. common inflected forms) are red. */
+const CONV_WORD_FORMS={
+  'heißen':['heißen','heiße','heißt','heisst'],
+  'kommen':['kommen','komme','kommst','kommt'],
+  'wohnen':['wohnen','wohne','wohnst','wohnt'],
+  'sprechen':['sprechen','spreche','sprichst','spricht'],
+  'sein':['sein','bin','bist','ist','sind','seid'],
+  'haben':['haben','habe','hast','hat'],
+  'fahren':['fahren','fahre','fährst','fährt'],
+  'essen':['essen','esse','isst'],
+  'lesen':['lesen','lese','liest'],
+  'sehen':['sehen','sehe','siehst','sieht'],
+  'nehmen':['nehmen','nehme','nimmst','nimmt'],
+  'geben':['geben','gebe','gibst','gibt'],
+  'schlafen':['schlafen','schlafe','schläfst','schläft'],
+  'laufen':['laufen','laufe','läufst','läuft']
+};
+function convUnitIdFor(uid){
+  if(typeof CONVOURS==='undefined')return null;
+  for(const k in CONVOURS){if((CONVOURS[k]||[]).some(x=>x.id===uid))return k;}
+  return null;
+}
+function convLessonForms(unitId){
+  const u=(typeof unitById==='function')?unitById(unitId):null;
+  const forms=new Set();
+  const add=w=>{w=String(w||'').trim();if(w)forms.add(w);};
+  const bare=w=>String(w||'').replace(/^(der|die|das)\s+/i,'').replace(/[?.!,;:]+$/,'').trim();
+  ((u&&u.vocab)||[]).forEach(v=>{
+    const raw=bare(v.de); if(!raw)return;
+    add(raw);
+    if(v.pl)add(bare(v.pl));
+    const low=raw.toLowerCase();
+    if(CONV_WORD_FORMS[low])CONV_WORD_FORMS[low].forEach(add);
+    // regular verb variants from infinitive: kommen -> komme/kommst/kommt
+    if(!CONV_WORD_FORMS[low]&&/^[a-zäöüß]+(en|n)$/i.test(raw)&&!raw.includes(' ')){
+      const stem=raw.replace(/e?n$/i,'');
+      [raw,stem+'e',stem+'st',stem+'t',stem+'en'].forEach(add);
+    }
+    // phrase cards: highlight the whole phrase and its content words
+    if(raw.includes(' '))raw.split(/\s+/).forEach(w=>{
+      const lw=w.toLowerCase();
+      if(!['wie','woher','wo','was','wer','du','sie','ich','ein','eine'].includes(lw))add(w);
+      if(CONV_WORD_FORMS[lw])CONV_WORD_FORMS[lw].forEach(add);
+    });
+  });
+  return [...forms].sort((a,b)=>b.length-a.length);
+}
+function convHighlightDe(text,uid){
+  const unitId=convUnitIdFor(uid);
+  if(!unitId||!text)return esc(text||'');
+  const forms=convLessonForms(unitId);
+  if(!forms.length)return esc(text);
+  const rx=new RegExp('(?<![A-Za-zÄÖÜäöüß])('+forms.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![A-Za-zÄÖÜäöüß])','gi');
+  let out='',last=0,m;
+  while((m=rx.exec(text))!==null){
+    out+=esc(text.slice(last,m.index))+'<span class="lesson-word">'+esc(m[0])+'</span>';
+    last=m.index+m[0].length;
+    if(m[0].length===0)rx.lastIndex++;
+  }
+  return out+esc(text.slice(last));
 }
 
 function convLookup(uid){
