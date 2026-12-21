@@ -75,6 +75,9 @@ p{margin:0 0 10px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--line);
   border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;color:var(--muted)}
+.ratebox{display:inline-flex;align-items:center;gap:2px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:2px;flex:none;margin-inline-start:6px}
+.ratebox button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:10.5px;font-weight:800;line-height:1;padding:4px 6px;border-radius:999px;cursor:pointer}
+.ratebox button.on{background:var(--accent-soft);color:var(--accent)}
 .pill.on{background:var(--accent-soft);color:var(--accent);border-color:transparent}
 .bar{height:7px;border-radius:99px;background:var(--bg2);overflow:hidden}
 .bar>i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#38a58e);border-radius:99px;transition:width .3s}
@@ -2833,16 +2836,16 @@ COURSE.units.push({
     {"de":"der Österreicher / die Österreicherin","p":"oes-ter-rai-kher / oes-ter-rai-khe-rin","ar":"نمساوي/نمساوية","en":"Austrian (m/f)","tier":"bank"},
     {"de":"der Schweizer / die Schweizerin","p":"shvai-tser / shvai-tse-rin","ar":"سويسري/سويسرية","en":"Swiss (m/f)","tier":"bank"},
     {"de":"der Franzose / die Französin","p":"fran-tso-ze / fran-tsoe-zin","ar":"فرنساوي/فرنساوية","en":"French (m/f)","tier":"bank"},
-    {"de":"Französisch","p":"fran-tsoe-zish","ar":"الفرنساوي","en":"French","tier":"bank"},
+    {"de":"Französisch","p":"fran-tsoe-zish","ar":"الفرنسية","en":"French","tier":"bank"},
     {"de":"Italien","p":"i-taa-li-en","ar":"إيطاليا","en":"Italy","tier":"bank"},
     {"de":"der Italiener / die Italienerin","p":"i-taa-li-e-ner / i-taa-li-e-ne-rin","ar":"إيطالي/إيطالية","en":"Italian (m/f)","tier":"bank"},
-    {"de":"Italienisch","p":"i-taa-li-e-nish","ar":"الإيطالي","en":"Italian","tier":"bank"},
+    {"de":"Italienisch","p":"i-taa-li-e-nish","ar":"الإيطالية","en":"Italian","tier":"bank"},
     {"de":"der Spanier / die Spanierin","p":"shpa-ni-er / shpa-ni-e-rin","ar":"إسباني/إسبانية","en":"Spanish (m/f)","tier":"bank"},
-    {"de":"Spanisch","p":"shpa-nish","ar":"الإسباني","en":"Spanish","tier":"bank"},
+    {"de":"Spanisch","p":"shpa-nish","ar":"الإسبانية","en":"Spanish","tier":"bank"},
     {"de":"England","p":"eng-lant","ar":"إنجلترا","en":"England","tier":"bank"},
     {"de":"der Engländer / die Engländerin","p":"eng-len-der / eng-len-de-rin","ar":"إنجليزي/إنجليزية","en":"English (m/f)","tier":"bank"},
     {"de":"der Türke / die Türkin","p":"tuer-ke / tuer-kin","ar":"تركي/تركية","en":"Turkish (m/f)","tier":"bank"},
-    {"de":"Türkisch","p":"tuer-kish","ar":"التركي","en":"Turkish","tier":"bank"},
+    {"de":"Türkisch","p":"tuer-kish","ar":"التركية","en":"Turkish","tier":"bank"},
     {"de":"Syrien","p":"zy-ri-en","ar":"سوريا","en":"Syria","tier":"bank"},
     {"de":"der Syrer / die Syrerin","p":"zy-rer / zy-re-rin","ar":"سوري/سورية","en":"Syrian (m/f)","tier":"bank"},
     {"de":"Marokko","p":"ma-rok-ko","ar":"المغرب","en":"Morocco","tier":"bank"},
@@ -14009,11 +14012,28 @@ function playAudioUrl(src,onfail){
   try{
     const a=window.__clipAudio||(window.__clipAudio=new Audio());
     a.pause();a.src=src;a.currentTime=0;a.onerror=()=>{if(onfail)onfail();};
+    try{const wr=window.__wordRateNext||1;window.__wordRateNext=null;a.playbackRate=wr;}catch(e){}
     a.onended=()=>hideStopBar();
     const pr=a.play();if(pr&&pr.catch)pr.catch(()=>{if(onfail)onfail();});
     showStopBar();
     return true;
   }catch(e){if(onfail)onfail();return false;}
+}
+/* ---------- pronunciation speed for the word clips (not the videos) ---------- */
+function wordRate(){
+  try{const r=parseFloat(localStorage.getItem('kd_wordrate')||'1');
+    return (r===0.5||r===0.75||r===1)?r:1;}catch(e){return 1;}
+}
+function setWordRate(r){
+  try{localStorage.setItem('kd_wordrate',String(r));}catch(e){}
+  try{const a=window.__clipAudio;if(a)a.playbackRate=r;}catch(e){}
+  try{document.querySelectorAll('.ratebox button').forEach(b=>b.classList.toggle('on',parseFloat(b.dataset.r)===r));}catch(e){}
+}
+function rateBox(){
+  const r=wordRate();
+  const lbl=(S.lang==='ar')?'سرعة النطق':'Pronunciation speed';
+  return `<span class="ratebox" role="group" aria-label="${lbl}">`+[1,0.75,0.5].map(x=>
+    `<button type="button" data-r="${x}" class="${x===r?'on':''}" onclick="event.stopPropagation();setWordRate(${x})">${x===1?'1×':x+'×'}</button>`).join('')+`</span>`;
 }
 function speak(text){
   const t0=String(text).replace(/^\[.*?\]\s*/,'');
@@ -14023,6 +14043,7 @@ function speak(text){
     const ov=(typeof window!=='undefined'&&window.WORDCLIP)||null;
     if(ov&&ov[slug])slug=ov[slug];
   }catch(e){}
+  try{window.__wordRateNext=wordRate();}catch(e){}
   /* 1) the clip library: each clip is a small file, fetched the first time it is used */
   try{
     if(typeof clipPlay==='function'&&clipPlay(slug,()=>{}))return true;
@@ -14597,7 +14618,7 @@ function stepVocab(u,finishKey){
   const bankBlock=bank.length?`<details class="bankbox"><summary>${S.lang==='ar'?'كلمات إضافية (بنك اختياري)':'Extra words (optional bank)'} · ${bank.length}</summary>
     <div class="tiny muted" style="margin:6px 0 10px">${S.lang==='ar'?'دي كلمات اختيارية مش داخلة المراجعة. اختار اللي يخصك بس — في وحدة التعريف اختار بلدك وجنسيتك ولغتك.':'Optional words, not added to review. Pick only what applies to you — in the introduction unit, your own country, nationality and language.'}</div>
     ${vocabColumns(bank)}</details>`:'';
-  return (finishKey==='hello'?videoPlaceholder('hello'):convOursBlock(u,'vocab'))+`<div class="card"><div class="row between"><b>${esc(t('vocab'))}</b><span class="pill">${core.length}${bank.length?' + '+bank.length:''}</span></div>
+  return (finishKey==='hello'?videoPlaceholder('hello'):convOursBlock(u,'vocab'))+`<div class="card"><div class="row between"><b>${esc(t('vocab'))}</b><span class="pill">${core.length}${bank.length?' + '+bank.length:''}</span>${rateBox()}</div>
     <div class="tiny muted" style="margin:4px 0 8px">${esc(t('step2'))}</div>
     <div class="tiny muted" style="margin-bottom:10px">${esc(t('artCols'))}</div>
     ${vocabColumns(core)}${bankBlock}
