@@ -31,6 +31,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-21 | Word audio, second batch: the 27 words that were playing another word now play their own recording (`a/pk-6.bin`, 89,235 bytes, 27 clips, Charon, 16 kHz mono 24 kbps). Their 27 `WORDCLIP` overrides are gone; 6 overrides that used to borrow one of those keys now point at a `~old` shadow key holding the old bytes, so those dialogue lines and exercise items still say the right thing. The old bytes stay in the packs, nothing was deleted. `CLIPIDX.w` 1216 -> 1222 entries (27 replaced in place, 6 shadow keys added). |
 | 2026-12-21 | Word audio, third batch: the 170 keys the recognition audit found are re-recorded (`a/pk-7.bin`, 1,352,502 bytes, 170 clips, Charon, 16 kHz mono 24 kbps) and their index entries replaced in place. 34 `WORDCLIP` overrides dropped, 6 re-pointed at `~old` shadow keys holding the bytes they used to borrow, so the dialogue lines and exercise items that depended on those keys still say the right thing. `CLIPIDX.w` 1222 -> 1228 entries. |
 | 2026-12-21 | Word audio, finished. (1) 238 word clips that had no audio at all: `a/pk-5.bin`, entries added. (2) 27 words that played another word: `a/pk-6.bin`, entries replaced, their overrides dropped. (3) A recognition pass over all 978 library clips found the library was generated in one shifted batch; 170 keys whose own recording said a different word were re-recorded and replaced in place (`a/pk-7.bin`), with 34 overrides dropped and 12 re-pointed at `~old` shadow keys that keep the bytes they used to borrow. (4) 4 of those 170 re-recorded again (`a/pk-8.bin`). `CLIPIDX.w` 978 -> 1228 entries, `WORDCLIP` 73 -> 12. (5) A pronunciation speed control (1x / 0.75x / 0.5x, remembered, word clips only, separate from video speed) in the words card header. (6) Four Arabic language names corrected (Französisch, Italienisch, Spanisch, Türkisch). Old bytes were never deleted. |
+| 2026-12-21 | The 84 optional "bank" words are merged into their unit vocabulary lists (u1 27, u4 2, u8 11, u9 4, u12 34, u13 2, u14 3, u22 1): the `tier` flag is gone, so they render as ordinary rows with the same article, plural and speaker button, and the separate "Extra words" block no longer appears. No duplicates were found against the unit lists. All 84 already had clips from the 238 batch. |
 
 ## Changelog
 
@@ -46,6 +47,7 @@ This file is the shared ground truth for every assistant working on this repo. *
 | 2026-12-21 | Instinct | 27 corrected word clips in `a/pk-6.bin`, 27 `WORDCLIP` overrides dropped, 6 re-pointed to `~old` shadow keys | this commit |
 | 2026-12-21 | Instinct | 170 corrected word clips in `a/pk-7.bin`, 34 `WORDCLIP` overrides dropped, 6 re-pointed to `~old` shadow keys | this commit |
 | 2026-12-21 | Instinct | Word audio finished: `a/pk-5..8.bin`, `CLIPIDX.w` 978 -> 1228, `WORDCLIP` 73 -> 12, pronunciation speed control, four Arabic language-name fixes | this commit |
+| 2026-12-21 | Instinct | Merged the 84 bank words into the unit vocab lists (no tier flag, no separate block) | this commit |
 
 ## Repo map
 
