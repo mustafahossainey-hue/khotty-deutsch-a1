@@ -14270,11 +14270,11 @@ function markDone(uid,k){
   save();}
 /* one canonical step order for every lesson: words, listen, grammar, dialogue, drills.
    the starter unit keeps its own order (alphabet, sounds, numbers first). */
-const STEP_ORDER=['dlg','vocab','lis','gram','lesen','sprechen','ex'];
+const STEP_ORDER=['vocab','lis','gram','conv','lesen','sprechen','ex']; /* 6 stations, no lesson/dialogue station in A1 units */
 const STEP_ORDER_S0=['letters','hello','numbers','money','time','dialogue','training'];
-function unitSteps(u){const st=(u.steps||['dlg','vocab','gram','ex']).filter(k=>k!=='lis')
+function unitSteps(u){const st=(u.steps||['vocab','gram','ex']).filter(k=>k!=='lis'&&(u.id==='s0'||k!=='dlg'))
   .filter(k=>k!=='schreiben'&&(k!=='lesen'||u.lesen)&&(k!=='sprechen'||u.sprechen));
-  if(u.id!=='s0'&&u.dlg&&st.indexOf('dlg')<0)st.unshift('dlg');
+  if(u.id!=='s0'&&st.indexOf('conv')<0&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id]))){const g=st.indexOf('gram');st.splice(g>=0?g+1:st.length,0,'conv');}
   const starter=u.id==='s0'||st.indexOf('letters')>=0;
   const ord=starter?STEP_ORDER_S0:STEP_ORDER;
   return st.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});}
@@ -14405,7 +14405,7 @@ function viewUnit(){
   const p=unitProgress(u),ar=S.lang==='ar';
   /* the licensed conversation video is its own station, after the grammar station */
   const disp=unitSteps(u).slice();const gAt=disp.indexOf('gram');
-  if((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id]))disp.splice(gAt>=0?gAt+1:disp.length,0,'conv');
+  if(disp.indexOf('conv')<0&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id])))disp.splice(gAt>=0?gAt+1:disp.length,0,'conv');
   const num=parseInt(u.num||'0',10)||0;
   const sec=u.id==='s0'?{cls:'orange',col:'#0077ff',dark:'#005fc4'}
     :num<=6?{cls:'green',col:'#00a8e8',dark:'#0077b6'}
@@ -14476,7 +14476,7 @@ function renderStep(u,k){
   if(k==='dialogue')return stepHeader(u,names.dialogue,'dialogue')+stepDlg(u);
   if(k==='training')return stepHeader(u,names.training,'training')+stepTraining(u);
   if(k==='conv')return stepHeader(u,names.conv,'conv')+convBlock(u);
-  if(k==='dlg')return stepHeader(u,names.dlg,'dlg')+stepDlg(u); /* lesson station: original written dialogue */
+  if(k==='dlg')return stepHeader(u,names.vocab,'vocab')+stepVocab(u); /* legacy lesson/dialogue link opens words station */
   if(k==='vocab')return stepHeader(u,names.vocab,'vocab')+stepVocab(u);
   if(k==='gram')return stepHeader(u,names.gram,'gram')+stepGram(u);
   if(k==='lesen')return stepHeader(u,names.lesen,'lesen')+stepLesen(u);
@@ -14487,7 +14487,7 @@ function renderStep(u,k){
   if(k==='alphabet')return stepHeader(u,names.alphabet,'alphabet')+stepAlphabet(u);
   if(k==='sounds')return stepHeader(u,names.sounds,'sounds')+stepSounds(u);
   if(k==='numbers')return stepHeader(u,names.numbers,'numbers')+stepNumbers(u);
-  return stepHeader(u,names.dlg,'dlg')+stepDlg(u);
+  return stepHeader(u,names.vocab,'vocab')+stepVocab(u);
 }
 function finishBar(u,k,label){return `<div class="spacer"></div><button class="btn" onclick="markDone('${u.id}','${k}');go('#/unit/${u.id}')">${esc(label||t('next'))} ›</button>`;}
 
@@ -17538,7 +17538,7 @@ const GATE_PASS=85,GATE_N=20;
 S.gate=S.gate||{};
 function gateStations(u){
   const disp=unitSteps(u).slice();const gAt=disp.indexOf('gram');
-  if(u.id!=='s0'&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id])))
+  if(u.id!=='s0'&&disp.indexOf('conv')<0&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id])))
     disp.splice(gAt>=0?gAt+1:disp.length,0,'conv');
   return disp;
 }
