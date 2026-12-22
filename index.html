@@ -14010,7 +14010,7 @@ const UI={
   lesson:'الدرس', vocab:'الكلمات', gram:'القواعد', ex:'التدريبات',
   lesen:'القراءة · Lesen', schreiben:'محطة الكتابة · Schreiben', sprechen:'محطة الكتابة · Schreiben',
   lesenSub:'نص شامل لليونت كلها بكلماتها وقواعدها، كلمات الدرس بالأحمر، وأسئلة فهم', schreibenSub:'أسئلة ورا بعض، سؤال سؤال، بإجابات نموذجية', sprechenSub:'أسئلة ورا بعض: محادثة مع زميل وبعدها أسئلة كتابة، سؤال سؤال، بإجابات نموذجية',
-  dlg:'الدرس', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · الحوار', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
+  dlg:'الدرس', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · محادثة الأساسيات', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
   step1:'حوار قصير', step2:'كلمات بنطقها', step3:'القواعد في صفحة', step4:'تدريبات بتصحح نفسها',
   play:'اسمع', slow:'بالراحة', playAll:'شغّل الحوار كله',
   plural:'الجمع', meaning:'المعنى',
@@ -14062,7 +14062,7 @@ const EN={
   lesson:'Dialogue', vocab:'Vocabulary', gram:'Grammar', ex:'Exercises',
   lesen:'Reading · Lesen', schreiben:'Writing station · Schreiben', sprechen:'Writing station · Schreiben',
   lesenSub:'A comprehensive text covering the whole unit, lesson words in red, and comprehension questions', schreibenSub:'Questions one after another, with model answers', sprechenSub:'Questions one after another: a partner role-play, then writing questions, with model answers',
-  dlg:'Lesson', alphabet:'Alphabet', sounds:'Reading rules', numbers:'3 · Numbers', money:'4 · Money and prices', time:'5 · Time and days', letters:'1 · Letters, sounds and spelling', hello:'2 · Greetings and simple intro', gate:'6 · Gateway dialogue and check', dialogue:'6 · Dialogue', training:'7 · Training and check', lettersSub:'Letters, sound patterns, spelling your name and email', helloSub:'Greetings and a simple self-introduction', numbersSub:'Numbers 0–100, the 21–99 rule and hundert', moneySub:'Euros, cents, prices and simple payment', timeSub:'Weekdays, telling the time and halb', gateSub:'A dialogue that combines it all, then a light check', dialogueSub:'A dialogue that combines it all, on its own', trainingSub:'24 exercises with instant marking, on their own',
+  dlg:'Lesson', alphabet:'Alphabet', sounds:'Reading rules', numbers:'3 · Numbers', money:'4 · Money and prices', time:'5 · Time and days', letters:'1 · Letters, sounds and spelling', hello:'2 · Greetings and simple intro', gate:'6 · Gateway dialogue and check', dialogue:'6 · Foundation conversation', training:'7 · Training and check', lettersSub:'Letters, sound patterns, spelling your name and email', helloSub:'Greetings and a simple self-introduction', numbersSub:'Numbers 0–100, the 21–99 rule and hundert', moneySub:'Euros, cents, prices and simple payment', timeSub:'Weekdays, telling the time and halb', gateSub:'A dialogue that combines it all, then a light check', dialogueSub:'A dialogue that combines it all, on its own', trainingSub:'24 exercises with instant marking, on their own',
   step1:'Short dialogue', step2:'Words with pronunciation', step3:'Grammar on one page', step4:'Exercises that mark themselves',
   play:'Listen', slow:'Slowly', playAll:'Play the whole dialogue',
   plural:'plural', meaning:'meaning',
@@ -14496,7 +14496,7 @@ function finishBar(u,k,label){return `<div class="spacer"></div><button class="b
 function videoFile(kind,uid){return kind==='gram'?('deutsch-a1-grammar-'+uid+'.mp4'):('deutsch-a1-video-'+uid+'.mp4');}
 function videoPlaceholder(station){
   const titles={hello:{ar:'سلام وتعريف بسيط',en:'Greetings and simple intro'},money:{ar:'الفلوس والسعر',en:'Money and prices'},time:{ar:'الساعة والأيام',en:'Time and days'},
-    dialogue:{ar:'الحوار',en:'Dialogue'},training:{ar:'التدريب والاختبار',en:'Training and check'}};
+    dialogue:{ar:'محادثة الأساسيات',en:'Foundation conversation'},training:{ar:'التدريب والاختبار',en:'Training and check'}};
   const title=titles[station]?L(titles[station]):station;
   return `<div class="card vidcard">
     <div class="row between" style="align-items:center;margin-bottom:8px">
@@ -15946,7 +15946,7 @@ function platform(){const u=(navigator.userAgent||'').toLowerCase();
   return 'other';}
 const VUI={
  ar:{title:'الصوت والنطق',lead:'كل الأصوات جوه التطبيق نفسه: 978 تسجيل للكلمات، و96 للجمل، و23 حوار كامل. بيشتغلوا من غير إنترنت ومن غير أي إعداد على الموبايل.',
-  android:['اضغط أي كلمة فيها أيقونة السماعة وهتسمعها فورًا','الحوار كامل في صفحة الحوار: زرار «شغّل الحوار كله»',
+  android:['اضغط أي كلمة فيها أيقونة السماعة وهتسمعها فورًا','الحوار كامل في صفحة محادثة الأساسيات: زرار «شغّل الحوار كله»',
    'الصوت بيشتغل حتى في وضع الطيران','لو مفيش صوت خالص، اتأكد إن الموبايل مش على صامت'],
   ios:['اضغط أيقونة السماعة جنب أي كلمة','الحوار كامل من زرار «شغّل الحوار كله»',
    'الصوت بيشتغل أوفلاين','لو مفيش صوت، شيل الموبايل من وضع الصامت'],
