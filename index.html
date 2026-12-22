@@ -95,10 +95,14 @@ p{margin:0 0 10px}
 .convline.on.cvde,.convline.on.cvtr{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .convline.on.cvde{min-height:2.7em}
 .convline.on.cvtr{min-height:3.1em}
-.convov.ours{background:linear-gradient(to top,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 100%)}
-.convov.ours .cvde{color:#FFD400}
+/* vocabulary + lesson conversation: extra-conversation layout/style
+   (transcript on the video, translation under it, dark scrim, teal toggles
+   and speed row unchanged) in our colors: German yellow, lesson words red
+   bold, translation black on a white/light pill under the German line */
+.convov.ours .cvde{color:#FFD400;font-size:17px;font-weight:800}
 .convov.ours .cvde .lesson-word{color:#FF3B30;font-weight:900;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(255,59,48,.45)}
-.convov.ours .cvtr{color:#000;background:rgba(255,255,255,.92);border-radius:8px;padding:2px 8px;text-shadow:none}
+.convov.ours .cvtr{color:#111;background:rgba(255,255,255,.94);border-radius:10px;
+  padding:4px 10px;margin-top:4px;text-shadow:none;font-weight:600}
 .convattr{font-size:10px;color:#7e8f88;margin-top:10px;line-height:1.5}
 
 .unit{display:flex;gap:13px;align-items:center;padding:13px 14px;border-radius:16px;background:var(--card);
@@ -291,6 +295,16 @@ input.ans:focus{outline:0;border-color:var(--accent)}
 @media (prefers-reduced-motion: reduce){.dlg{transition:none}}
 .vidcard{padding:10px}
 .vidwrap{position:relative;border-radius:12px;overflow:hidden;background:#0b1512}
+/* fullscreen keeps transcript+translation: fullscreen the container, not the video alone */
+.vidwrap:fullscreen,.vidwrap:-webkit-full-screen{width:100%;height:100%;border-radius:0;background:#000}
+.vidwrap:fullscreen .vidplayer,.vidwrap:-webkit-full-screen .vidplayer{width:100%;height:100%;max-height:none;object-fit:contain}
+.vidwrap.pseudofs{position:fixed;inset:0;z-index:9999;border-radius:0;background:#000}
+.vidwrap.pseudofs .vidplayer{width:100%;height:100%;max-height:none;object-fit:contain}
+.vidwrap:fullscreen .convov,.vidwrap.pseudofs .convov{padding:40px 18px 64px}
+.vidwrap:fullscreen .convline.cvde,.vidwrap.pseudofs .convline.cvde{font-size:22px}
+.vidwrap:fullscreen .convline.cvtr,.vidwrap.pseudofs .convline.cvtr{font-size:17px}
+.convfs{position:absolute;top:8px;inset-inline-end:8px;z-index:5;width:38px;height:38px;border:0;border-radius:10px;
+  background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:1;cursor:pointer}
 .vidplayer{display:block;width:100%;max-height:64vh;background:#0b1512}
 .vidnote{display:none;flex-direction:column;gap:4px;padding:22px 16px;text-align:center;color:#dfeee8}
 .vidnote b{font-size:15px}
@@ -14336,7 +14350,7 @@ function videoBlock(kind,u,forceKey){
     ? `<iframe class="vidplayer vidframe" id="vid-${kind}-${u.id}${forceKey?'-'+forceKey:''}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}"
         src="${esc(url)}" allow="autoplay; fullscreen" allowfullscreen style="height:56vh;border:0"></iframe>`
     : `<video class="vidplayer" id="vid-${kind}-${u.id}${forceKey?'-'+forceKey:''}" data-file="${esc(f)}" data-kind="${kind}" data-uid="${u.id}" data-capkey="${key}"
-        style="display:${url?'':'none'}" controls playsinline preload="metadata"
+        style="display:${url?'':'none'}" controls controlslist="nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="metadata"
         poster="${posterFor(key)}" ${url?`src="${esc(url)}"`:''}
         onerror="vidFail('${kind}','${u.id}${forceKey?'-'+forceKey:''}')" onloadeddata="vidOk('${kind}','${u.id}${forceKey?'-'+forceKey:''}')"></video>`;
   return `<div class="card vidcard">
@@ -14418,6 +14432,15 @@ const CONVOURS={"u1":[{"id":"u1-ours","file":"https://github.com/mustafahossaine
    each on its own toggle, driven by per-line cues (s/e, seconds into the cut)
    stored in content_conv.js. */
 const CONVSTATE={tx:false,tr:false};
+function convFullscreen(btn){
+  const wrap=btn.closest('.vidwrap');if(!wrap)return;
+  if(document.fullscreenElement||document.webkitFullscreenElement){
+    (document.exitFullscreen||document.webkitExitFullscreen).call(document);return;}
+  if(wrap.classList.contains('pseudofs')){wrap.classList.remove('pseudofs');return;}
+  const req=wrap.requestFullscreen||wrap.webkitRequestFullscreen;
+  if(req){const p=req.call(wrap);if(p&&p.catch)p.catch(()=>wrap.classList.add('pseudofs'));}
+  else wrap.classList.add('pseudofs'); /* iPhone Safari: no element fullscreen, fixed overlay keeps captions */
+}
 function convToggle(k,uid){
   CONVSTATE[k]=!CONVSTATE[k];
   const b=document.getElementById('cvb-'+k+'-'+uid);
@@ -14459,7 +14482,7 @@ function convSync(uid){
 
 
 /* Highlight the current lesson's target vocabulary inside our German transcript.
-   Base line stays yellow; lesson words (incl. common inflected forms) are red. */
+   Base line stays white (extra-conversation style); lesson words (incl. common inflected forms) are red. */
 const CONV_WORD_FORMS={
   'heißen':['heißen','heiße','heißt','heisst'],
   'kommen':['kommen','komme','kommst','kommt'],
@@ -14536,14 +14559,15 @@ function convOursBlock(u,place){
       <b style="font-size:14px">${esc(ar?c.title.ar:c.title.en)}</b>
       <span class="tiny muted">${esc(c.sub)}</span></div>
     <div class="vidwrap">
-      <video class="vidplayer" id="vid-conv-${c.id}" controls playsinline preload="metadata" src="${esc(c.file)}"></video>
-      <div class="convov ours${(tx||tr)?' on':''}" id="convov-${c.id}">
+      <video class="vidplayer" id="vid-conv-${c.id}" controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="metadata" src="${esc(c.file)}"></video>
+      <button class="convfs" aria-label="Fullscreen" onclick="convFullscreen(this)">⛶</button>
+      <div class="convov ours${place==='vocab'?' vocab':''}${(tx||tr)?' on':''}" id="convov-${c.id}">
         <div class="convline cvde${tx?' on':''}" id="cvde-${c.id}" dir="ltr"></div>
         <div class="convline cvtr${tr?' on':''}" id="cvtr-${c.id}"></div>
       </div>
     </div>
     <div class="convbtns">
-      <button class="btn sm${tx?'':' ghost'}" id="cvb-tx-${c.id}" onclick="convToggle('tx','${c.id}')">${esc(ar?'نص المحادثة':'Transcript')}</button>
+      <button class="btn sm${tx?'':' ghost'}" id="cvb-tx-${c.id}" onclick="convToggle('tx','${c.id}')">${esc(ar?('النص الألماني'):'Transcript')}</button>
       <button class="btn sm${tr?'':' ghost'}" id="cvb-tr-${c.id}" onclick="convToggle('tr','${c.id}')">${esc(ar?'الترجمة':'Translation')}</button>
     </div>
     ${speedRow('vid-conv-'+c.id)}
@@ -14561,8 +14585,9 @@ function convBlock(u){
       <b style="font-size:14px">${esc(ar?'محادثة إضافية':'Extra conversation')}</b>
       <span class="tiny muted">${esc((ar?c.chapter.ar:c.chapter.en)+' · '+c.title)}</span></div>
     <div class="vidwrap">
-      <video class="vidplayer" id="vid-conv-${u.id}" controls playsinline preload="metadata"
+      <video class="vidplayer" id="vid-conv-${u.id}" controls controlslist="nofullscreen nodownload noremoteplayback" disablepictureinpicture oncontextmenu="return false" playsinline preload="metadata"
         src="${esc(c.file)}" poster="posters/conv-${u.id}.jpg"></video>
+      <button class="convfs" aria-label="Fullscreen" onclick="convFullscreen(this)">⛶</button>
       <div class="convov${(tx||tr)?' on':''}" id="convov-${u.id}">
         <div class="convline cvde${tx?' on':''}" id="cvde-${u.id}" dir="ltr"></div>
         <div class="convline cvtr${tr?' on':''}" id="cvtr-${u.id}"></div>
