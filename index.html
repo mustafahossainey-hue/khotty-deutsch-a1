@@ -469,6 +469,14 @@ body{font-weight:600}
 .exambanner b{font-size:19px;display:block}
 .exambanner span{font-size:13px;font-weight:700;opacity:.85}
 @media(max-width:380px){.pnode{height:112px}.pnode .ball{width:78px;height:78px;font-size:36px}.pnode .plab b{font-size:15px}.pnode .plab span{font-size:13px}}
+
+/* true Duolingo winding path inside units */
+.ubanner{margin-top:14px}
+.upath{padding-top:42px}
+.upath .pnode{text-align:inherit}
+.upath .plab{width:152px}
+.upath .plab b{font-size:16px}
+.upath .plab span{font-size:13px}
 </style>
 </head>
 <body>
@@ -14344,22 +14352,46 @@ function viewUnit(){
   if(!isUnlocked(u))return lockedView(u);
   if(ROUTE.step)return renderStep(u,ROUTE.step);
   S.lastUnit=u.id;save();
-  const p=unitProgress(u);
-  /* the licensed conversation video is its own card, after the grammar card */
+  const p=unitProgress(u),ar=S.lang==='ar';
+  /* the licensed conversation video is its own station, after the grammar station */
   const disp=unitSteps(u).slice();const gAt=disp.indexOf('gram');
   if((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id]))disp.splice(gAt>=0?gAt+1:disp.length,0,'conv');
-  const steps=disp.map(k=>{const m=STEP_META[k]||['•',''];const d=isDone(u.id,k);
-    return `<button class="step ${d?'done':''}" onclick="go('#/unit/${u.id}/${k}')">
-      <div class="ic">${m[0]}</div><div class="txt"><b>${esc(stepName(k))}</b><span>${esc(k==='conv'?(S.lang==='en'?'Timed video, transcript and translation':'فيديو بترجمة ونص متزامن'):(t(m[1])||''))}</span></div>
-      <div class="go">${d?'✓':'›'}</div></button>`;}).join('');
+  const num=parseInt(u.num||'0',10)||0;
+  const sec=u.id==='s0'?{cls:'orange',col:'#ff9600',dark:'#e08600'}
+    :num<=6?{cls:'green',col:'#58cc02',dark:'#46a302'}
+    :num<=12?{cls:'blue',col:'#1cb0f6',dark:'#1899d6'}
+    :num<=17?{cls:'purple',col:'#ce82ff',dark:'#a560e8'}
+    :{cls:'red',col:'#ff4b4b',dark:'#d33131'};
+  const curAt=disp.findIndex(k=>!isDone(u.id,k));
+  const offs=[0,52,84,52,0,-52,-84,-52];
+  const node=(k,i)=>{
+    const m=STEP_META[k]||['•',''],done=isDone(u.id,k),isCur=i===curAt,locked=!done&&!isCur;
+    const off=offs[i%offs.length];
+    const bg=locked?'#e5e5e5':sec.col,bd=locked?'#cfcfcf':sec.dark;
+    const glyph=done?'✓':(locked?icon('lock',36):'★');
+    const sub=k==='conv'?(ar?'فيديو بترجمة ونص متزامن':'Timed video, transcript and translation'):(t(m[1])||'');
+    const labSide='margin-left:'+(off>0?off-208:off+58)+'px;text-align:'+(off>0?'right':'left');
+    const bubble=isCur?`<span class="pbubble" style="left:50%;margin-left:${off}px">${ar?'كمّل من هنا':'Continue'}</span>`:'';
+    const status=done?(ar?'خلصت':'Done'):isCur?(ar?'المحطة الحالية':'Current station'):(ar?'لسه':'Up next');
+    return `<button type="button" class="pnode ${locked?'locked':''}" onclick="go('#/unit/${u.id}/${k}')" aria-label="${esc(stepName(k))}">
+      ${bubble}
+      <span class="ball" style="left:50%;margin-left:${off-44}px;background:${bg};border-bottom:8px solid ${bd};color:${locked?'#afafaf':'#fff'}">${glyph}<span class="nb" style="color:${locked?'#afafaf':sec.dark}">${i+1}</span></span>
+      <span class="plab" style="${labSide}"><b>${esc(stepName(k))}</b><span>${esc(sub)}</span><span class="pp" style="color:${locked?'#afafaf':sec.dark}">${status}</span></span>
+    </button>`;
+  };
+  const dots=(i)=>{const a=offs[i%offs.length],b=offs[(i+1)%offs.length];
+    return `<div class="pdots" aria-hidden="true">${[0.33,0.66].map(f=>`<i style="left:50%;margin-left:${Math.round(a+(b-a)*f)}px;top:${Math.round(f*14)}px"></i>`).join('')}</div>`;};
+  const steps=disp.map((k,i)=>node(k,i)+(i<disp.length-1?dots(i):'')).join('');
+  const bannerTitle=u.id==='s0'?(ar?'محطات الأساسيات':'Foundation stations'):(ar?'محطات الوحدة':'Unit stations');
   return `<div class="top row" style="position:static;background:none;padding-inline:0">
-      <button class="icobtn" onclick="go('#/')">${S.lang==='ar'?'→':'←'}</button>
+      <button class="icobtn" onclick="go('#/')">${ar?'→':'←'}</button>
       <div style="flex:1"><div class="tiny muted">${esc(t('ribbonHint'))} ${esc(u.num||'0')}</div>
       <h1 style="font-size:21px"><span class="de">${esc(u.de)}</span></h1></div>
       <div class="pill ${p.pct===100?'on':''}">${p.pct}%</div></div>
     <div class="small muted" style="margin:-4px 0 12px">${mix(L(u.title))}</div>
-    <div class="bar" style="margin-bottom:16px"><i style="width:${p.pct}%"></i></div>
-    ${steps}
+    <div class="bar"><i style="width:${p.pct}%"></i></div>
+    <div class="hbanner ubanner ${sec.cls}"><div><b>${bannerTitle}</b><span>${esc(u.de)} · ${esc(L(u.title))}</span></div><span class="hpill">${p.n}/${p.total}</span></div>
+    <div class="pathwrap upath">${steps}</div>
     ${u.id==='s0'?`<div class="grid3" style="margin-top:14px;gap:8px">
       <button class="btn ghost sm" onclick="openPdf('s0a')">${esc(t('pdfLetters'))}</button>
       <button class="btn ghost sm" onclick="openPdf('s0b')">${esc(t('pdfReading'))}</button>
@@ -14368,6 +14400,7 @@ function viewUnit(){
     ${S.scores[u.id]?`<div class="card" style="margin-top:14px"><div class="row between"><span class="small muted">${esc(t('score'))}</span>
       <b><bdi dir="ltr">${S.scores[u.id].right} / ${S.scores[u.id].total}</bdi></b></div></div>`:''}`;
 }
+
 function stepHeader(u,title,stepKey){return `<div class="top row" style="position:static;background:none;padding-inline:0">
   <button class="icobtn" onclick="go('#/unit/${u.id}')">${S.lang==='ar'?'→':'←'}</button>
   <div style="flex:1;min-width:0"><div class="tiny muted">${esc(u.num||'')} · <span class="de">${esc(u.de)}</span></div>
