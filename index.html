@@ -399,6 +399,76 @@ body{font-weight:600}
 .langpill{border:2px solid var(--line);background:#fff}
 .langpill button.on{background:#d7ffb8;color:#46a302;box-shadow:none}
 .logo{border-radius:50%}
+
+/* home top redesign: compact stats, tools row, section banner, path node */
+.hstats{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 12px}
+.hstat{display:flex;align-items:center;gap:5px;font-weight:900;font-size:17px}
+.hstat svg{display:block}
+.hstat.flame{color:#ff9600}.hstat.gem{color:#1cb0f6}.hstat.heart{color:#ff4b4b}
+.hcontinue{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--line);border-bottom:4px solid var(--line);border-radius:999px;padding:7px 13px;font-family:inherit;font-weight:900;font-size:13px;color:#46a302;cursor:pointer;max-width:46%}
+.hcontinue .de{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.htools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:2px 0 18px}
+.htool{position:relative;background:none;border:0;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;padding:4px 0 0;color:var(--ink)}
+.htool .ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900}
+.htool:active .ic{transform:translateY(3px)}
+.htool .lb{font-size:13px;font-weight:800;line-height:1.2;text-align:center}
+.htool .bdg{position:absolute;top:-4px;inset-inline-end:calc(50% - 52px);background:#ff4b4b;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:900;z-index:2}
+.htool.review .ic{background:#58cc02;border-bottom:6px solid #46a302}
+.htool.articles .ic{background:#1cb0f6;border-bottom:6px solid #1899d6;flex-direction:column;line-height:1.05;font-size:14px}
+.htool.articles .ic small{font-size:10.5px}
+.htool.exam .ic{background:#ffc800;border-bottom:6px solid #e0a800}
+.htool.phrases .ic{background:#ce82ff;border-bottom:6px solid #a560e8}
+.hbanner{display:flex;align-items:center;justify-content:space-between;gap:10px;border-radius:20px;color:#fff;padding:14px 18px;margin:0 0 8px}
+.hbanner.orange{background:#ff9600;border-bottom:6px solid #e08600}
+.hbanner.green{background:#58cc02;border-bottom:6px solid #46a302;margin-top:20px}
+.hbanner b{font-size:19px;display:block;line-height:1.25}
+.hbanner span{font-size:13px;opacity:.92;font-weight:700}
+.hbanner .hpill{background:#fff;border-radius:999px;padding:5px 13px;font-weight:900;font-size:15px;flex:none}
+.hbanner.orange .hpill{color:#e08600}.hbanner.green .hpill{color:#46a302}
+.hpath{position:relative;padding:34px 0 6px}
+.hbubble{position:absolute;top:0;inset-inline-start:58%;transform:translateX(50%);background:#fff;border:2px solid var(--line);border-radius:16px;padding:7px 16px;font-weight:900;color:#46a302;font-size:14px;white-space:nowrap}
+[dir=ltr] .hbubble{transform:translateX(-50%)}
+.hbubble::after{content:"";position:absolute;bottom:-9px;inset-inline-start:50%;width:14px;height:14px;background:#fff;border-inline-end:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(50%) rotate(45deg)}
+[dir=ltr] .hbubble::after{transform:translateX(-50%) rotate(45deg)}
+.hnode{display:flex;align-items:center;gap:18px;width:100%;background:none;border:0;font-family:inherit;cursor:pointer;color:inherit;text-align:start;padding:6px 0}
+.hnode .ball{position:relative;flex:none;width:104px;height:104px;border-radius:50%;background:#ff9600;border-bottom:9px solid #e08600;color:#fff;display:flex;align-items:center;justify-content:center;font-size:46px;margin-inline-start:34%}
+.hnode:active .ball{transform:translateY(4px);border-bottom-width:5px}
+.hnode .ball .nb{position:absolute;top:-8px;inset-inline-end:-8px;width:34px;height:34px;border-radius:50%;background:#fff;border:2px solid var(--line);color:#ff9600;font-size:16px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.hnode .tx{min-width:0}
+.hnode .tx b{font-size:19px;display:block;line-height:1.3}
+.hnode .tx span{color:var(--muted);font-weight:700;font-size:14px;display:block;margin-top:2px}
+.hnode .bar{height:12px;margin-top:10px;min-width:130px}
+.hdots{display:flex;flex-direction:column;gap:9px;align-items:center;margin:8px 0 2px;margin-inline-start:calc(34% + 46px);width:12px}
+.hdots i{width:11px;height:11px;border-radius:50%;background:var(--line);display:block}
+@media(max-width:380px){.hnode .ball{width:88px;height:88px;margin-inline-start:26%}.hdots{margin-inline-start:calc(26% + 38px)}.hbubble{inset-inline-start:50%}.htool .ic{width:56px;height:56px}}
+
+/* true Duolingo winding path home */
+.hbanner.blue{background:#1cb0f6;border-bottom:6px solid #1899d6;margin-top:26px}
+.hbanner.purple{background:#ce82ff;border-bottom:6px solid #a560e8;margin-top:26px}
+.hbanner.red{background:#ff4b4b;border-bottom:6px solid #d33131;margin-top:26px}
+.hbanner.green{margin-top:26px}
+.hbanner.blue .hpill{color:#1899d6}.hbanner.purple .hpill{color:#a560e8}.hbanner.red .hpill{color:#d33131}
+.pathwrap{position:relative;padding:38px 0 4px}
+.pnode{position:relative;display:block;width:100%;height:122px;background:none;border:0;font-family:inherit;cursor:pointer;color:inherit;padding:0}
+.pnode .ball{position:absolute;top:8px;width:88px;height:88px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:900;transition:transform .08s}
+.pnode:active .ball{transform:translateY(4px)}
+.pnode .ball svg{display:block}
+.pnode .nb{position:absolute;top:-7px;inset-inline-end:-7px;min-width:30px;height:30px;padding:0 5px;border-radius:999px;background:#fff;border:2px solid var(--line);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.pnode .plab{position:absolute;top:24px;left:50%;width:150px}
+.pnode .plab b{font-size:17px;line-height:1.25;display:block;color:var(--ink)}
+.pnode .plab span{font-size:14px;font-weight:700;color:var(--muted);display:block;margin-top:3px;line-height:1.35}
+.pnode .plab .pp{font-size:12px;font-weight:900;margin-top:4px}
+.pnode.locked .plab b{color:#8a8a8a}
+.pdots{position:relative;height:26px}
+.pdots i{position:absolute;width:11px;height:11px;border-radius:50%;background:#e5e5e5;transform:translateX(-50%)}
+.pbubble{position:absolute;top:-34px;transform:translateX(-50%);background:#fff;border:2px solid var(--line);border-radius:14px;padding:6px 14px;font-weight:900;color:#46a302;font-size:14px;white-space:nowrap;z-index:3}
+.pbubble::after{content:"";position:absolute;bottom:-8px;left:50%;width:12px;height:12px;background:#fff;border-right:2px solid var(--line);border-bottom:2px solid var(--line);transform:translateX(-50%) rotate(45deg)}
+.exambanner{display:flex;align-items:center;gap:16px;width:100%;text-align:start;background:#ffc800;border:0;border-bottom:6px solid #e0a800;border-radius:20px;color:#3c3c3c;padding:16px 18px;margin:26px 0 8px;font-family:inherit;cursor:pointer}
+.exambanner:active{transform:translateY(3px);border-bottom-width:3px}
+.exambanner .ic{flex:none;width:62px;height:62px;border-radius:50%;background:#fff;color:#e0a800;display:flex;align-items:center;justify-content:center}
+.exambanner b{font-size:19px;display:block}
+.exambanner span{font-size:13px;font-weight:700;opacity:.85}
+@media(max-width:380px){.pnode{height:112px}.pnode .ball{width:78px;height:78px;font-size:36px}.pnode .plab b{font-size:15px}.pnode .plab span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -14211,62 +14281,57 @@ function viewHome(){
   const due=dueWords().length,tp=totalProgress();
   const cont=(S.lastUnit&&unitById(S.lastUnit))||COURSE.starter;
   const s=COURSE.starter,sp=unitProgress(s);
-  const unitCard=u=>{const p=unitProgress(u);const full=p.pct===100;const open=true;
-    return `<button class="unit ${full?'done':''}" onclick="go('#/unit/${u.id}')">
-      <div class="num">${!open?icon('lock',16):(full?'✓':esc(u.num||'0'))}</div>
-      <div class="txt"><b><span class="de">${esc(u.de)}</span></b>
-        <span>${esc(L(u.title))}</span>
-        <div class="bar"><i style="width:${p.pct}%"></i></div>
-        ${open?'':`<span class="tiny muted" style="display:block;margin-top:3px">${lockNote(u)}</span>`}</div>
-      <div class="pct">${open?p.n+'/'+p.total:icon('lock',14)}</div></button>`;};
-  return `<div class="hero card">
-    <div class="row between"><div><div class="small">${esc(t('streak'))}</div>
-      <div style="font-size:26px;font-weight:800;line-height:1.1;display:flex;align-items:center;gap:6px">${S.streak.n}<span style="opacity:.85">${icon('flame',22)}</span></div></div>
-      <div style="text-align:end"><div class="small">${esc(t('done'))}</div>
-      <div style="font-size:26px;font-weight:800;line-height:1.1">${tp.pct}%</div></div></div>
-    <div class="tiny" style="opacity:.65;margin-top:6px;font-family:ui-monospace,monospace;direction:ltr;text-align:start">${esc(window.BUILD||'')}</div>
-    <div class="bar" style="background:rgba(255,255,255,.22);margin-top:14px"><i style="width:${tp.pct}%;background:#fff"></i></div>
-    <button class="btn gold" style="margin-top:14px;justify-content:space-between;padding-inline:16px" onclick="go('#/unit/${cont.id}')">
-      <span style="text-align:start;line-height:1.25">${esc(t('continueT'))}<br><span class="de" dir="ltr" style="font-size:13px;font-weight:700;opacity:.85">${esc(cont.de)}</span></span>
-      <span style="font-size:19px;opacity:.8">${S.lang==='ar'?'\u2190':'\u2192'}</span></button>
+  const ar=S.lang==='ar';
+  const all=[s].concat(COURSE.units);
+  const cur=(cont&&unitProgress(cont).pct<100)?cont:(all.find(u=>unitProgress(u).pct<100)||all[all.length-1]);
+  const offs=[0,52,84,52,0,-52,-84,-52];
+  const secs=[
+    {cls:'orange',col:'#ff9600',dark:'#e08600',from:0,to:0,ar:'قبل ما تبدأ - الأساسيات',en:'Before you start - the basics'},
+    {cls:'green',col:'#58cc02',dark:'#46a302',from:1,to:6,ar:'القسم 1 - حياتك اليومية',en:'Section 1 - Your daily life'},
+    {cls:'blue',col:'#1cb0f6',dark:'#1899d6',from:7,to:12,ar:'القسم 2 - بره البيت',en:'Section 2 - Out and about'},
+    {cls:'purple',col:'#ce82ff',dark:'#a560e8',from:13,to:17,ar:'القسم 3 - مواقف حقيقية',en:'Section 3 - Real situations'},
+    {cls:'red',col:'#ff4b4b',dark:'#d33131',from:18,to:22,ar:'القسم 4 - لحد الامتحان',en:'Section 4 - Up to the exam'}
+  ];
+  const node=(u,sec,i)=>{
+    const p=unitProgress(u),done=p.pct===100,isCur=u.id===cur.id,started=p.n>0;
+    const locked=!done&&!isCur&&!started;
+    const off=offs[i%offs.length];
+    const bg=locked?'#e5e5e5':sec.col, bd=locked?'#cfcfcf':sec.dark;
+    const glyph=done?'✓':(locked?icon('lock',36):'★');
+    const labSide='margin-left:'+(off>0?off-208:off+58)+'px;text-align:'+(off>0?'right':'left');
+    const bubble=isCur?`<span class="pbubble" style="left:50%;margin-left:${off}px">${ar?'كمّل من هنا':'Continue'}</span>`:'';
+    return `<div class="pnode ${locked?'locked':''}" role="button" tabindex="0" onclick="go('#/unit/${u.id}')" aria-label="${esc(u.de)} - ${esc(L(u.title))}">
+      ${bubble}
+      <span class="ball" style="left:50%;margin-left:${off-44}px;background:${bg};border-bottom:8px solid ${bd};color:${locked?'#afafaf':'#fff'}">${glyph}<span class="nb" style="color:${locked?'#afafaf':sec.dark}">${esc(u.num||'0')}</span></span>
+      <span class="plab" style="${labSide}"><b dir="ltr">${esc(u.de)}</b><span>${esc(L(u.title))}</span><span class="pp" style="color:${locked?'#afafaf':sec.dark}">${p.n}/${p.total} · ${p.pct}%</span></span>
+    </div>`;
+  };
+  const dots=(i)=>{const a=offs[i%offs.length],b=offs[(i+1)%offs.length];
+    return `<div class="pdots" aria-hidden="true">${[0.33,0.66].map(f=>`<i style="left:50%;margin-left:${Math.round(a+(b-a)*f)}px;top:${Math.round(f*14)}px"></i>`).join('')}</div>`;};
+  const path=secs.map(sec=>{
+    const units=all.slice(sec.from,sec.to+1);
+    const dn=units.reduce((a,u)=>a+unitProgress(u).n,0),tt=units.reduce((a,u)=>a+unitProgress(u).total,0);
+    const pct=tt?Math.round(100*dn/tt):0;
+    let h=`<div class="hbanner ${sec.cls}"><div><b>${ar?sec.ar:sec.en}</b></div><span class="hpill">${pct}%</span></div><div class="pathwrap">`;
+    units.forEach((u,j)=>{const i=sec.from+j;h+=node(u,sec,i);if(j<units.length-1)h+=dots(i);});
+    return h+'</div>';
+  }).join('');
+  const heartSvg='<svg viewBox="0 0 24 24" width="24" height="24" fill="#ff4b4b" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>';
+  const gemSvg='<svg viewBox="0 0 24 24" width="24" height="24" fill="#1cb0f6" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20" stroke="#84d8ff" stroke-width="1.6"/></svg>';
+  return `<div class="hstats">
+    <button class="hcontinue" onclick="go('#/unit/${cont.id}')" title="${esc(t('continueT'))}"><span>${ar?'كمّل':'Continue'}</span><span class="de" dir="ltr">${esc(cont.de)}</span></button>
+    <span class="hstat flame" title="${esc(t('streak'))}">${icon('flame',24)}${S.streak.n}</span>
+    <span class="hstat gem" title="XP">${gemSvg}${S.xp||0}</span>
+    <span class="hstat heart" title="${esc(t('done'))}">${heartSvg}${tp.pct}%</span>
   </div>
-  <div class="card" style="display:flex;align-items:center;gap:12px">
-    <div style="color:var(--accent);flex:none">${icon('review',22)}</div>
-    <div style="flex:1;min-width:0"><b style="font-size:14px;display:block;line-height:1.3">${due?due+' '+esc(t('due')):esc(t('dueNone'))}</b>
-      <div class="tiny muted">${esc(t('reviewTitle'))}</div></div>
-    <button class="btn sm ${due?'':'ghost'}" style="flex:none;padding:9px 11px;font-size:12.5px" onclick="go('#/review')">${esc(t('reviewNow'))}</button>
+  <div class="htools">
+    <button class="htool review" onclick="go('#/review')" aria-label="${esc(t('reviewTitle'))}">${due?`<span class="bdg">${due}</span>`:''}<span class="ic">${icon('review',30)}</span><span class="lb">${ar?'مراجعة':esc(t('review'))}</span></button>
+    <button class="htool articles" onclick="go('#/articles')" aria-label="${esc(t('artHome'))}"><span class="ic">der<small>die·das</small></span><span class="lb">${ar?'الأدوات':'Articles'}</span></button>
+    <button class="htool exam" onclick="go('#/exam')" aria-label="${esc(t('examTitle'))}"><span class="ic">${icon('trophy',30)}</span><span class="lb">${ar?'الامتحان':'Exam'}</span></button>
+    <button class="htool phrases" onclick="go('#/sentences')" aria-label="${esc(t('sentTitle'))}"><span class="ic">${icon('chat',30)}</span><span class="lb">${ar?'جمل جاهزة':'Phrases'}</span></button>
   </div>
-  <button class="card" style="width:100%;text-align:start;display:flex;align-items:center;gap:12px;font-family:inherit;color:inherit;border:1px solid var(--line);cursor:pointer" onclick="go('#/articles')">
-    <span style="flex:none;display:flex;gap:3px;font-weight:800;font-size:13px" dir="${S.lang==='ar'?'rtl':'ltr'}">
-      ${(S.lang==='ar'?['die','das','der']:['der','das','die']).map(k=>`<span class="art ${k}">${k}</span>`).join('')}</span>
-    <span style="flex:1;min-width:0"><b style="font-size:14px;display:block">${esc(t('artHome'))}</b>
-      <span class="tiny muted">${esc(t('artHomeSub'))}</span></span>
-    <span style="font-size:19px;opacity:.6">${S.lang==='ar'?'\u2190':'\u2192'}</span></button>
-  ${true?'':`<button class="card" style="width:100%;text-align:start;display:flex;align-items:center;gap:12px;font-family:inherit;color:inherit;border:1px dashed var(--line);cursor:pointer" onclick="go('#/placement')">
-    <span style="flex:none;color:var(--gold)">${icon('target',22)}</span>
-    <span style="flex:1;min-width:0"><b style="font-size:13.5px;display:block">${esc(t('placeTitle'))}</b>
-      <span class="tiny muted">${esc(t('placeSub'))}</span></span>
-    <span style="font-size:19px;opacity:.6">${S.lang==='ar'?'\u2190':'\u2192'}</span></button>`}
-  <button class="card" style="width:100%;text-align:start;display:flex;align-items:center;gap:12px;font-family:inherit;color:inherit;border:1px solid var(--line);cursor:pointer" onclick="go('#/exam')">
-    <span style="flex:none;color:var(--accent)">${icon('trophy',22)}</span>
-    <span style="flex:1;min-width:0"><b style="font-size:14px;display:block">${esc(t('examTitle'))}</b>
-      <span class="tiny muted">${esc(t('examSub'))}</span></span>
-    <span style="font-size:19px;opacity:.6">${S.lang==='ar'?'\u2190':'\u2192'}</span></button>
-  <button class="card" style="width:100%;text-align:start;display:flex;align-items:center;gap:12px;font-family:inherit;color:inherit;border:1px solid var(--line);cursor:pointer" onclick="go('#/sentences')">
-    <span style="flex:none;color:var(--gold)">${icon('chat',22)}</span>
-    <span style="flex:1;min-width:0"><b style="font-size:14px;display:block">${esc(t('sentTitle'))}</b>
-      <span class="tiny muted">${esc(t('sentSub'))}</span></span>
-    <span style="font-size:19px;opacity:.6">${S.lang==='ar'?'\u2190':'\u2192'}</span></button>
-  <div class="sec-title">${esc(t('start'))}</div>
-  <div class="card" style="padding:14px">
-    <div class="row between" style="margin-bottom:6px"><b>${esc(L(s.title))}</b><span class="pill ${sp.pct===100?'on':''}">${sp.pct}%</span></div>
-    <div class="small muted" style="margin-bottom:10px">${esc(L(s.sub))}</div>
-    <div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:12px">${(s.vocab||[]).length?`<span class="pill">${(s.vocab||[]).length} ${esc(t('words'))}</span>`:''}
-      <span class="pill">${esc(t('letters'))}</span><span class="pill">${esc(t('hello'))}</span><span class="pill">${esc(t('numbers'))}</span><span class="pill">${esc(t('dialogue'))}</span><span class="pill">${esc(t('training'))}</span></div>
-    <button class="btn" onclick="go('#/unit/${s.id}')">${esc(t('continueT'))}</button>
-  </div>
-  <div class="sec-title">${esc(t('units'))} · ${esc(t('unitsSub'))}</div>
-  ${COURSE.units.map(unitCard).join('')}
+  ${path}
+  <button class="exambanner" onclick="go('#/exam')"><span class="ic">${icon('trophy',34)}</span><span><b>${esc(t('examTitle'))}</b><span>${esc(t('examSub'))}</span></span></button>
   <div class="tiny muted center" style="margin-top:18px">${esc(t('about'))}</div><div class="spacer"></div>`;
 }
 
