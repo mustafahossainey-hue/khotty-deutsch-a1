@@ -2300,542 +2300,7 @@ const EXTRA_DRILLS={"u1": [{"type": "match", "q": {"ar": "وصّل الكلمة 
 
 
 /* ===== content_exam.js ===== */
-COURSE.exam={
- "title": {
-  "ar": "امتحان A1 التجريبي",
-  "en": "A1 mock exam"
- },
- "intro": {
-  "ar": "أربع أقسام. الاستماع والقراءة بيتصححوا لوحدهم، والكتابة والكلام معاهم إجابة نموذجية تقارن بيها.",
-  "en": "Four parts. Listening and reading are marked for you; writing and speaking come with a model answer to compare against."
- },
- "parts": [
-  {
-   "name": {
-    "ar": "الاستماع · ٦ أسئلة",
-    "en": "Listening · 6 items"
-   },
-   "qs": [
-    {
-     "type": "mc",
-     "q": {
-      "ar": "إيه اللي قاله؟",
-      "en": "What did he say?"
-     },
-     "de": "Hallo, ich heiße Omar und ich komme aus Ägypten.",
-     "options": [
-      {
-       "t": "Ich heiße Omar und ich komme aus Ägypten.",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "Ich heiße Anna und ich komme aus Österreich.",
-       "ok": false,
-       "why": {
-        "ar": "الاسم كان Omar والبلد Ägypten.",
-        "en": "The name was Omar and the country Egypt."
-       }
-      },
-      {
-       "t": "Ich wohne in Berlin.",
-       "ok": false,
-       "why": {
-        "ar": "مفيش كلام عن السكن.",
-        "en": "Nothing about where he lives."
-       }
-      }
-     ],
-     "why": {
-      "ar": "Ich heiße Omar und ich komme aus Ägypten.",
-      "en": "Ich heiße Omar und ich komme aus Ägypten."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "الساعة كام؟",
-      "en": "What time is it?"
-     },
-     "de": "Der Zug fährt um vierzehn Uhr dreißig.",
-     "options": [
-      {
-       "t": "14:30",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "4:30",
-       "ok": false,
-       "why": {
-        "ar": "vierzehn = ١٤ مش ٤.",
-        "en": "vierzehn is 14, not 4."
-       }
-      },
-      {
-       "t": "13:30",
-       "ok": false,
-       "why": {
-        "ar": "الرقم كان vierzehn.",
-        "en": "The number was vierzehn."
-       }
-      }
-     ],
-     "why": {
-      "ar": "vierzehn Uhr dreißig = ٢:٣٠ بعد الضهر.",
-      "en": "vierzehn Uhr dreißig = 14:30."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "فين الحوار ده؟",
-      "en": "Where is this?"
-     },
-     "de": "Was möchten Sie trinken? — Ein Glas Wasser, bitte.",
-     "options": [
-      {
-       "t": "Im Restaurant",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "In der Schule",
-       "ok": false,
-       "why": {
-        "ar": "مفيش كلام عن درس.",
-        "en": "Nothing about a lesson."
-       }
-      },
-      {
-       "t": "Am Bahnhof",
-       "ok": false,
-       "why": {
-        "ar": "مفيش قطر أو تذكرة.",
-        "en": "No train or ticket."
-       }
-      }
-     ],
-     "why": {
-      "ar": "طلب شراب = مطعم.",
-      "en": "Ordering a drink = restaurant."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "إمتى الميعاد؟",
-      "en": "When is the appointment?"
-     },
-     "de": "Ihr Termin ist am Dienstag um elf Uhr.",
-     "options": [
-      {
-       "t": "Dienstag um 11",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "Donnerstag um 11",
-       "ok": false,
-       "why": {
-        "ar": "اليوم كان Dienstag.",
-        "en": "The day was Dienstag."
-       }
-      },
-      {
-       "t": "Dienstag um 12",
-       "ok": false,
-       "why": {
-        "ar": "الساعة كانت elf.",
-        "en": "The hour was elf."
-       }
-      }
-     ],
-     "why": {
-      "ar": "Dienstag um elf Uhr.",
-      "en": "Dienstag um elf Uhr."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "القطر متأخر قد إيه؟",
-      "en": "How late is the train?"
-     },
-     "de": "Der Zug hat zehn Minuten Verspätung.",
-     "options": [
-      {
-       "t": "10 Minuten",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "12 Minuten",
-       "ok": false,
-       "why": {
-        "ar": "الرقم كان zehn.",
-        "en": "The number was zehn."
-       }
-      },
-      {
-       "t": "keine Verspätung",
-       "ok": false,
-       "why": {
-        "ar": "في تأخير.",
-        "en": "There is a delay."
-       }
-      }
-     ],
-     "why": {
-      "ar": "zehn Minuten Verspätung.",
-      "en": "zehn Minuten Verspätung."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "محتاج إيه من الصيدلية؟",
-      "en": "What does he need from the pharmacy?"
-     },
-     "de": "Ich brauche etwas gegen Husten.",
-     "options": [
-      {
-       "t": "etwas gegen Husten",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "etwas gegen Fieber",
-       "ok": false,
-       "why": {
-        "ar": "الكلمة كانت Husten.",
-        "en": "The word was Husten."
-       }
-      },
-      {
-       "t": "ein Rezept",
-       "ok": false,
-       "why": {
-        "ar": "هو مش عنده روشتة.",
-        "en": "He does not have a prescription."
-       }
-      }
-     ],
-     "why": {
-      "ar": "gegen Husten = للكحة.",
-      "en": "gegen Husten = for a cough."
-     }
-    }
-   ]
-  },
-  {
-   "name": {
-    "ar": "القراءة · ٦ أسئلة",
-    "en": "Reading · 6 items"
-   },
-   "qs": [
-    {
-     "type": "mc",
-     "q": {
-      "ar": "الإعلان عن إيه؟",
-      "en": "What is the advert about?"
-     },
-     "de": "Zwei-Zimmer-Wohnung, 54 m², Balkon, 600 Euro kalt. Frei ab 1. Mai.",
-     "options": [
-      {
-       "t": "eine Wohnung",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "ein Hotelzimmer",
-       "ok": false,
-       "why": {
-        "ar": "Hotel بيقول للليلة، مش إيجار.",
-        "en": "A hotel says per night, not rent."
-       }
-      },
-      {
-       "t": "ein Auto",
-       "ok": false,
-       "why": {
-        "ar": "مفيش عربية.",
-        "en": "No car."
-       }
-      }
-     ],
-     "why": {
-      "ar": "إعلان شقة للإيجار.",
-      "en": "A flat to rent."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "الكورس بيبدأ إمتى؟",
-      "en": "When does the course start?"
-     },
-     "de": "Der Deutschkurs beginnt am Montag, den 5. September, um 18 Uhr.",
-     "options": [
-      {
-       "t": "5. September um 18 Uhr",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "5. September um 8 Uhr",
-       "ok": false,
-       "why": {
-        "ar": "١٨ = ٦ بالليل، مش ٨.",
-        "en": "18 is 6 pm, not 8."
-       }
-      },
-      {
-       "t": "15. September",
-       "ok": false,
-       "why": {
-        "ar": "اليوم كان ٥.",
-        "en": "The date was the 5th."
-       }
-      }
-     ],
-     "why": {
-      "ar": "am 5. September um 18 Uhr.",
-      "en": "am 5. September um 18 Uhr."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "إيه اللي ممنوع؟",
-      "en": "What is not allowed?"
-     },
-     "de": "Im Krankenhaus: Bitte nicht rauchen. Besuche bis 20 Uhr.",
-     "options": [
-      {
-       "t": "rauchen",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "Besuche bis 20 Uhr",
-       "ok": false,
-       "why": {
-        "ar": "دي مسموحة.",
-        "en": "That is allowed."
-       }
-      },
-      {
-       "t": "Hunde",
-       "ok": false,
-       "why": {
-        "ar": "مفيش ذكر لكلاب.",
-        "en": "No mention of dogs."
-       }
-      }
-     ],
-     "why": {
-      "ar": "nicht rauchen = ممنوع التدخين.",
-      "en": "nicht rauchen = no smoking."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "لازم تحجز إمتى؟",
-      "en": "By when must you book?"
-     },
-     "de": "Bitte buchen Sie bis Freitag.",
-     "options": [
-      {
-       "t": "bis Freitag",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "bis Montag",
-       "ok": false,
-       "why": {
-        "ar": "اليوم كان Freitag.",
-        "en": "The day was Freitag."
-       }
-      },
-      {
-       "t": "jeden Tag",
-       "ok": false,
-       "why": {
-        "ar": "مفيش «كل يوم».",
-        "en": "No \"every day\"."
-       }
-      }
-     ],
-     "why": {
-      "ar": "bis Freitag = لحد الجمعة.",
-      "en": "bis Freitag = by Friday."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "الرسالة من مين؟",
-      "en": "Who is the message from?"
-     },
-     "de": "Liebe Sara, ich kann am Samstag nicht kommen. Ich bin krank. Omar",
-     "options": [
-      {
-       "t": "von Omar",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "von Sara",
-       "ok": false,
-       "why": {
-        "ar": "سارة هي اللي بتستلم الرسالة.",
-        "en": "Sara receives the message."
-       }
-      },
-      {
-       "t": "von der Arbeit",
-       "ok": false,
-       "why": {
-        "ar": "مفيش جهة عمل.",
-        "en": "No employer mentioned."
-       }
-      }
-     ],
-     "why": {
-      "ar": "الرسالة من عمر لسارة.",
-      "en": "The message is from Omar to Sara."
-     }
-    },
-    {
-     "type": "mc",
-     "q": {
-      "ar": "إيه سعر التذكرة للطلبة؟",
-      "en": "What is the student price?"
-     },
-     "de": "Eintritt: 8 Euro, für Studenten 5 Euro.",
-     "options": [
-      {
-       "t": "5 Euro",
-       "ok": true,
-       "why": null
-      },
-      {
-       "t": "8 Euro",
-       "ok": false,
-       "why": {
-        "ar": "٨ هو السعر العادي.",
-        "en": "Eight is the normal price."
-       }
-      },
-      {
-       "t": "3 Euro",
-       "ok": false,
-       "why": {
-        "ar": "الرقم كان 5.",
-        "en": "The number was 5."
-       }
-      }
-     ],
-     "why": {
-      "ar": "für Studenten 5 Euro.",
-      "en": "für Studenten 5 Euro."
-     }
-    }
-   ]
-  },
-  {
-   "name": {
-    "ar": "الكتابة · ٣ مهام",
-    "en": "Writing · 3 tasks"
-   },
-   "qs": [
-    {
-     "type": "write",
-     "q": {
-      "ar": "اكتب ٤ جمل تعرّف بنفسك: الاسم، البلد، السكن، اللغة.",
-      "en": "Write 4 sentences introducing yourself: name, country, where you live, language."
-     },
-     "model": "Ich heiße Omar. Ich komme aus Ägypten. Ich wohne in Kairo. Ich spreche Arabisch und ein bisschen Deutsch.",
-     "why": {
-      "ar": "الجمل الأربعة بنفس الترتيب: ich heiße، ich komme aus، ich wohne in، ich spreche.",
-      "en": "The four sentences follow the order: ich heiße, ich komme aus, ich wohne in, ich spreche."
-     }
-    },
-    {
-     "type": "write",
-     "q": {
-      "ar": "اكتب إيميل قصير لصاحب الشقة: عايز تشوف الشقة، واسأل عن الإيجار والمواعيد.",
-      "en": "Write a short email to the landlord: you want to see the flat and ask about the rent and times."
-     },
-     "model": "Guten Tag, ich interessiere mich für die Wohnung. Kann ich sie am Samstag sehen? Wie hoch ist die Miete? Vielen Dank. Omar",
-     "why": {
-      "ar": "ابدأ بالتحية، اسأل سؤالين، واقفل بشكر واسمك.",
-      "en": "Greet, ask two questions, close with thanks and your name."
-     }
-    },
-    {
-     "type": "write",
-     "q": {
-      "ar": "اكتب رسالة اعتذار للمدير: انت عيان النهاردة ومش هتقدر تيجي.",
-      "en": "Write a short message to your manager: you are sick today and cannot come."
-     },
-     "model": "Guten Morgen, ich bin heute krank und kann nicht kommen. Ich bleibe zu Hause. Morgen bringe ich die Krankmeldung mit. Omar",
-     "why": {
-      "ar": "قل إنك عيان، وإنك مش جاي، وإيه اللي هتعمله بكرة.",
-      "en": "Say you are sick, that you are not coming, and what you will do tomorrow."
-     }
-    }
-   ]
-  },
-  {
-   "name": {
-    "ar": "الكلام · ٣ مهام",
-    "en": "Speaking · 3 tasks"
-   },
-   "qs": [
-    {
-     "type": "write",
-     "q": {
-      "ar": "عرّف بنفسك في ٣٠ ثانية (اكتب اللي هتقوله).",
-      "en": "Introduce yourself in 30 seconds (write what you would say)."
-     },
-     "model": "Guten Tag. Ich heiße Omar und ich komme aus Ägypten. Ich wohne in Kairo und arbeite als Ingenieur. Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.",
-     "why": {
-      "ar": "ابدأ بالتحية، الاسم، البلد، السكن، الشغل، وليه بتتعلم ألماني.",
-      "en": "Greet, name, country, home, job, and why you learn German."
-     }
-    },
-    {
-     "type": "write",
-     "q": {
-      "ar": "اسأل ٣ أسئلة عن شقة معروضة.",
-      "en": "Ask 3 questions about a flat you saw advertised."
-     },
-     "model": "Wie groß ist die Wohnung? Wie hoch ist die Miete? Ab wann ist die Wohnung frei?",
-     "why": {
-      "ar": "كل سؤال يبدأ بكلمة سؤال والفعل بعدها.",
-      "en": "Each question starts with a question word, then the verb."
-     }
-    },
-    {
-     "type": "write",
-     "q": {
-      "ar": "اتفق مع صاحبك على خروجة السبت.",
-      "en": "Agree with a friend on an outing on Saturday."
-     },
-     "model": "Hast du am Samstag Zeit? Wollen wir ins Kino gehen? Der Film beginnt um acht. Treffen wir uns um sieben vor dem Kino?",
-     "why": {
-      "ar": "سؤال عن الوقت، اقتراح، تفصيلة، وميعاد اللقاء.",
-      "en": "Ask about time, suggest, add a detail, and fix the meeting."
-     }
-    }
-   ]
-  }
- ]
-};
+COURSE.exam={"title":{"ar":"امتحان A1 التجريبي","en":"A1 mock exam"},"intro":{"ar":"٦٠ سؤال على الكورس كله: الأساسيات و٢٢ وحدة، جرامر وكلمات وملاحظات. ٥٤ سؤال اختيار بيتصححوا لوحدهم ودرجتك منهم، و٦ أسئلة كتابة بإجابة نموذجية تقارنها بنفسك.","en":"60 questions over the whole course: the foundation section and all 22 units, grammar, key vocabulary and the notes. 54 multiple-choice items mark themselves and make your score; 6 typed answers come with a model answer you compare against."},"parts":[{"name":{"ar":"الأساسيات + الوحدات ١-٢","en":"Foundation + units 1-2"},"qs":[{"type":"mc","q":{"ar":"عايز تقول ٤٢. إزاي؟","en":"You want to say 42. How?"},"de":"","why":{"ar":"٤٢ = zwei-und-vierzig: الوحدات الأول (zwei) وبعدها العشرات (vierzig).","en":"42 = zwei-und-vierzig: units first (zwei), then tens (vierzig)."},"options":[{"t":"zweiundvierzig","ok":true},{"t":"vierzigzwei","ok":false,"why":{"ar":"ترتيب إنجليزي: الألماني بيبدأ بالوحدة.","en":"English order; German starts with the unit."}},{"t":"zwanzigvier","ok":false,"why":{"ar":"عشرات الأول ووحدة غلط، وكمان الرقم مش ٤٢.","en":"Tens first and the wrong unit; that is not 42 either."}}]},{"type":"mc","q":{"ar":"الساعة كام؟","en":"What time is it?"},"de":"Es ist halb acht.","why":{"ar":"halb + الساعة الجاية: halb acht = ٧:٣٠ مش ٨:٣٠ (ملاحظة محطة الساعة).","en":"halb + the next hour: halb acht = 7:30, not 8:30 (the clock station note)."},"options":[{"t":"7:30","ok":true},{"t":"8:30","ok":false,"why":{"ar":"halb acht مش تمانية ونص؛ ٨:٣٠ دي halb neun.","en":"halb acht is not 8:30; 8:30 is halb neun."}},{"t":"7:00","ok":false,"why":{"ar":"٧ بالظبط = sieben Uhr.","en":"Exactly 7:00 is sieben Uhr."}}]},{"type":"mc","q":{"ar":"الحساب ٣ يورو و٥٠ سنت. البيّاع يقول إيه؟","en":"The bill is 3 euros 50. What does the assistant say?"},"de":"","why":{"ar":"قراءة السعر باليورو والسنت وجملة الحساب Das macht …","en":"Reading a price in euros and cents, and the bill sentence Das macht …"},"options":[{"t":"Das macht drei Euro fünfzig.","ok":true},{"t":"Das macht drei Euro fünfzehn.","ok":false,"why":{"ar":"fünfzehn = ١٥ سنت مش ٥٠.","en":"fünfzehn is 15 cents, not 50."}},{"t":"Das macht drei Euro fünf.","ok":false,"why":{"ar":"دي مش طريقة قول ٥٠ سنت.","en":"That is not how 50 cents is said."}}]},{"type":"mc","q":{"ar":"الساعة ٨ بالليل وانت داخل مطعم. تقول إيه؟","en":"It is 8 pm and you walk into a restaurant. What do you say?"},"de":"","why":{"ar":"التحية حسب وقت اليوم: بالليل Guten Abend، وGute Nacht قبل النوم بس.","en":"The greeting follows the time of day: Guten Abend in the evening; Gute Nacht only before bed."},"options":[{"t":"Guten Abend","ok":true},{"t":"Guten Morgen","ok":false,"why":{"ar":"دي الصبح بس.","en":"That is only in the morning."}},{"t":"Gute Nacht","ok":false,"why":{"ar":"دي قبل النوم بس، مش وقت الدخول.","en":"That is only when going to bed, not when you arrive."}}]},{"type":"mc","q":{"ar":"عايز تعرف الكلمة بتتكتب إزاي. تقول إيه؟","en":"You want to know how a word is written. What do you say?"},"de":"","why":{"ar":"جمل التهجئة: Wie schreibt man das? = بتتكتب إزاي.","en":"Spelling phrases: Wie schreibt man das? = how is that written?"},"options":[{"t":"Wie schreibt man das?","ok":true},{"t":"Was bedeutet das?","ok":false,"why":{"ar":"دي بتسأل عن المعنى.","en":"That asks what it means."}},{"t":"Wie heißt das?","ok":false,"why":{"ar":"دي بتسأل عن الاسم، مش عن الكتابة.","en":"That asks what it is called, not how it is spelled."}}]},{"type":"mc","q":{"ar":"كمّل السؤال","en":"Complete the question"},"de":"Woher ___ du?","why":{"ar":"تصريف kommen مع du + سؤال W (الفعل بعد كلمة السؤال على طول).","en":"kommen with du + W-question order (the verb comes right after the question word)."},"options":[{"t":"kommst","ok":true},{"t":"komme","ok":false,"why":{"ar":"دي مع ich.","en":"That goes with ich."}},{"t":"kommen","ok":false,"why":{"ar":"دي مع wir / sie / Sie.","en":"That goes with wir / sie / Sie."}}]},{"type":"mc","q":{"ar":"كمّل بـsein","en":"Complete with sein"},"de":"Wir ___ Studenten.","why":{"ar":"sein مع wir = sind (seid لـihr، وbist لـdu).","en":"sein with wir = sind (seid is for ihr, bist for du)."},"options":[{"t":"sind","ok":true},{"t":"seid","ok":false,"why":{"ar":"دي مع ihr.","en":"That goes with ihr."}},{"t":"bist","ok":false,"why":{"ar":"دي مع du.","en":"That goes with du."}}]},{"type":"write","q":{"ar":"اكتب سؤال مؤدب بـSie: اسأل حد من أين هو.","en":"Write a polite Sie question: ask where someone is from."},"de":"","why":{"ar":"سؤال W + الفعل مع Sie: kommen Sie (مش kommst du).","en":"A W-question + the verb with Sie: kommen Sie (not kommst du)."},"model":"Woher kommen Sie?"},{"type":"mc","q":{"ar":"كمّل بـhaben","en":"Complete with haben"},"de":"Du ___ zwei Schwestern.","why":{"ar":"haben مع du = hast (مش habst)، وhat لـer/sie/es.","en":"haben with du = hast (not habst), and hat for er/sie/es."},"options":[{"t":"hast","ok":true},{"t":"habt","ok":false,"why":{"ar":"دي مع ihr.","en":"That goes with ihr."}},{"t":"hat","ok":false,"why":{"ar":"دي مع er / sie / es.","en":"That goes with er / sie / es."}}]},{"type":"mc","q":{"ar":"كمّل: الأطفال دول بتوعي","en":"Complete: these children are mine"},"de":"Das sind ___ Kinder.","why":{"ar":"ضمير الملك مع الجمع + أداة الجمع die: meine Kinder.","en":"The possessive with a plural + the plural article die: meine Kinder."},"options":[{"t":"meine","ok":true},{"t":"mein","ok":false,"why":{"ar":"mein مع المفرد المذكر أو المحايد.","en":"mein goes with a masculine or neuter singular."}},{"t":"meinen","ok":false,"why":{"ar":"meinen دي في النصب المذكر.","en":"meinen is accusative masculine."}}]}]},{"name":{"ar":"الوحدات ٣-٦","en":"Units 3-6"},"qs":[{"type":"mc","q":{"ar":"كمّل: عايز قهوة","en":"Complete: I would like a coffee"},"de":"Ich möchte ___ Kaffee.","why":{"ar":"Akkusativ مذكر: ein ← einen (Kaffee مذكر وجاي مفعول).","en":"Accusative masculine: ein becomes einen (Kaffee is masculine and the object here)."},"options":[{"t":"einen","ok":true},{"t":"ein","ok":false,"why":{"ar":"ein للفاعل أو للمحايد.","en":"ein is for the subject or a neuter noun."}},{"t":"eine","ok":false,"why":{"ar":"eine للمؤنث.","en":"eine is feminine."}}]},{"type":"mc","q":{"ar":"كمّل: مش بشرب لبن","en":"Complete: I don't drink milk"},"de":"Ich trinke ___ Milch.","why":{"ar":"kein مع المؤنث في النصب: keine Milch (وnicht مش قبل اسم).","en":"kein with a feminine accusative: keine Milch (and nicht does not come before a noun)."},"options":[{"t":"keine","ok":true},{"t":"kein","ok":false,"why":{"ar":"kein للمذكر أو المحايد.","en":"kein is masculine or neuter."}},{"t":"nicht","ok":false,"why":{"ar":"nicht مش بييجي قبل اسم.","en":"nicht does not come before a noun."}}]},{"type":"mc","q":{"ar":"كمّل: تحب تشرب شاي؟","en":"Complete: would you like a tea?"},"de":"___ du einen Tee?","why":{"ar":"تصريف möchten مع du = möchtest.","en":"möchten with du = möchtest."},"options":[{"t":"Möchtest","ok":true},{"t":"Möchtet","ok":false,"why":{"ar":"دي مع ihr.","en":"That goes with ihr."}},{"t":"Möchte","ok":false,"why":{"ar":"دي مع ich / er / sie / es.","en":"That goes with ich / er / sie / es."}}]},{"type":"mc","q":{"ar":"كمّل: فيه بلكونة؟","en":"Complete: is there a balcony?"},"de":"___ es einen Balkon?","why":{"ar":"es gibt = فيه، ومعاها النصب: einen Balkon.","en":"es gibt = there is, and it takes the accusative: einen Balkon."},"options":[{"t":"Gibt","ok":true},{"t":"Ist","ok":false,"why":{"ar":"es ist = هو، مش فيه.","en":"es ist means it is, not there is."}},{"t":"Hat","ok":false,"why":{"ar":"hat = عنده.","en":"hat means has."}}]},{"type":"mc","q":{"ar":"كمّل: الحمام جنب المطبخ","en":"Complete: the bathroom is next to the kitchen"},"de":"Das Bad ist neben ___ Küche.","why":{"ar":"neben + Dativ في المكان الثابت: die Küche ← der Küche.","en":"neben + dative for a fixed position: die Küche becomes der Küche."},"options":[{"t":"der","ok":true},{"t":"die","ok":false,"why":{"ar":"die دي في الفاعل أو النصب.","en":"die is nominative or accusative."}},{"t":"den","ok":false,"why":{"ar":"den دي في النصب.","en":"den is accusative."}}]},{"type":"mc","q":{"ar":"كمّل: أنا داخل المطبخ","en":"Complete: I am going into the kitchen"},"de":"Ich gehe ___ Küche.","why":{"ar":"Wohin + Akkusativ للحركة: in die Küche، مقابل in der للمكان.","en":"Wohin + accusative for movement: in die Küche, against in der for a position."},"options":[{"t":"in die","ok":true},{"t":"in der","ok":false,"why":{"ar":"in der = في المكان الثابت.","en":"in der is for a fixed position."}},{"t":"auf der","ok":false,"why":{"ar":"auf مش الحركة لجوه.","en":"auf is not movement into something."}}]},{"type":"mc","q":{"ar":"كمّل: انت بتنام كويس","en":"Complete: you sleep well"},"de":"Du ___ gut. (schlafen)","why":{"ar":"الأفعال اللي بتغيّر حرفها: du schläfst (ملاحظة الوحدة 5).","en":"Verbs that change their vowel: du schläfst (unit 5 note)."},"options":[{"t":"schläfst","ok":true},{"t":"schlaft","ok":false,"why":{"ar":"schlaft دي مع ihr.","en":"schlaft goes with ihr."}},{"t":"schläft","ok":false,"why":{"ar":"schläft مع er / sie / es.","en":"schläft goes with er / sie / es."}}]},{"type":"mc","q":{"ar":"الساعة كام؟","en":"What time is it?"},"de":"Es ist Viertel vor acht.","why":{"ar":"Viertel vor = ربع قبل الساعة الجاية (Viertel nach = ربع بعد).","en":"Viertel vor = a quarter before the next hour (Viertel nach = a quarter after)."},"options":[{"t":"7:45","ok":true},{"t":"8:15","ok":false,"why":{"ar":"دي Viertel nach acht.","en":"That is Viertel nach acht."}},{"t":"8:45","ok":false,"why":{"ar":"دي Viertel vor neun.","en":"That is Viertel vor neun."}}]},{"type":"write","q":{"ar":"اكتب جملة: أنا بصحى الساعة سبعة. (aufstehen)","en":"Write a sentence: I get up at seven. (aufstehen)"},"de":"","why":{"ar":"الفعل المنفصل: المقطع auf بيروح الآخر + um + الساعة.","en":"The separable verb: the prefix auf goes to the end, plus um + the clock time."},"model":"Ich stehe um sieben Uhr auf."},{"type":"mc","q":{"ar":"كمّل: لازم أشتغل النهاردة","en":"Complete: I have to work today"},"de":"Ich muss heute ___.","why":{"ar":"بعد الفعل المساعد الفعل يبقى مصدر في آخر الجملة.","en":"After a modal the verb stays an infinitive at the end of the sentence."},"options":[{"t":"arbeiten","ok":true},{"t":"arbeite","ok":false,"why":{"ar":"arbeite دي للفاعل ich، والمساعد واخد مكان الفعل.","en":"arbeite is for ich; the modal already holds the verb slot."}},{"t":"arbeitet","ok":false,"why":{"ar":"arbeitet مع er / sie / es.","en":"arbeitet goes with er / sie / es."}}]},{"type":"mc","q":{"ar":"معناها إيه؟","en":"What does it mean?"},"de":"Du musst nicht kommen.","why":{"ar":"nicht müssen ≠ nicht dürfen (ملاحظة الوحدة 6: الممنوع = nicht dürfen).","en":"nicht müssen is not nicht dürfen (unit 6 note: forbidden is nicht dürfen)."},"options":[{"t":{"ar":"مش لازم تيجي — مسموح تقعد","en":"You don't have to come; you may stay"},"ok":true},{"t":{"ar":"ممنوع تيجي","en":"You are not allowed to come"},"ok":false,"why":{"ar":"الممنوع = nicht dürfen.","en":"Forbidden is nicht dürfen."}},{"t":{"ar":"لازم تيجي","en":"You have to come"},"ok":false,"why":{"ar":"musst nicht معناها العكس.","en":"musst nicht means the opposite."}}]}]},{"name":{"ar":"الوحدات ٧-١٠","en":"Units 7-10"},"qs":[{"type":"mc","q":{"ar":"كمّل: بحب أطبخ، بس بحب أعجن أكتر","en":"Complete: I like cooking, but I like baking even more"},"de":"Ich koche ___, aber ich backe noch lieber.","why":{"ar":"gern = بحب، lieber = بفضّل (المقارنة في نفس الجملة).","en":"gern = like, lieber = prefer (a comparison inside one sentence)."},"options":[{"t":"gern","ok":true},{"t":"lieber","ok":false,"why":{"ar":"lieber هو اللي جاي بعد noch.","en":"lieber is the one that follows noch."}},{"t":"am liebsten","ok":false,"why":{"ar":"دي أعلى درجة، ومش بتيجي مع noch lieber.","en":"That is the superlative, not used with noch lieber."}}]},{"type":"mc","q":{"ar":"أي جملة ترتيبها صح؟","en":"Which sentence has the right word order?"},"de":"","why":{"ar":"الفعل تاني في الجملة بعد الوقت (ملاحظة الوحدة 7).","en":"The verb comes second, after the time phrase (unit 7 note)."},"options":[{"t":"Morgen fahre ich nach Berlin.","ok":true},{"t":"Morgen ich fahre nach Berlin.","ok":false,"why":{"ar":"الفعل لازم ييجي تاني، مش الفاعل.","en":"The verb must come second, not the subject."}},{"t":"Morgen fahre nach Berlin ich.","ok":false,"why":{"ar":"الفاعل جاي في الآخر غلط.","en":"The subject cannot sit at the end here."}}]},{"type":"mc","q":{"ar":"كمّل: الجاكيت عاجبني","en":"Complete: I like the jacket"},"de":"Die Jacke gefällt ___.","why":{"ar":"gefallen + Dativ: mir (مش mich).","en":"gefallen + dative: mir (not mich)."},"options":[{"t":"mir","ok":true},{"t":"mich","ok":false,"why":{"ar":"mich نصب، وgefallen بتاخد داتيف.","en":"mich is accusative; gefallen takes the dative."}},{"t":"ich","ok":false,"why":{"ar":"ich مش داتيف.","en":"ich is not dative."}}]},{"type":"mc","q":{"ar":"كمّل: الجاكيت دي أرخص من التانية","en":"Complete: this jacket is cheaper than the other one"},"de":"Diese Jacke ist ___ als die andere.","why":{"ar":"المقارنة: -er + als.","en":"Comparison: -er + als."},"options":[{"t":"billiger","ok":true},{"t":"billig","ok":false,"why":{"ar":"billig من غير -er مش مقارنة.","en":"billig without -er is not a comparison."}},{"t":"am billigsten","ok":false,"why":{"ar":"دي أعلى درجة، مش مقارنة بين اتنين.","en":"That is the superlative, not a comparison of two."}}]},{"type":"mc","q":{"ar":"كمّل: أنهي قميص عاجبك؟","en":"Complete: which shirt do you like?"},"de":"___ Hemd gefällt dir?","why":{"ar":"welcher مع المحايد (das Hemd) = welches.","en":"welcher with a neuter noun (das Hemd) = welches."},"options":[{"t":"Welches","ok":true},{"t":"Welcher","ok":false,"why":{"ar":"welcher للمذكر.","en":"welcher is masculine."}},{"t":"Welche","ok":false,"why":{"ar":"welche للمؤنث والجمع.","en":"welche is feminine or plural."}}]},{"type":"mc","q":{"ar":"تسأل راجل غريب عن الطريق بأدب","en":"You ask a stranger for directions politely"},"de":"___ Sie bitte geradeaus.","why":{"ar":"الأمر المؤدب بـSie مع الغرب: Gehen Sie.","en":"The polite Sie imperative with a stranger: Gehen Sie."},"options":[{"t":"Gehen","ok":true},{"t":"Geh","ok":false,"why":{"ar":"دي أمر du.","en":"That is the du imperative."}},{"t":"Geht","ok":false,"why":{"ar":"دي أمر ihr.","en":"That is the ihr imperative."}}]},{"type":"mc","q":{"ar":"كمّل: بروح بالأتوبيس","en":"Complete: I go by bus"},"de":"Ich fahre mit ___ Bus.","why":{"ar":"mit + Dativ: der Bus ← dem Bus.","en":"mit + dative: der Bus becomes dem Bus."},"options":[{"t":"dem","ok":true},{"t":"der","ok":false,"why":{"ar":"der للمؤنث.","en":"der is feminine."}},{"t":"den","ok":false,"why":{"ar":"den دي في النصب.","en":"den is accusative."}}]},{"type":"mc","q":{"ar":"كمّل: رجليّا بتوجعني","en":"Complete: my legs hurt"},"de":"Meine Beine ___ weh.","why":{"ar":"weh tun مع الجمع = tun، ومع المفرد tut.","en":"weh tun with a plural subject = tun; the singular takes tut."},"options":[{"t":"tun","ok":true},{"t":"tut","ok":false,"why":{"ar":"tut مع الفاعل المفرد.","en":"tut goes with a singular subject."}},{"t":"tue","ok":false,"why":{"ar":"tue مع ich.","en":"tue goes with ich."}}]},{"type":"mc","q":{"ar":"كمّل: المفروض تروح للدكتور","en":"Complete: you are supposed to go to the doctor"},"de":"Du ___ zum Arzt gehen.","why":{"ar":"sollen = المفروض (نصيحة)، وتصريفها مع du = sollst.","en":"sollen = supposed to (advice), and with du it is sollst."},"options":[{"t":"sollst","ok":true},{"t":"sollt","ok":false,"why":{"ar":"sollt مع ihr.","en":"sollt goes with ihr."}},{"t":"soll","ok":false,"why":{"ar":"soll مع er / sie / es.","en":"soll goes with er / sie / es."}}]}]},{"name":{"ar":"الوحدات ١١-١٤","en":"Units 11-14"},"qs":[{"type":"mc","q":{"ar":"كمّل: أنا شوفت فيلم","en":"Complete: I watched a film"},"de":"Ich ___ einen Film gesehen.","why":{"ar":"Perfekt: sehen مش حركة، فبتاخد haben.","en":"Perfekt: sehen is not movement, so it takes haben."},"options":[{"t":"habe","ok":true},{"t":"bin","ok":false,"why":{"ar":"bin للحركة أو التغيير.","en":"bin is for movement or change."}},{"t":"hat","ok":false,"why":{"ar":"hat مع er / sie / es.","en":"hat goes with er / sie / es."}}]},{"type":"mc","q":{"ar":"كمّل: مفهمتش","en":"Complete: I did not understand that"},"de":"Ich habe das nicht ___. (verstehen)","why":{"ar":"Partizip II: الأفعال اللي بتبدأ بـver- مش بتاخد ge- (ملاحظة الوحدة 11).","en":"Partizip II: verbs starting with ver- take no ge- (unit 11 note)."},"options":[{"t":"verstanden","ok":true},{"t":"geverstanden","ok":false,"why":{"ar":"الأفعال اللي بتبدأ بـver- مش بتاخد ge-.","en":"Verbs starting with ver- take no ge-."}},{"t":"versteht","ok":false,"why":{"ar":"دي مضارع مش تصريف تالت.","en":"That is the present tense, not the participle."}}]},{"type":"write","q":{"ar":"اكتب في الماضي (Perfekt): أنا شوفت فيلم امبارح.","en":"Write in the past (Perfekt): I watched a film yesterday."},"de":"","why":{"ar":"ترتيب Perfekt: المساعد تاني + Partizip في آخر الجملة.","en":"Perfekt order: the helper second, the Partizip at the end."},"model":"Ich habe gestern einen Film gesehen."},{"type":"mc","q":{"ar":"كمّل: في يوليو","en":"Complete: in July"},"de":"___ Juli fahre ich nach Berlin.","why":{"ar":"im + الشهر (وam للتاريخ المحدد).","en":"im + month (am is for a specific date)."},"options":[{"t":"Im","ok":true},{"t":"Am","ok":false,"why":{"ar":"am للتاريخ المحدد.","en":"am is for a specific date."}},{"t":"In","ok":false,"why":{"ar":"in لوحدها مش بتيجي مع الشهر.","en":"in alone does not go with a month."}}]},{"type":"mc","q":{"ar":"كمّل: بعزمك على عيد ميلادي","en":"Complete: I am inviting you to my birthday"},"de":"Ich ___ dich zum Geburtstag ___. (einladen)","why":{"ar":"einladen فعل منفصل: lade … ein (ملاحظة الوحدة 12).","en":"einladen is separable: lade … ein (unit 12 note)."},"options":[{"t":"lade … ein","ok":true},{"t":"einlade … —","ok":false,"why":{"ar":"في الجملة العادية البادئة بتروح الآخر.","en":"In a main clause the prefix moves to the end."}},{"t":"lade ein … —","ok":false,"why":{"ar":"الترتيب غلط: الفعل الأول والبادئة في الآخر.","en":"Wrong order: verb first, prefix at the end."}}]},{"type":"write","q":{"ar":"اكتب التاريخ بالألماني: ٣ ديسمبر (مع am).","en":"Write the date in German: 3 December (with am)."},"de":"","why":{"ar":"التاريخ: am + عدد ترتيبي بـ-en (dritte ← dritten).","en":"Dates: am + an ordinal with -en (dritte becomes dritten)."},"model":"am dritten Dezember"},{"type":"mc","q":{"ar":"كمّل: عايز كباية مية","en":"Complete: I would like a glass of water"},"de":"Ich möchte ___ Wasser.","why":{"ar":"الكميات: das Glas محايد ← ein Glas.","en":"Quantities: das Glas is neuter, so ein Glas."},"options":[{"t":"ein Glas","ok":true},{"t":"eine Glas","ok":false,"why":{"ar":"das Glas محايد مش مؤنث.","en":"das Glas is neuter, not feminine."}},{"t":"einen Glas","ok":false,"why":{"ar":"einen للمذكر.","en":"einen is masculine."}}]},{"type":"mc","q":{"ar":"كمّل: انت بتاخد الشوربة","en":"Complete: you take the soup"},"de":"Du ___ die Suppe. (nehmen)","why":{"ar":"nehmen شاذ: du nimmst (ملاحظة الوحدة 13).","en":"nehmen is irregular: du nimmst (unit 13 note)."},"options":[{"t":"nimmst","ok":true},{"t":"nehmst","ok":false,"why":{"ar":"nehmen بيغيّر الحرف: du nimmst.","en":"nehmen changes its vowel: du nimmst."}},{"t":"nehmt","ok":false,"why":{"ar":"دي مع ihr.","en":"That goes with ihr."}}]},{"type":"mc","q":{"ar":"كمّل: قميص أزرق","en":"Complete: a blue shirt"},"de":"Ich suche ein ___ Hemd. (blau)","why":{"ar":"نهاية الصفة قبل اسم محايد (das Hemd) = -es.","en":"The adjective ending before a neuter noun (das Hemd) is -es."},"options":[{"t":"blaues","ok":true},{"t":"blaue","ok":false,"why":{"ar":"-e للمؤنث والجمع.","en":"-e is for feminine or plural."}},{"t":"blauer","ok":false,"why":{"ar":"-er للمذكر.","en":"-er is masculine."}}]},{"type":"mc","q":{"ar":"كمّل: جاكيت حمرا","en":"Complete: a red jacket"},"de":"Ich suche eine ___ Jacke. (rot)","why":{"ar":"نهاية الصفة قبل اسم مؤنث (die Jacke) = -e.","en":"The adjective ending before a feminine noun (die Jacke) is -e."},"options":[{"t":"rote","ok":true},{"t":"roter","ok":false,"why":{"ar":"-er للمذكر.","en":"-er is masculine."}},{"t":"rotes","ok":false,"why":{"ar":"-es للمحايد.","en":"-es is neuter."}}]},{"type":"mc","q":{"ar":"كمّل: الجزمة دي غالية أوي","en":"Complete: these shoes are too expensive"},"de":"___ Schuhe sind zu teuer.","why":{"ar":"dieser مع الجمع = diese.","en":"dieser with a plural = diese."},"options":[{"t":"Diese","ok":true},{"t":"Dieser","ok":false,"why":{"ar":"dieser للمفرد المذكر.","en":"dieser is masculine singular."}},{"t":"Dieses","ok":false,"why":{"ar":"dieses للمحايد.","en":"dieses is neuter."}}]}]},{"name":{"ar":"الوحدات ١٥-١٨","en":"Units 15-18"},"qs":[{"type":"mc","q":{"ar":"كمّل: الكتاب على الترابيزة","en":"Complete: the book is on the table"},"de":"Das Buch liegt auf ___ Tisch.","why":{"ar":"auf + Dativ في المكان الثابت = dem Tisch.","en":"auf + dative for a fixed position = dem Tisch."},"options":[{"t":"dem","ok":true},{"t":"den","ok":false,"why":{"ar":"den دي في النصب.","en":"den is accusative."}},{"t":"der","ok":false,"why":{"ar":"der للمؤنث.","en":"der is feminine."}}]},{"type":"mc","q":{"ar":"كمّل: هعلّق الصورة على الحيطة","en":"Complete: I am hanging the picture on the wall"},"de":"Ich hänge das Bild an ___ Wand.","why":{"ar":"Wohin + Akkusativ: an die Wand (مش an der).","en":"Wohin + accusative: an die Wand (not an der)."},"options":[{"t":"die","ok":true},{"t":"der","ok":false,"why":{"ar":"der معناها مكان ثابت.","en":"der would mean a fixed position."}},{"t":"dem","ok":false,"why":{"ar":"dem كمان مكان ثابت.","en":"dem is also for a fixed position."}}]},{"type":"mc","q":{"ar":"كمّل: الترابيزة بين الشبابيك","en":"Complete: the table stands between the windows"},"de":"Der Tisch steht zwischen ___ Fenstern.","why":{"ar":"Dativ جمع: den + n في آخر الاسم (ملاحظة الوحدة 15).","en":"Dative plural: den + n on the noun (unit 15 note)."},"options":[{"t":"den","ok":true},{"t":"die","ok":false,"why":{"ar":"die دي في الفاعل أو النصب.","en":"die is nominative or accusative."}},{"t":"der","ok":false,"why":{"ar":"der دي داتيف مفرد مؤنث.","en":"der is dative feminine singular."}}]},{"type":"mc","q":{"ar":"كمّل: بشتغل في سيمنز","en":"Complete: I work at Siemens"},"de":"Ich arbeite ___ Siemens.","why":{"ar":"bei + شركة، وals + مهنة.","en":"bei + company, als + profession."},"options":[{"t":"bei","ok":true},{"t":"als","ok":false,"why":{"ar":"als بتيجي قبل المهنة.","en":"als comes before a profession."}},{"t":"in","ok":false,"why":{"ar":"in مش مع اسم الشركة.","en":"in does not go with a company name."}}]},{"type":"mc","q":{"ar":"كمّل: لازم أكلمك","en":"Complete: I have to call you"},"de":"Ich muss dich heute ___. (anrufen)","why":{"ar":"مع الفعل المساعد الفعل المنفصل ما بينفصلش (ملاحظة الوحدة 16).","en":"With a modal a separable verb does not split (unit 16 note)."},"options":[{"t":"anrufen","ok":true},{"t":"an rufen","ok":false,"why":{"ar":"مع المساعد الفعل بيفضل كلمة واحدة.","en":"With a modal the verb stays one word."}},{"t":"rufe an","ok":false,"why":{"ar":"لو فصلتها الجملة بتتغير.","en":"Splitting it changes the sentence."}}]},{"type":"mc","q":{"ar":"كمّل: حلقي بيوجعني","en":"Complete: my throat hurts"},"de":"___ tut der Hals weh.","why":{"ar":"weh tun + Dativ: Mir tut der Hals weh.","en":"weh tun + dative: Mir tut der Hals weh."},"options":[{"t":"Mir","ok":true},{"t":"Mich","ok":false,"why":{"ar":"mich دي نصب.","en":"mich is accusative."}},{"t":"Ich","ok":false,"why":{"ar":"ich مش داتيف.","en":"ich is not dative."}}]},{"type":"mc","q":{"ar":"كمّل: أنا عيان من أسبوع","en":"Complete: I have been ill for a week"},"de":"Ich bin seit ___ Woche krank.","why":{"ar":"seit + Dativ مؤنث = seit einer Woche.","en":"seit + dative feminine = seit einer Woche."},"options":[{"t":"einer","ok":true},{"t":"eine","ok":false,"why":{"ar":"eine دي في الفاعل أو النصب.","en":"eine is nominative or accusative."}},{"t":"einem","ok":false,"why":{"ar":"einem للمذكر أو المحايد.","en":"einem is masculine or neuter."}}]},{"type":"mc","q":{"ar":"كمّل: أكتر حاجة بحبها الكورة","en":"Complete: what I like most is football"},"de":"___ spiele ich Fußball.","why":{"ar":"am liebsten = أكتر حاجة، ولما تيجي في الأول الفعل بعدها.","en":"am liebsten = most of all, and when it comes first the verb follows it."},"options":[{"t":"Am liebsten","ok":true},{"t":"Lieber","ok":false,"why":{"ar":"lieber مقارنة بين اتنين.","en":"lieber compares two things."}},{"t":"Gern","ok":false,"why":{"ar":"gern من غير مقارنة خالص.","en":"gern is not a superlative at all."}}]},{"type":"mc","q":{"ar":"كمّل: أنا رايح السينما","en":"Complete: I am going to the cinema"},"de":"Ich gehe ___ Kino.","why":{"ar":"ins = in + das للحركة، وim للمكان.","en":"ins = in + das for movement, im for a position."},"options":[{"t":"ins","ok":true},{"t":"im","ok":false,"why":{"ar":"im للمكان.","en":"im is for a position."}},{"t":"am","ok":false,"why":{"ar":"am للأيام والتواريخ.","en":"am is for days and dates."}}]}]},{"name":{"ar":"الوحدات ١٩-٢٢","en":"Units 19-22"},"qs":[{"type":"mc","q":{"ar":"كمّل: مسافر برلين","en":"Complete: travelling to Berlin"},"de":"Ich fahre ___ Berlin.","why":{"ar":"nach + المدن (والبلاد اللي فيها أداة بتاخد in die).","en":"nach + cities (countries with an article take in die)."},"options":[{"t":"nach","ok":true},{"t":"in","ok":false,"why":{"ar":"in محتاجة أداة: in die Schweiz.","en":"in needs an article: in die Schweiz."}},{"t":"zu","ok":false,"why":{"ar":"zu للأشخاص والأماكن القريبة.","en":"zu is for people or nearby places."}}]},{"type":"mc","q":{"ar":"كمّل: مسافر بالقطر","en":"Complete: travelling by train"},"de":"Ich fahre mit ___ Zug.","why":{"ar":"mit + Dativ: der Zug ← dem Zug.","en":"mit + dative: der Zug becomes dem Zug."},"options":[{"t":"dem","ok":true},{"t":"der","ok":false,"why":{"ar":"der للمؤنث.","en":"der is feminine."}},{"t":"den","ok":false,"why":{"ar":"den دي في النصب.","en":"den is accusative."}}]},{"type":"write","q":{"ar":"اكتب في الماضي: أنا سافرت برلين بالقطر الأسبوع اللي فات.","en":"Write in the past: I travelled to Berlin by train last week."},"de":"","why":{"ar":"sein + Partizip للحركة، ومعاها mit Dativ وnach.","en":"sein + Partizip for movement, with mit + dative and nach."},"model":"Ich bin letzte Woche mit dem Zug nach Berlin gefahren."},{"type":"mc","q":{"ar":"كمّل: ممنوع تدخّن هنا","en":"Complete: smoking is not allowed here"},"de":"Du ___ hier nicht rauchen.","why":{"ar":"dürfen = مسموح، وnicht dürfen = ممنوع.","en":"dürfen = to be allowed; nicht dürfen = not allowed."},"options":[{"t":"darfst","ok":true},{"t":"musst","ok":false,"why":{"ar":"musst = لازم، مش ممنوع.","en":"musst means must, not forbidden."}},{"t":"kannst","ok":false,"why":{"ar":"kannst = تقدر.","en":"kannst means can."}}]},{"type":"mc","q":{"ar":"تعليمة امتحان: علّم على الإجابة الصح","en":"Exam instruction: tick the correct answer"},"de":"___ Sie die richtige Antwort an.","why":{"ar":"ankreuzen في الأمر بـSie بينفصل: Kreuzen Sie … an.","en":"ankreuzen in the Sie imperative splits: Kreuzen Sie … an."},"options":[{"t":"Kreuzen","ok":true},{"t":"Kreuz","ok":false,"why":{"ar":"دي مش صيغة أمر هنا.","en":"That is not a verb form here."}},{"t":"Kreuze","ok":false,"why":{"ar":"دي أمر du.","en":"That is the du imperative."}}]},{"type":"write","q":{"ar":"اكتب طلب مؤدب بـSie: اتكلم أبطأ لو سمحت.","en":"Write a polite Sie request: please speak more slowly."},"de":"","why":{"ar":"الأمر المؤدب + bitte في جملة طلب.","en":"The polite imperative + bitte in a request."},"model":"Sprechen Sie bitte langsamer."},{"type":"mc","q":{"ar":"كمّل: الجو بارد النهاردة","en":"Complete: it is cold today"},"de":"___ ist kalt heute.","why":{"ar":"الجو دايمًا بـes: Es ist kalt (ملاحظة الوحدة 21).","en":"Weather always uses es: Es ist kalt (unit 21 note)."},"options":[{"t":"Es","ok":true},{"t":"Er","ok":false,"why":{"ar":"الجو مش مذكر.","en":"Weather is not masculine."}},{"t":"Sie","ok":false,"why":{"ar":"الجو مش مؤنث ولا جمع.","en":"Weather is not feminine or plural."}}]},{"type":"mc","q":{"ar":"كمّل: في الشتا بتتلج كتير","en":"Complete: in winter it snows a lot"},"de":"___ Winter schneit es viel.","why":{"ar":"im + الفصول والشهور.","en":"im + seasons and months."},"options":[{"t":"Im","ok":true},{"t":"Am","ok":false,"why":{"ar":"am للأيام والتواريخ.","en":"am is for days and dates."}},{"t":"In","ok":false,"why":{"ar":"in لوحدها مش مع الفصل.","en":"in alone does not go with a season."}}]},{"type":"mc","q":{"ar":"كمّل: املأ الاستمارة (أمر مؤدب)","en":"Complete: fill in the form (polite imperative)"},"de":"___ Sie das Formular ___. (ausfüllen)","why":{"ar":"ausfüllen فعل منفصل في الأمر: Füllen Sie … aus.","en":"ausfüllen is separable in the imperative: Füllen Sie … aus."},"options":[{"t":"Füllen … aus","ok":true},{"t":"Ausfüllen … —","ok":false,"why":{"ar":"في الأمر البادئة بتروح الآخر.","en":"In the imperative the prefix goes to the end."}},{"t":"Füllen aus … —","ok":false,"why":{"ar":"الترتيب غلط.","en":"Wrong order."}}]},{"type":"mc","q":{"ar":"معناها إيه؟","en":"What does it mean?"},"de":"das Geburtsdatum","why":{"ar":"كلمات الاستمارة: Geburtsdatum / Geburtsort / Familienname.","en":"Form words: Geburtsdatum / Geburtsort / Familienname."},"options":[{"t":{"ar":"تاريخ الميلاد","en":"date of birth"},"ok":true},{"t":{"ar":"مكان الميلاد","en":"place of birth"},"ok":false,"why":{"ar":"دي Geburtsort.","en":"That is Geburtsort."}},{"t":{"ar":"اسم العيلة","en":"family name"},"ok":false,"why":{"ar":"دي Familienname.","en":"That is Familienname."}}]}]}]};
 
 
 /* ===== content_sentences.js ===== */
@@ -13996,7 +13461,7 @@ const UI={
   home:'الرئيسية',review:'المراجعة',dict:'المعجم',settings:'الإعدادات',
   voiceSetup:'إعداد صوت الألماني', voiceSetupSub:'لو الصوت مش شغال، من هنا تثبت صوت ألماني على الموبايل',
   sentTitle:'جمل جاهزة للاستخدام', sentSub:'جملة عالية التكرار، اسمعها واستخدمها',
-  examTitle:'امتحان A1 التجريبي', examSub:'استماع وقراءة بيتصححوا، وكتابة وكلام بإجابة نموذجية',
+  examTitle:'امتحان A1 التجريبي', examSub:'٦٠ سؤال على الكورس كله: جرامر وكلمات وملاحظات',
   placeTitle:'أنا عارف الأساسيات — اختبرني', placeSub:'اختبار قصير يفتح كل الوحدات لو عدّيته',
   playDialog:'اسمع الحوار كله (تسجيل)', playDialogSub:'تسجيل كامل للحوار بصوت ألماني واضح',
   listenTitle:'الاستماع', playAll:'اسمع الكل', lisSub:'نص قصير تسمعه وتجاوب عليه',
@@ -14039,16 +13504,16 @@ const EN={
   home:'Home',review:'Review',dict:'Dictionary',settings:'Settings',
   voiceSetup:'إعداد صوت الألماني', voiceSetupSub:'لو الصوت مش شغال، من هنا تثبت صوت ألماني على الموبايل',
   sentTitle:'جمل جاهزة للاستخدام', sentSub:'جملة عالية التكرار، اسمعها واستخدمها',
-  examTitle:'امتحان A1 التجريبي', examSub:'استماع وقراءة بيتصححوا، وكتابة وكلام بإجابة نموذجية',
+  examTitle:'امتحان A1 التجريبي', examSub:'٦٠ سؤال على الكورس كله: جرامر وكلمات وملاحظات',
   placeTitle:'أنا عارف الأساسيات — اختبرني', placeSub:'اختبار قصير يفتح كل الوحدات لو عدّيته',
   playDialog:'اسمع الحوار كله (تسجيل)', playDialogSub:'تسجيل كامل للحوار بصوت ألماني واضح',
   listenTitle:'الاستماع', playAll:'اسمع الكل', lisSub:'نص قصير تسمعه وتجاوب عليه',
   voiceSetup:'إعداد صوت الألماني', voiceSetupSub:'لو الصوت مش شغال، من هنا تثبت صوت ألماني على الموبايل',
   sentTitle:'جمل جاهزة للاستخدام', sentSub:'جملة عالية التكرار، اسمعها واستخدمها',
-  examTitle:'امتحان A1 التجريبي', examSub:'استماع وقراءة بيتصححوا، وكتابة وكلام بإجابة نموذجية',
+  examTitle:'امتحان A1 التجريبي', examSub:'٦٠ سؤال على الكورس كله: جرامر وكلمات وملاحظات',
   voiceSetup:'German voice setup', voiceSetupSub:'If audio is silent, install a German voice from here',
   sentTitle:'Everyday sentences', sentSub:'high-frequency sentences, tap to hear',
-  examTitle:'A1 mock exam', examSub:'Listening and reading marked, writing and speaking with model answers',
+  examTitle:'A1 mock exam', examSub:'60 questions over the whole course: grammar, vocabulary and notes',
   placeTitle:'I know this — test me', placeSub:'A short check that unlocks every unit if you pass',
   playDialog:'Play the whole dialogue (recording)', playDialogSub:'The full dialogue recorded in clear German',
   listenTitle:'Listening', playAll:'Play all', lisSub:'A short text you hear, then answer',
@@ -15835,6 +15300,7 @@ function toggleFx(){S.fx=S.fx===false?true:false;save();render();}
 
 /* ===== A1 mock exam ===== */
 let EXM=null;
+function optText(o){const t=o&&o.t;return (t&&typeof t==='object')?L(t):(t||'');}
 function viewExam(){
   const E=COURSE.exam;if(!E)return '<div class="card">—</div>';
   AFTER=()=>exmStart();
@@ -15845,22 +15311,22 @@ function viewExam(){
     <div id="exmwrap"></div>`;
 }
 function exmStart(){
-  const E=COURSE.exam;EXM={p:0,q:0,right:0,total:0,answered:false,sel:null,typed:''};
-  E.parts.forEach(p=>p.qs.forEach(q=>{if(q.type==='mc')EXM.total++;}));
+  const E=COURSE.exam;EXM={p:0,q:0,idx:0,all:0,right:0,total:0,answered:false,sel:null,typed:''};
+  E.parts.forEach(p=>p.qs.forEach(q=>{if(q.type==='mc')EXM.total++;EXM.all++;}));
   exmDraw();
 }
 function exmDraw(){
   const E=COURSE.exam,w=document.getElementById('exmwrap');if(!w||!EXM)return;
   const part=E.parts[EXM.p],q=part.qs[EXM.q];
   const head=`<div class="card" style="padding:12px 14px"><div class="row between"><b class="small">${esc(L(part.name))}</b>
-    <span class="pill">${EXM.q+1}/${part.qs.length}</span></div></div>`;
+    <span class="pill">${EXM.idx+1}/${EXM.all}</span></div></div>`;
   let body='';
   if(q.type==='mc'){
     body=`<div class="qbox"><div class="small muted" style="margin-bottom:6px">${mix(L(q.q))}</div>
       <div class="de" dir="ltr" style="font-size:16px;text-align:start">${esc(q.de||'')}</div></div><div class="spacer"></div>`+
       q.options.map((o,ix)=>{const st=EXM.answered?(o.ok?'ok':(EXM.sel===ix?'bad':'')):(EXM.sel===ix?'sel':'');
         return `<button class="opt ${st}" onclick="exmPick(${ix})"><span class="k">${String.fromCharCode(65+ix)}</span>
-          <span class="${/[a-zA-ZäöüßÄÖÜ]/.test(o.t)?'de':''}" style="font-weight:600">${esc(o.t)}</span></button>`;}).join('');
+          <span class="${/[a-zA-ZäöüßÄÖÜ]/.test(optText(o))?'de':''}" style="font-weight:600">${esc(optText(o))}</span></button>`;}).join('');
   } else {
     body=`<div class="qbox"><div class="small muted" style="margin-bottom:8px">${mix(L(q.q))}</div></div>
       <textarea class="ans" id="exmin" rows="5" style="min-height:120px" ${EXM.answered?'disabled':''}
@@ -15874,7 +15340,7 @@ function exmDraw(){
   if(EXM.answered&&q.type==='mc'){
     const o=q.options[EXM.sel]||{},ok=!!o.ok;
     body+=`<div class="fb ${ok?'ok':'bad'}"><b>${ok?'✓':'✗'}</b>
-      ${ok?'':`<div class="ansline">${esc(S.lang==='ar'?'الصح:':'Correct:')} <span class="de" dir="ltr">${esc((q.options.find(x=>x.ok)||{}).t||'')}</span></div>`}
+      ${ok?'':`<div class="ansline">${esc(S.lang==='ar'?'الصح:':'Correct:')} <span class="de" dir="ltr">${esc(optText(q.options.find(x=>x.ok)||{}))}</span></div>`}
       <div>${mix(L(ok?(q.why||{}):(o.why||q.why||{})))}</div></div>`;
   }
   w.innerHTML=head+body+`<div class="spacer"></div>
@@ -15892,8 +15358,8 @@ function exmCheck(){
 function exmNext(){
   const E=COURSE.exam;const part=E.parts[EXM.p];
   EXM.answered=false;EXM.sel=null;EXM.typed='';
-  if(EXM.q<part.qs.length-1){EXM.q++;exmDraw();}
-  else if(EXM.p<E.parts.length-1){EXM.p++;EXM.q=0;exmDraw();}
+  if(EXM.q<part.qs.length-1){EXM.q++;EXM.idx++;exmDraw();}
+  else if(EXM.p<E.parts.length-1){EXM.p++;EXM.q=0;EXM.idx++;exmDraw();}
   else exmFinish();
 }
 function exmFinish(){
@@ -15901,7 +15367,7 @@ function exmFinish(){
   document.getElementById('exmwrap').innerHTML=`<div class="card center" style="padding:26px 18px">
     <div style="color:var(--ok)">${icon('trophy',34)}</div>
     <h2 style="margin:8px 0">${EXM.right} / ${EXM.total}</h2>
-    <div class="small muted">${esc(S.lang==='ar'?'ده رقمك في الاستماع والقراءة. الكتابة والكلام قارنهم بالإجابة النموذجية.':'That is your listening and reading score. Compare writing and speaking with the model answers.')}</div>
+    <div class="small muted">${esc(S.lang==='ar'?'ده رقمك في الـ٥٤ سؤال اللي بيتصححوا لوحدهم. الـ٦ أسئلة الكتابة قارنهم بالإجابة النموذجية.':'That is your score on the 54 items that mark themselves. Compare the 6 typed answers with the model answers.')}</div>
     <button class="btn" style="margin-top:16px" onclick="go('#/')">${esc(t('home'))}</button></div>`;
 }
 
