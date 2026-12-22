@@ -13964,7 +13964,7 @@ const UI={
   lesson:'الدرس', vocab:'الكلمات', gram:'القواعد', ex:'التدريبات',
   lesen:'القراءة · Lesen', schreiben:'محطة الكتابة · Schreiben', sprechen:'محطة الكتابة · Schreiben',
   lesenSub:'نص شامل لليونت كلها بكلماتها وقواعدها، كلمات الدرس بالأحمر، وأسئلة فهم', schreibenSub:'أسئلة ورا بعض، سؤال سؤال، بإجابات نموذجية', sprechenSub:'أسئلة ورا بعض: محادثة مع زميل وبعدها أسئلة كتابة، سؤال سؤال، بإجابات نموذجية',
-  dlg:'الحوار', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · الحوار', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
+  dlg:'الدرس', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · الحوار', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
   step1:'حوار قصير', step2:'كلمات بنطقها', step3:'القواعد في صفحة', step4:'تدريبات بتصحح نفسها',
   play:'اسمع', slow:'بالراحة', playAll:'شغّل الحوار كله',
   plural:'الجمع', meaning:'المعنى',
@@ -14016,7 +14016,7 @@ const EN={
   lesson:'Dialogue', vocab:'Vocabulary', gram:'Grammar', ex:'Exercises',
   lesen:'Reading · Lesen', schreiben:'Writing station · Schreiben', sprechen:'Writing station · Schreiben',
   lesenSub:'A comprehensive text covering the whole unit, lesson words in red, and comprehension questions', schreibenSub:'Questions one after another, with model answers', sprechenSub:'Questions one after another: a partner role-play, then writing questions, with model answers',
-  dlg:'Dialogue', alphabet:'Alphabet', sounds:'Reading rules', numbers:'3 · Numbers', money:'4 · Money and prices', time:'5 · Time and days', letters:'1 · Letters, sounds and spelling', hello:'2 · Greetings and simple intro', gate:'6 · Gateway dialogue and check', dialogue:'6 · Dialogue', training:'7 · Training and check', lettersSub:'Letters, sound patterns, spelling your name and email', helloSub:'Greetings and a simple self-introduction', numbersSub:'Numbers 0–100, the 21–99 rule and hundert', moneySub:'Euros, cents, prices and simple payment', timeSub:'Weekdays, telling the time and halb', gateSub:'A dialogue that combines it all, then a light check', dialogueSub:'A dialogue that combines it all, on its own', trainingSub:'24 exercises with instant marking, on their own',
+  dlg:'Lesson', alphabet:'Alphabet', sounds:'Reading rules', numbers:'3 · Numbers', money:'4 · Money and prices', time:'5 · Time and days', letters:'1 · Letters, sounds and spelling', hello:'2 · Greetings and simple intro', gate:'6 · Gateway dialogue and check', dialogue:'6 · Dialogue', training:'7 · Training and check', lettersSub:'Letters, sound patterns, spelling your name and email', helloSub:'Greetings and a simple self-introduction', numbersSub:'Numbers 0–100, the 21–99 rule and hundert', moneySub:'Euros, cents, prices and simple payment', timeSub:'Weekdays, telling the time and halb', gateSub:'A dialogue that combines it all, then a light check', dialogueSub:'A dialogue that combines it all, on its own', trainingSub:'24 exercises with instant marking, on their own',
   step1:'Short dialogue', step2:'Words with pronunciation', step3:'Grammar on one page', step4:'Exercises that mark themselves',
   play:'Listen', slow:'Slowly', playAll:'Play the whole dialogue',
   plural:'plural', meaning:'meaning',
@@ -14227,7 +14227,8 @@ function markDone(uid,k){
 const STEP_ORDER=['dlg','vocab','lis','gram','lesen','sprechen','ex'];
 const STEP_ORDER_S0=['letters','hello','numbers','money','time','dialogue','training'];
 function unitSteps(u){const st=(u.steps||['dlg','vocab','gram','ex']).filter(k=>k!=='lis')
-  .filter(k=>k!=='schreiben'&&(k!=='lesen'||u.lesen)&&(k!=='sprechen'||u.sprechen)&&(k!=='dlg'||!u.lesen));
+  .filter(k=>k!=='schreiben'&&(k!=='lesen'||u.lesen)&&(k!=='sprechen'||u.sprechen));
+  if(u.id!=='s0'&&u.dlg&&st.indexOf('dlg')<0)st.unshift('dlg');
   const starter=u.id==='s0'||st.indexOf('letters')>=0;
   const ord=starter?STEP_ORDER_S0:STEP_ORDER;
   return st.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});}
@@ -14372,7 +14373,7 @@ function viewUnit(){
     const sub=k==='conv'?(ar?'فيديو بترجمة ونص متزامن':'Timed video, transcript and translation'):(t(m[1])||'');
     const labSide='margin-left:'+(off>0?off-208:off+58)+'px;text-align:'+(off>0?'right':'left');
     const bubble=isCur?`<span class="pbubble" style="left:50%;margin-left:${off}px">${ar?'كمّل من هنا':'Continue'}</span>`:'';
-    const status=done?(ar?'خلصت 95٪ ✓':'Passed 95% ✓'):isCur?(ar?'المحطة الحالية':'Current station'):(ar?'لسه':'Up next');
+    const status=done?(ar?'خلصت 85٪ ✓':'Passed 85% ✓'):isCur?(ar?'المحطة الحالية':'Current station'):(ar?'لسه':'Up next');
     return `<button type="button" class="pnode ${locked?'locked':''}" onclick="${locked?`gateLockedMsg(unitById('${u.id}'),'${k}')`:`go('#/unit/${u.id}/${k}')`}" aria-label="${esc(stepName(k))}">
       ${bubble}
       <span class="ball" style="left:50%;margin-left:${off-44}px;background:${bg};border-bottom:8px solid ${bd};color:${locked?'#afafaf':'#fff'}">${glyph}<span class="nb" style="color:${locked?'#afafaf':sec.dark}">${i+1}</span></span>
@@ -14426,7 +14427,7 @@ function renderStep(u,k){
   if(k==='dialogue')return stepHeader(u,names.dialogue,'dialogue')+stepDlg(u);
   if(k==='training')return stepHeader(u,names.training,'training')+stepTraining(u);
   if(k==='conv')return stepHeader(u,names.conv,'conv')+convBlock(u);
-  if(k==='dlg')return u.lesen?stepHeader(u,names.vocab,'vocab')+stepVocab(u):stepHeader(u,names.dlg,'dlg')+stepDlg(u); /* old dialogue link -> words (u1-u5) */
+  if(k==='dlg')return stepHeader(u,names.dlg,'dlg')+stepDlg(u); /* lesson station: original written dialogue */
   if(k==='vocab')return stepHeader(u,names.vocab,'vocab')+stepVocab(u);
   if(k==='gram')return stepHeader(u,names.gram,'gram')+stepGram(u);
   if(k==='lesen')return stepHeader(u,names.lesen,'lesen')+stepLesen(u);
@@ -14854,7 +14855,7 @@ function stepLesen(u){
   return lesenTextCard(u)+`<div class="card s0drill">
     <button type="button" class="btn s0drill-toggle" onclick="go('#/lesen/${u.id}')">
       ${ar?'أسئلة القراءة':'Reading questions'} · ${(u.lesen.qs||[]).length} ${ar?'أسئلة':'questions'}</button>
-    <div class="tiny muted" style="margin-top:8px">${ar?'الأسئلة في صفحة لوحدها زي تدريب المحطات. جيب 95٪ أو أكتر عشان محطة القراءة تتحسب مكتملة.':'The questions open on their own page, like the station drills. Score 95% or more to complete the reading station.'}</div>
+    <div class="tiny muted" style="margin-top:8px">${ar?'الأسئلة في صفحة لوحدها زي تدريب المحطات. جيب 85٪ أو أكتر عشان محطة القراءة تتحسب مكتملة.':'The questions open on their own page, like the station drills. Score 85% or more to complete the reading station.'}</div>
     </div><div class="spacer"></div>`;
 }
 function viewLesenPage(){
@@ -15256,7 +15257,7 @@ function exFinish(){
   if(step==='lesen'){
     S.scores=S.scores||{};S.scores[u.id+':lesen']={right:r,total:n};
     if(r===n&&n>0)award(10,'perfect');
-    if(r/Math.max(1,n)>=0.95)markDone(u.id,'lesen');else save();
+    if(r/Math.max(1,n)>=0.85)markDone(u.id,'lesen');else save();
     return exResult(u,{right:r,total:n},null);
   }
   if(step==='pl'){plFinish(r,n);return;}
@@ -15271,7 +15272,7 @@ function exFinish(){
       exDraw();return;
     }
     if(r===n&&n>0)award(10,'perfect');
-    if(r/Math.max(1,n)>=0.95)markDone(u.id,u.id==='s0'?'training':'ex');else save();
+    if(r/Math.max(1,n)>=0.85)markDone(u.id,u.id==='s0'?'training':'ex');else save();
     return exResult(u,{right:r,total:n},null);
   }
   /* listening part: it completes the drills card */
@@ -15279,7 +15280,7 @@ function exFinish(){
   S.lis=S.lis||{};S.lis[u.id]={right:r,total:n};
   const tr=prev.right+r,tn=prev.total+n;
   if(tr===tn&&tn>0)award(10,'perfect');
-  if(tr/Math.max(1,tn)>=0.95)markDone(u.id,u.id==='s0'?'training':'ex');else save();
+  if(tr/Math.max(1,tn)>=0.85)markDone(u.id,u.id==='s0'?'training':'ex');else save();
   exResult(u,prev,{right:r,total:n});
 }
 function exResult(u,written,lis){
@@ -17148,7 +17149,7 @@ function s0DrillBlock(station){
   </div><div class="spacer"></div>`;
 }
 function viewS0DrillPage(){
-  const station=S0_STATIONS.includes(ROUTE.station)?ROUTE.station:'letters';if(typeof gateUnlocked==='function'&&!gateUnlocked(COURSE.starter,station)){const ar=S.lang==='ar';return `<div class="card center" style="padding:26px 18px"><h2>${ar?'المحطة مقفولة':'Station locked'}</h2><div class="small muted">${ar?'عدّي تدريب المحطة اللي قبلها بـ95٪ الأول.':'Pass the previous station training with 95% first.'}</div><button class="btn" style="margin-top:16px" onclick="go('#/unit/s0')">${ar?'رجوع للأساسيات':'Back'}</button></div>`;}
+  const station=S0_STATIONS.includes(ROUTE.station)?ROUTE.station:'letters';if(typeof gateUnlocked==='function'&&!gateUnlocked(COURSE.starter,station)){const ar=S.lang==='ar';return `<div class="card center" style="padding:26px 18px"><h2>${ar?'المحطة مقفولة':'Station locked'}</h2><div class="small muted">${ar?'عدّي تدريب المحطة اللي قبلها بـ85٪ الأول.':'Pass the previous station training with 85% first.'}</div><button class="btn" style="margin-top:16px" onclick="go('#/unit/s0')">${ar?'رجوع للأساسيات':'Back'}</button></div>`;}
   const back=station==='training'?'#/unit/s0':'#/unit/s0/'+station;
   AFTER=function(){s0DrillStart(station,false);};
   return `<div class="top row" style="position:static;background:none;padding-inline:0">
@@ -17157,8 +17158,8 @@ function viewS0DrillPage(){
       <h2>${esc(s0DrillTitle(station))}</h2></div>
       <span class="pill">${S0_DRILL_COUNT[station]} ${S.lang==='ar'?'أسئلة':'questions'}</span></div>
     <div class="small muted" style="margin:4px 0 12px">${S.lang==='ar'
-      ?'حل التدريب والهدف 95٪ أو أكتر (19 من 20)، والإعادة بأسئلة مختلفة. كل محاولة جديدة بأسئلة مختلفة.'
-      :'Aim for 95% or more (19 of 20); retakes use different questions. Every new attempt has different questions.'}</div>
+      ?'حل التدريب والهدف 85٪ أو أكتر (17 من 20)، والإعادة بأسئلة مختلفة. كل محاولة جديدة بأسئلة مختلفة.'
+      :'Aim for 85% or more (17 of 20); retakes use different questions. Every new attempt has different questions.'}</div>
     <div class="card s0drill" id="s0drill-${station}">
       <div id="s0drill-body-${station}"></div>
       <div class="s0savebar">
@@ -17252,12 +17253,12 @@ function s0DrillNext(){
     S.scores=S.scores||{};
     S.scores['s0:'+S0D.station]={right:S0D.right,total:n};
     if(S0D.station==='training')S.scores.s0={right:S0D.right,total:n};
-    if(typeof gateRec==='function'){const gr=gateRec('s0',S0D.station);gr.attempts=(gr.attempts||0)+1;gr.best=Math.max(gr.best||0,Math.round(pct*100));gr.lastPct=Math.round(pct*100);if(pct>=0.95){gr.passed=true;gr.passedAt=Date.now();}} if(pct>=0.95)markDone('s0',S0D.station);else save();
+    if(typeof gateRec==='function'){const gr=gateRec('s0',S0D.station);gr.attempts=(gr.attempts||0)+1;gr.best=Math.max(gr.best||0,Math.round(pct*100));gr.lastPct=Math.round(pct*100);if(pct>=0.85){gr.passed=true;gr.passedAt=Date.now();}} if(pct>=0.85)markDone('s0',S0D.station);else save();
     s0DrillDraw();
   }
 }
 function s0DrillResult(wrap){
-  const n=S0D.qs.length,pct=Math.round(100*S0D.right/Math.max(1,n)),passed=pct>=95;
+  const n=S0D.qs.length,pct=Math.round(100*S0D.right/Math.max(1,n)),passed=pct>=85;
   wrap.innerHTML=`<div class="center" style="padding:18px 8px">
     <div style="color:${passed?'var(--ok)':'var(--gold)'}">${icon(passed?'trophy':'target',32)}</div>
     <h2 style="margin:6px 0">${S0D.right} ${esc(t('of'))} ${n} ${esc(t('right'))}</h2>
@@ -17265,7 +17266,7 @@ function s0DrillResult(wrap){
     <div class="bar" style="margin:14px 0"><i style="width:${pct}%"></i></div>
     <div class="small" style="font-weight:700;color:${passed?'var(--ok)':'inherit'}">${passed
       ?(S.lang==='ar'?'المحطة اتحسبت مكتملة':'Station complete')
-      :(S.lang==='ar'?'الهدف 95٪ (19 من 20) — جرّب تدريب جديد بأسئلة مختلفة':'Aim for 95% (19 of 20) — try a new set')}</div>
+      :(S.lang==='ar'?'الهدف 85٪ (17 من 20) — جرّب تدريب جديد بأسئلة مختلفة':'Aim for 85% (17 of 20) — try a new set')}</div>
     </div>
     <div class="grid2">
       <button class="btn" onclick="s0DrillStart('${S0D.station}',true)">${S.lang==='ar'?'تدريب جديد بأسئلة مختلفة':'New training, different questions'}</button>
@@ -17483,8 +17484,8 @@ function stepTraining(u){
 
 </script>
 <style>.gateopts{display:grid;gap:8px}.gateopt{text-align:start;white-space:normal;line-height:1.5}.gatecard{border:2px solid #58cc02}</style><script>
-/* ===== station training gate: 95% to unlock next station ===== */
-const GATE_PASS=95,GATE_N=20;
+/* ===== station training gate: 85% to unlock next station ===== */
+const GATE_PASS=85,GATE_N=20;
 S.gate=S.gate||{};
 function gateStations(u){
   const disp=unitSteps(u).slice();const gAt=disp.indexOf('gram');
@@ -17497,7 +17498,7 @@ function gatePassed(u,k){return !!(gateRec(u.id,k).passed||isDone(u.id,k));}
 function gateUnlocked(u,k){return true;}
 function gateLockedMsg(u,k){
   const st=gateStations(u),i=st.indexOf(k),prev=i>0?stepName(st[i-1]):'';
-  toast(S.lang==='ar'?('المحطة مقفولة — عدّي تدريب «'+prev+'» بـ95٪ الأول'):('Locked — pass the “'+prev+'” training with 95% first'));
+  toast(S.lang==='ar'?('المحطة مقفولة — عدّي تدريب «'+prev+'» بـ85٪ الأول'):('Locked — pass the “'+prev+'” training with 85% first'));
 }
 function gateRng(seed){let a=(seed>>>0)||1;return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function gateShuffle(r,arr){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));const x=a[i];a[i]=a[j];a[j]=x;}return a;}
@@ -17553,7 +17554,8 @@ function gateLinePool(lines,r){
 }
 function gatePool(u,k,r){
   let pool=[];
-  if(k==='vocab'||k==='hello')pool=gateVocabPool(u,r);
+  if(k==='dlg')pool=gateLinePool(((u.dlg||{}).lines)||[],r).concat(gateVocabPool(u,r));
+  else if(k==='vocab'||k==='hello')pool=gateVocabPool(u,r);
   else if(k==='gram'){
     const exs=[];((u.gram||{}).sections||[]).forEach(sec=>{(sec.ex||[]).forEach(e=>exs.push(e));
       ((sec.table||{}).rows||[]).forEach(row=>{const cells=row.map(gateStrip).filter(Boolean);
@@ -17602,10 +17604,10 @@ function gateBlock(u,k){
   const rec=gateRec(u.id,k),passed=gatePassed(u,k),ar=S.lang==='ar';
   return `<div class="card gatecard" id="gate-${u.id}-${k}">
     <div class="row between"><b>${ar?'تدريب المحطة':'Station training'}</b>
-    <span class="pill">${GATE_N} ${ar?'سؤال':'questions'} · ${ar?'النجاح':'pass'} 95%</span></div>
+    <span class="pill">${GATE_N} ${ar?'سؤال':'questions'} · ${ar?'النجاح':'pass'} 85%</span></div>
     <div class="small muted" style="margin:6px 0 10px">${passed
-      ?(ar?'عدّيت المحطة دي بـ95٪ أو أكتر. تقدر تعيد التدريب بأسئلة مختلفة.':'You passed this station with 95% or more. You can retake with different questions.')
-      :(ar?'الهدف تجيب 95٪ على الأقل (19 من 20). لو عيدت، الأسئلة هتتغير.':'Aim for at least 95% (19 of 20). Retakes use different questions.')}
+      ?(ar?'عدّيت المحطة دي بـ85٪ أو أكتر. تقدر تعيد التدريب بأسئلة مختلفة.':'You passed this station with 85% or more. You can retake with different questions.')
+      :(ar?'الهدف تجيب 85٪ على الأقل (17 من 20). لو عيدت، الأسئلة هتتغير.':'Aim for at least 85% (17 of 20). Retakes use different questions.')}
       ${rec.attempts?`<br>${ar?'أحسن نتيجة':'Best'}: ${rec.best}% · ${ar?'محاولات':'attempts'}: ${rec.attempts}`:''}</div>
     <div id="gate-body-${u.id}-${k}">
       <button type="button" class="btn" onclick="gateStart('${u.id}','${k}')">${passed?(ar?'تدريب جديد بأسئلة مختلفة':'New training, different questions'):(ar?'ابدأ تدريب المحطة':'Start station training')}</button>
@@ -17660,8 +17662,8 @@ function gateFinish(el){
     <h2 style="margin:6px 0">${GATE.right} ${ar?'من':'of'} ${n} · ${pct}%</h2>
     <div class="bar" style="margin:12px 0"><i style="width:${pct}%"></i></div>
     <div class="small" style="font-weight:800;color:${passed?'#46a302':'#d33131'}">${passed
-      ?(ar?'عدّيت بـ95٪ أو أكتر ✓':'Passed with 95% or more ✓')
-      :(ar?'لسه ما جبتش 95٪ (19 من 20) — عيد بأسئلة مختلفة.':'Not yet — aim for 95% (19 of 20) and retry with different questions.')}</div></div>
+      ?(ar?'عدّيت بـ85٪ أو أكتر ✓':'Passed with 85% or more ✓')
+      :(ar?'لسه ما جبتش 85٪ (17 من 20) — عيد بأسئلة مختلفة.':'Not yet — aim for 85% (17 of 20) and retry with different questions.')}</div></div>
     <div class="grid2">
       <button type="button" class="btn" onclick="gateStart('${GATE.u.id}','${GATE.k}')">${ar?'إعادة بأسئلة مختلفة':'Retry, different questions'}</button>
       ${next?`<button type="button" class="btn ghost" onclick="go('#/unit/${GATE.u.id}/${next}')">${ar?'المحطة اللي بعدها':'Next station'} ›</button>`
@@ -17682,7 +17684,7 @@ renderStep=function(u,k){
     return `<div class="card center" style="padding:26px 18px">
       <div style="font-size:34px">${icon('lock',36)}</div>
       <h2 style="margin:8px 0">${ar?'المحطة مقفولة':'Station locked'}</h2>
-      <div class="small muted">${ar?('عدّي تدريب «'+esc(stepName(prev))+'» بـ95٪ الأول عشان المحطة دي تتفتح.'):('Pass the “'+esc(stepName(prev))+'” training with 95% first.')}</div>
+      <div class="small muted">${ar?('عدّي تدريب «'+esc(stepName(prev))+'» بـ85٪ الأول عشان المحطة دي تتفتح.'):('Pass the “'+esc(stepName(prev))+'” training with 85% first.')}</div>
       <button class="btn" style="margin-top:16px" onclick="go('#/unit/${u.id}/${prev}')">${ar?'روح للتدريب اللي قبله':'Go to the previous training'}</button>
       <button class="btn ghost" style="margin-top:8px" onclick="go('#/unit/${u.id}')">${ar?'رجوع للوحدة':'Back to unit'}</button></div>`;
   }
