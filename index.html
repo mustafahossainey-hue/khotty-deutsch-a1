@@ -13494,7 +13494,7 @@ const UI={
   resetAsk:'متأكد؟ التقدم والمراجعة هيتمسحوا.', yes:'أيوه امسح', no:'لأ',
   voiceOk:'صوت ألماني موجود على الجهاز', voiceNo:'مفيش صوت ألماني على الجهاز',
   voiceNoHint:'هتلاقي النطق مكتوب تحت كل كلمة لحد ما تجيب صوت ألماني (من إعدادات الجهاز ← اللغة).',
-  about:'المحتوى كله مكتوب من الأول للكورس ده، مش منقول من أي كورس تجاري.',
+  about:'الدروس والشروحات والتمارين مكتوبة من الأول للكورس ده، مش منقولة من أي كورس تجاري.',
   emptyUnit:'لسه مفتوحة', continueT:'كمّل من حيث ما وقفت',
   ribbonHint:'الوحدة', tryAll:'اقفل الاختيارات'
 };
@@ -13546,7 +13546,7 @@ const EN={
   resetAsk:'Sure? Progress and review history will be erased.', yes:'Yes, reset', no:'Cancel',
   voiceOk:'A German voice is available on this device', voiceNo:'No German voice on this device',
   voiceNoHint:'Every word shows its pronunciation in letters until you add a German voice (device settings, Language).',
-  about:'All content here is written fresh for this course. Nothing is copied from any commercial course.',
+  about:'The lessons, explanations and exercises are written fresh for this course, not copied from any commercial course.',
   emptyUnit:'Not started', continueT:'Continue where you left off',
   ribbonHint:'Unit', tryAll:'Clear choices'
 };
@@ -14892,6 +14892,12 @@ function dictList(){
 /* ---------- settings ---------- */
 /* header mark photo credit: fill ar and en when the source is known */
 const LOGO_CREDIT={ar:'',en:''};
+/* licensed conversation videos: Deutsch im Blick (COERLL, University of Texas at Austin), CC BY 4.0 */
+const DIB='<a href="https://coerll.utexas.edu/dib/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Deutsch im Blick</a>';
+const CCL='<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">CC BY 4.0</a>';
+const VIDEO_CREDIT={
+ ar:'فيديوهات المحادثة من '+DIB+' — COERLL, University of Texas at Austin، منشورة تحت رخصة '+CCL+'، مع قص وشرح وترجمة من إعداد الكورس ده.',
+ en:'The conversation videos are from '+DIB+' — COERLL, University of Texas at Austin, published under the '+CCL+' licence, with cutting, explanation and translation added by this course.'};
 function viewSettings(){
   const tp=totalProgress(),total=vocabAll().length,due=dueWords().length;
   return `<div class="top" style="position:static;background:none;padding-inline:0"><h1 style="font-size:22px">${esc(t('settingsTitle'))}</h1></div>
@@ -14931,7 +14937,7 @@ function viewSettings(){
     <div class="card"><b class="small">${S.lang==='ar'?'نسخة التطبيق':'Build'}</b>
       <div class="row between" style="margin-top:6px"><span class="tiny muted">${S.lang==='ar'?'لو الصوت أو الفيديو مش شغال، قول الرقم ده':'If audio or video is not working, quote this number'}</span>
       <span class="pill on" style="font-family:ui-monospace,monospace;direction:ltr">${esc(window.BUILD||'')}</span></div></div>
-    <div class="tiny muted center" style="margin-top:16px">${esc(t('about'))}</div><div class="tiny muted center" style="margin-top:6px">${LOGO_CREDIT[S.lang]||''}</div><div class="spacer"></div>`;
+    <div class="tiny muted center" style="margin-top:16px">${esc(t('about'))}</div><div class="tiny muted center" style="margin-top:10px;font-size:10px;line-height:1.7;color:#7e8f88">${VIDEO_CREDIT[S.lang]||VIDEO_CREDIT.ar}</div><div class="tiny muted center" style="margin-top:6px">${LOGO_CREDIT[S.lang]||''}</div><div class="spacer"></div>`;
 }
 function resetAll(){S=Object.assign({},DEF,{lang:S.lang});save();toast('✓');go('#/');render();}
 
