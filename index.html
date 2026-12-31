@@ -13910,7 +13910,7 @@ function viewHome(){
   ];
   const node=(u,sec,i)=>{
     const p=unitProgress(u),done=p.pct===100,isCur=u.id===cur.id,started=p.n>0;
-    const locked=!isUnlocked(u);
+    const locked=false;
     const off=offs[i%offs.length];
     const bg=locked?'#e5e5e5':sec.col, bd=locked?'#cfcfcf':sec.dark;
     const glyph=done?'✓':(locked?icon('lock',36):'★');
@@ -15194,7 +15194,7 @@ function viewArticles(){
 /* ===== sequential unlocking + placement ===== */
 function unitIndex(u){return allUnits().findIndex(x=>x.id===u.id);}
 function unitComplete(u){const st=unitSteps(u);return st.every(k=>isDone(u.id,k));}
-function isUnlocked(u){return (typeof unitOpen==='function')?unitOpen(u):true;}   /* sequential gate, defined with the station gate below */
+function isUnlocked(u){return true;}   /* everything open from the first second */
 function lockInfo(u){
   const i=unitIndex(u);if(i<=0)return null;
   const prev=allUnits()[i-1];
@@ -17111,36 +17111,7 @@ function gateStations(u){
 }
 function gateRec(uid,k){S.gate=S.gate||{};const key=uid+':'+k;if(!S.gate[key])S.gate[key]={best:0,attempts:0,passed:false,lastSig:''};return S.gate[key];}
 function gatePassed(u,k){return !!(gateRec(u.id,k).passed||isDone(u.id,k));}
-/* ===== sequential gating (31 Dec 2026): the course opens in order =====
-   A unit opens when the unit before it is finished; a station inside a unit
-   opens when the station before it is finished. Anything a learner already
-   finished or already started stays open, and the item right after their
-   furthest progress opens too, so no existing progress is taken away. */
-function stationTouched(u,k){
-  if(isDone(u.id,k)||gatePassed(u,k))return true;
-  const r=S.gate&&S.gate[u.id+':'+k];
-  return !!(r&&((r.attempts||0)>0||(r.best||0)>0||(r.lastPct||0)>0));
-}
-function stationOpen(u,k){
-  if(S.unlockAll)return true;
-  const st=gateStations(u),i=st.indexOf(k);
-  if(i<=0)return true;
-  if(stationTouched(u,k))return true;
-  let far=-1;st.forEach((x,j)=>{if(stationTouched(u,x))far=Math.max(far,j);});
-  if(i<=far+1)return true;
-  return stationTouched(u,st[i-1]);
-}
-function unitTouched(u){return unitProgress(u).n>0||S.lastUnit===u.id;}
-function unitOpen(u){
-  if(S.unlockAll)return true;
-  const all=allUnits(),i=all.findIndex(x=>x.id===u.id);
-  if(i<=0)return true;
-  if(unitComplete(u)||unitTouched(u))return true;
-  let far=-1;all.forEach((x,j)=>{if(j>0&&(unitComplete(x)||unitTouched(x)))far=Math.max(far,j);});
-  if(i<=far+1)return true;
-  return unitComplete(all[i-1]);
-}
-function gateUnlocked(u,k){return stationOpen(u,k);}
+function gateUnlocked(u,k){return true;}
 function gateLockedMsg(u,k){
   const st=gateStations(u),i=st.indexOf(k),prev=i>0?stepName(st[i-1]):'';
   toast(S.lang==='ar'?('المحطة مقفولة — خلّص محطة «'+prev+'» الأول'):('Locked — finish the “'+prev+'” station first'));
