@@ -13757,12 +13757,105 @@ function showPron(v){if(!v||!v.p)return '';const arabic=/[\u0600-\u06FF]/.test(v
   return (S.lang==='ar')?v.p:(arabic?'':v.p);}
 function wordByKey(k){const [u,de]=k.split('|');const v=vocabAll().find(w=>w.unit===u&&w.de===de);return v||{de:de,ar:'',en:'',unit:u};}
 
+/* ===== Seasonal stations: appear at learner's current position, vanish after the occasion ===== */
+const SEASONAL=[
+{id:'nikolaus',icon:'🎅',de:'Nikolaustag',ar:'يوم القديس نيكولاس',en:'St Nicholas Day',greet:'Frohen Nikolaustag!',gar:'يوم نيكولاس سعيد!',gen:'Happy St Nicholas Day!',kind:'fixed',m:12,d:6,before:5,after:0,
+ words:[['der Nikolaus','القديس نيكولاس','St Nicholas'],['der Stiefel','الحذاء الطويل','boot'],['die Süßigkeiten','الحلويات','sweets'],['die Schokolade','الشوكولاتة','chocolate'],['die Nuss','المكسرات','nut'],['das Geschenk','الهدية','gift'],['brav','مؤدب','well-behaved'],['der Abend','المساء','evening']],
+ dlg:[['Mama, wann kommt der Nikolaus?','ماما، إمتى هييجي نيكولاس؟','Mum, when does St Nicholas come?'],['Am sechsten Dezember.','يوم ستة ديسمبر.','On 6 December.'],['Ich stelle meinen Stiefel vor die Tür.','هحط حذائي قدام الباب.','I put my boot by the door.'],['Bist du brav gewesen?','كنت مؤدب؟','Have you been good?'],['Ja! Ich möchte Schokolade und Nüsse.','أيوه! عاوز شوكولاتة ومكسرات.','Yes! I would like chocolate and nuts.'],['Frohen Nikolaustag!','يوم نيكولاس سعيد!','Happy St Nicholas Day!']]},
+{id:'weihnachten',icon:'🎄',de:'Weihnachten',ar:'الكريسماس في ألمانيا',en:'Christmas in Germany',greet:'Frohe Weihnachten!',gar:'عيد ميلاد مجيد!',gen:'Merry Christmas!',kind:'fixed',m:12,d:25,before:5,after:1,
+ words:[['der Weihnachtsbaum','شجرة الكريسماس','Christmas tree'],['der Weihnachtsmarkt','سوق الكريسماس','Christmas market'],['das Geschenk','الهدية','gift'],['die Kerze','الشمعة','candle'],['der Stern','النجمة','star'],['die Familie','العيلة','family'],['das Lied','الأغنية','song'],['der Schnee','التلج','snow']],
+ dlg:[['Frohe Weihnachten, Anna!','عيد ميلاد مجيد يا آنا!','Merry Christmas, Anna!'],['Danke! Gehst du auf den Weihnachtsmarkt?','شكرًا! هتروح سوق الكريسماس؟','Thanks! Are you going to the Christmas market?'],['Ja, mit meiner Familie.','أيوه، مع عيلتي.','Yes, with my family.'],['Der Baum ist sehr schön.','الشجرة حلوة أوي.','The tree is very beautiful.'],['Ich habe ein Geschenk für dich.','عندي هدية ليك.','I have a gift for you.'],['Vielen Dank!','شكرًا جزيلًا!','Thank you very much!']]},
+{id:'silvester',icon:'🎆',de:'Silvester und Neujahr',ar:'رأس السنة',en:'New Year',greet:'Frohes neues Jahr!',gar:'سنة جديدة سعيدة!',gen:'Happy New Year!',kind:'fixed',m:1,d:1,before:4,after:0,
+ words:[['das Feuerwerk','الألعاب النارية','fireworks'],['die Mitternacht','نص الليل','midnight'],['das neue Jahr','السنة الجديدة','new year'],['der Wunsch','الأمنية','wish'],['die Party','الحفلة','party'],['der Sekt','مشروب الاحتفال','sparkling wine'],['glücklich','سعيد','happy'],['gesund','بصحة كويسة','healthy']],
+ dlg:[['Was machst du an Silvester?','هتعمل إيه ليلة رأس السنة؟','What are you doing on New Year’s Eve?'],['Ich feiere mit Freunden.','هحتفل مع صحابي.','I am celebrating with friends.'],['Um Mitternacht gibt es Feuerwerk.','عند نص الليل فيه ألعاب نارية.','At midnight there are fireworks.'],['Was wünschst du dir?','إيه أمنيتك؟','What do you wish for?'],['Gesundheit und Glück.','الصحة والسعادة.','Health and happiness.'],['Frohes neues Jahr!','سنة جديدة سعيدة!','Happy New Year!']]},
+{id:'coptic-christmas',icon:'⭐',de:'Koptisches Weihnachten',ar:'عيد الميلاد القبطي 7 يناير',en:'Coptic Christmas (7 Jan)',greet:'Frohe Weihnachten!',gar:'عيد ميلاد مجيد!',gen:'Merry Christmas!',kind:'fixed',m:1,d:7,before:5,after:0,
+ words:[['die Kirche','الكنيسة','church'],['die Messe','القداس','mass'],['die Nacht','الليلة','night'],['das Fest','العيد','feast'],['die Familie','العيلة','family'],['das Essen','الأكل','food'],['der Besuch','الزيارة','visit'],['zusammen','مع بعض','together']],
+ dlg:[['Wann ist koptisches Weihnachten?','عيد الميلاد القبطي إمتى؟','When is Coptic Christmas?'],['Am siebten Januar.','يوم سبعة يناير.','On 7 January.'],['Gehst du in die Kirche?','هتروح الكنيسة؟','Are you going to church?'],['Ja, in der Nacht.','أيوه، بالليل.','Yes, at night.'],['Danach essen wir mit der Familie.','بعدها هناكل مع العيلة.','Afterwards we eat with the family.'],['Frohe Weihnachten!','عيد ميلاد مجيد!','Merry Christmas!']]},
+{id:'ostern',icon:'🐣',de:'Ostern',ar:'عيد الفصح في ألمانيا',en:'Easter in Germany',greet:'Frohe Ostern!',gar:'عيد فصح سعيد!',gen:'Happy Easter!',kind:'easterW',before:7,after:1,
+ words:[['das Ei','البيضة','egg'],['der Hase','الأرنب','bunny'],['die Suche','البحث','search'],['der Garten','الجنينة','garden'],['bunt','ملون','colourful'],['der Frühling','الربيع','spring'],['die Blume','الوردة','flower'],['verstecken','يخبي','to hide']],
+ dlg:[['Frohe Ostern!','عيد فصح سعيد!','Happy Easter!'],['Die Kinder suchen Eier im Garten.','العيال بيدوروا على بيض في الجنينة.','The children look for eggs in the garden.'],['Das Ei ist bunt.','البيضة ملونة.','The egg is colourful.'],['Wer versteckt die Eier?','مين بيخبي البيض؟','Who hides the eggs?'],['Der Osterhase!','أرنب الفصح!','The Easter bunny!'],['Ich habe drei Eier gefunden.','لقيت تلات بيضات.','I found three eggs.']]},
+{id:'coptic-easter',icon:'🌸',de:'Koptisches Ostern',ar:'عيد القيامة القبطي',en:'Coptic Easter',greet:'Frohe Ostern!',gar:'عيد قيامة مجيد!',gen:'Happy Easter!',kind:'easterC',before:7,after:0,
+ words:[['die Kirche','الكنيسة','church'],['die Auferstehung','القيامة','resurrection'],['das Licht','النور','light'],['die Kerze','الشمعة','candle'],['das Fest','العيد','feast'],['die Familie','العيلة','family'],['der Besuch','الزيارة','visit'],['zusammen','مع بعض','together']],
+ dlg:[['Frohe Ostern!','عيد قيامة مجيد!','Happy Easter!'],['Gehst du heute in die Kirche?','هتروح الكنيسة النهاردة؟','Are you going to church today?'],['Ja, mit meiner Familie.','أيوه، مع عيلتي.','Yes, with my family.'],['Die Kerzen sind schön.','الشموع حلوة.','The candles are beautiful.'],['Wir besuchen unsere Freunde.','هنزور صحابنا.','We visit our friends.'],['Ein schönes Fest!','عيد سعيد!','A happy feast!']]},
+{id:'sham',icon:'🧺',de:'Scham an-Nassim',ar:'شم النسيم',en:'Sham El Nessim',greet:'Einen schönen Frühlingstag!',gar:'يوم ربيع سعيد!',gen:'Happy spring day!',kind:'easterC',before:0,after:1,onlyAfter:1,
+ words:[['der Frühling','الربيع','spring'],['das Picknick','النزهة','picnic'],['der Garten','الجنينة','garden'],['das Ei','البيضة','egg'],['der Fisch','السمك','fish'],['die Zwiebel','البصل','onion'],['draußen','بره','outside'],['die Sonne','الشمس','sun']],
+ dlg:[['Was machst du an Scham an-Nassim?','هتعمل إيه في شم النسيم؟','What do you do on Sham El Nessim?'],['Wir machen ein Picknick im Garten.','هنعمل نزهة في الجنينة.','We have a picnic in the garden.'],['Es gibt Eier und Fisch.','فيه بيض وسمك.','There are eggs and fish.'],['Die Sonne scheint.','الشمس طالعة.','The sun is shining.'],['Ich esse draußen mit Freunden.','باكل بره مع صحابي.','I eat outside with friends.'],['Ein schöner Tag!','يوم حلو!','A lovely day!']]},
+{id:'ramadan',icon:'🌙',de:'Ramadan',ar:'رمضان',en:'Ramadan',greet:'Ramadan Mubarak!',gar:'رمضان مبارك!',gen:'Ramadan Mubarak!',kind:'hijri',hm:9,hd1:1,hd2:30,
+ words:[['das Fasten','الصيام','fasting'],['der Sonnenuntergang','غروب الشمس','sunset'],['das Iftar','الإفطار','iftar meal'],['die Dattel','التمر','date'],['das Wasser','المية','water'],['die Suppe','الشوربة','soup'],['die Moschee','الجامع','mosque'],['der Abend','المساء','evening']],
+ dlg:[['Ramadan Mubarak!','رمضان مبارك!','Ramadan Mubarak!'],['Fastest du heute?','صايم النهاردة؟','Are you fasting today?'],['Ja, bis zum Sonnenuntergang.','أيوه، لحد غروب الشمس.','Yes, until sunset.'],['Was gibt es zum Iftar?','إيه على الفطار؟','What is for iftar?'],['Datteln, Suppe und Wasser.','تمر وشوربة ومية.','Dates, soup and water.'],['Guten Appetit!','بالهنا والشفا!','Enjoy your meal!']]},
+{id:'eid-fitr',icon:'🌙',de:'Eid al-Fitr',ar:'عيد الفطر',en:'Eid al-Fitr',greet:'Eid Mubarak!',gar:'عيد مبارك!',gen:'Eid Mubarak!',kind:'hijri',hm:10,hd1:1,hd2:3,
+ words:[['das Fest','العيد','feast'],['die Süßigkeiten','الحلويات','sweets'],['der Keks','الكحك/البسكويت','cookie'],['das Geschenk','الهدية','gift'],['die Familie','العيلة','family'],['der Besuch','الزيارة','visit'],['neu','جديد','new'],['die Kleidung','الهدوم','clothes']],
+ dlg:[['Eid Mubarak!','عيد مبارك!','Eid Mubarak!'],['Besuchst du deine Familie?','هتزور عيلتك؟','Are you visiting your family?'],['Ja, wir essen Kekse und Süßigkeiten.','أيوه، هناكل كحك وحلويات.','Yes, we eat cookies and sweets.'],['Hast du neue Kleidung?','عندك هدوم جديدة؟','Do you have new clothes?'],['Ja, ein Geschenk von Mama.','أيوه، هدية من ماما.','Yes, a gift from Mum.'],['Ein schönes Fest!','عيد سعيد!','A happy feast!']]},
+{id:'eid-adha',icon:'🐑',de:'Eid al-Adha',ar:'عيد الأضحى',en:'Eid al-Adha',greet:'Eid Mubarak!',gar:'عيد مبارك!',gen:'Eid Mubarak!',kind:'hijri',hm:12,hd1:9,hd2:13,
+ words:[['das Opferfest','عيد الأضحى','Festival of Sacrifice'],['das Schaf','الخروف','sheep'],['das Fleisch','اللحمة','meat'],['teilen','يشارك/يقسم','to share'],['die Familie','العيلة','family'],['der Nachbar','الجار','neighbour'],['das Fest','العيد','feast'],['zusammen','مع بعض','together']],
+ dlg:[['Eid Mubarak!','عيد مبارك!','Eid Mubarak!'],['Was macht ihr am Opferfest?','بتعملوا إيه في عيد الأضحى؟','What do you do at Eid al-Adha?'],['Wir essen mit der Familie.','بناكل مع العيلة.','We eat with the family.'],['Wir teilen das Fleisch mit Nachbarn.','بنقسم اللحمة مع الجيران.','We share the meat with neighbours.'],['Das ist sehr nett.','ده لطيف أوي.','That is very kind.'],['Ein schönes Fest!','عيد سعيد!','A happy feast!']]},
+{id:'mawlid',icon:'🍬',de:'Mawlid an-Nabi',ar:'المولد النبوي',en:'Mawlid',greet:'Alles Gute zum Mawlid!',gar:'كل سنة وانت طيب بمناسبة المولد!',gen:'Happy Mawlid!',kind:'hijri',hm:3,hd1:1,hd2:12,
+ words:[['der Prophet','النبي','prophet'],['die Süßigkeiten','الحلويات','sweets'],['die Puppe','العروسة','doll'],['das Pferd','الحصان','horse'],['die Laterne','الفانوس','lantern'],['das Fest','المناسبة','celebration'],['kaufen','يشتري','to buy'],['der Markt','السوق','market']],
+ dlg:[['Alles Gute zum Mawlid!','كل سنة وانت طيب بمناسبة المولد!','Happy Mawlid!'],['Kaufst du Süßigkeiten?','هتشتري حلويات؟','Are you buying sweets?'],['Ja, auf dem Markt.','أيوه، من السوق.','Yes, at the market.'],['Die Puppe ist schön.','العروسة حلوة.','The doll is beautiful.'],['Und das Pferd aus Zucker!','وحصان الحلاوة!','And the sugar horse!'],['Ein schöner Tag!','يوم حلو!','A lovely day!']]},
+{id:'ashura',icon:'🍮',de:'Aschura',ar:'عاشوراء',en:'Ashura',greet:'Alles Gute zu Aschura!',gar:'كل سنة وانت طيب في عاشوراء!',gen:'Blessed Ashura!',kind:'hijri',hm:1,hd1:1,hd2:10,
+ words:[['der Weizen','القمح','wheat'],['die Milch','اللبن','milk'],['der Zucker','السكر','sugar'],['süß','حلو','sweet'],['kochen','يطبخ','to cook'],['die Familie','العيلة','family'],['teilen','يشارك','to share'],['der Nachbar','الجار','neighbour']],
+ dlg:[['Was kochst du heute?','بتطبخ إيه النهاردة؟','What are you cooking today?'],['Aschura mit Weizen und Milch.','عاشوراء بالقمح واللبن.','Ashura with wheat and milk.'],['Ist sie süß?','هي حلوة؟','Is it sweet?'],['Ja, mit Zucker.','أيوه، بالسكر.','Yes, with sugar.'],['Wir teilen mit den Nachbarn.','بنشارك مع الجيران.','We share with the neighbours.'],['Guten Appetit!','بالهنا والشفا!','Enjoy your meal!']]},
+{id:'isra',icon:'✨',de:'Isra und Miʿradsch',ar:'الإسراء والمعراج',en:'Isra and Miraj',greet:'Alles Gute zur Isra-Nacht!',gar:'كل سنة وانت طيب في ليلة الإسراء والمعراج!',gen:'Blessed Isra night!',kind:'hijri',hm:7,hd1:20,hd2:27,
+ words:[['die Nacht','الليلة','night'],['die Reise','الرحلة','journey'],['das Gebet','الصلاة','prayer'],['die Moschee','الجامع','mosque'],['die Familie','العيلة','family'],['zusammen','مع بعض','together'],['der Abend','المساء','evening'],['ruhig','هادي','calm']],
+ dlg:[['Heute ist eine besondere Nacht.','النهاردة ليلة مميزة.','Today is a special night.'],['Gehst du in die Moschee?','هتروح الجامع؟','Are you going to the mosque?'],['Ja, am Abend mit meiner Familie.','أيوه، بالليل مع عيلتي.','Yes, in the evening with my family.'],['Wir beten zusammen.','بنصلي مع بعض.','We pray together.'],['Es ist ruhig und schön.','الجو هادي وحلو.','It is calm and beautiful.'],['Alles Gute!','كل سنة وانت طيب!','All the best!']]}
+];
+function seasDay(d){return new Date(d.getFullYear(),d.getMonth(),d.getDate());}
+function seasEasterW(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da);}
+function seasEasterC(y){/* Orthodox computus (Julian) converted to Gregorian (+13 days 1900-2099) */const a=y%4,b=y%7,c=y%19,d=(19*c+15)%30,e=(2*a+4*b-d+34)%7,mo=Math.floor((d+e+114)/31),da=((d+e+114)%31)+1;const dt=new Date(y,mo-1,da);dt.setDate(dt.getDate()+13);return dt;}
+function seasHijri(d){try{const p=new Intl.DateTimeFormat('en-u-ca-islamic',{day:'numeric',month:'numeric'}).formatToParts(d);const o={};p.forEach(x=>o[x.type]=parseInt(x.value,10));return{day:o.day,month:o.month};}catch(e){return null;}}
+function seasonalActive(now){
+  now=now||new Date();const today=seasDay(now);
+  /* preview override: ?season=<id> or localStorage seasonalPreview — for Mostfa review only */
+  try{const q=new URLSearchParams(location.search).get('season')||localStorage.getItem('seasonalPreview');
+    if(q){const f=SEASONAL.find(x=>x.id===q);if(f)return[f];}}catch(e){}
+  return SEASONAL.filter(o=>{
+    if(o.kind==='hijri'){const h=seasHijri(today);return h&&h.month===o.hm&&h.day>=o.hd1&&h.day<=o.hd2;}
+    let target;
+    if(o.kind==='fixed'){target=new Date(today.getFullYear(),o.m-1,o.d);
+      /* Silvester window starts in December of previous cycle */
+      if(o.id==='silvester'&&today.getMonth()===11)target=new Date(today.getFullYear()+1,0,1);}
+    else if(o.kind==='easterW')target=seasEasterW(today.getFullYear());
+    else target=seasEasterC(today.getFullYear());
+    const diff=Math.round((today-target)/864e5);
+    if(o.onlyAfter)return diff===o.onlyAfter;
+    return diff>=-(o.before||0)&&diff<=(o.after||0);
+  });
+}
+function seasonalNodeHTML(o,off){
+  const ar=S.lang==='ar';
+  const labSide='margin-left:'+(off>0?off-208:off+58)+'px;text-align:'+(off>0?'right':'left');
+  return `<div class="pnode seasonal-node" role="button" tabindex="0" onclick="go('#/seasonal/${o.id}')" aria-label="${esc(o.de)}">
+    <span class="pbubble" style="left:50%;margin-left:${off}px">${ar?'محطة موسمية':'Seasonal station'}</span>
+    <span class="ball" style="left:50%;margin-left:${off-44}px;background:#0077ff;border-bottom:8px solid #005fc4;color:#fff;font-size:34px">${o.icon}<span class="nb" style="color:#005fc4">★</span></span>
+    <span class="plab" style="${labSide}"><b dir="ltr">${esc(o.de)}</b><span>${esc(ar?o.ar:o.en)}</span><span class="pp" style="color:#005fc4">${esc(o.greet)}</span></span>
+  </div>`;
+}
+function seasonalSay(txt){try{const u=new SpeechSynthesisUtterance(txt);u.lang='de-DE';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+let SEAS_Q=null;
+function viewSeasonal(){
+  const o=SEASONAL.find(x=>x.id===ROUTE.id)||seasonalActive()[0];
+  if(!o)return `<div class="card"><b>${S.lang==='ar'?'مفيش محطة موسمية دلوقتي':'No seasonal station right now'}</b></div>`;
+  const ar=S.lang==='ar';
+  if(!SEAS_Q||SEAS_Q.id!==o.id){const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);SEAS_Q={id:o.id,ans:{},qs:sh(o.words.slice()).slice(0,5).map(w=>{const others=sh(o.words.filter(x=>x!==w));return{w,opts:sh([w,others[0],others[1]])};})};}
+  const words=o.words.map(w=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b dir="ltr">${esc(w[0])}</b><div class="muted">${esc(ar?w[1]:w[2])}</div></div><button class="btn" style="flex:0 0 56px" onclick="seasonalSay('${esc(w[0]).replace(/'/g,"\\'")}')">🔊</button></div>`).join('');
+  const dlg=o.dlg.map((l,i)=>`<div class="card" style="${i%2?'margin-inline-start:32px':''}"><b dir="ltr">${esc(l[0])}</b><div class="muted">${esc(ar?l[1]:l[2])}</div><button class="btn" style="flex:0 0 56px" onclick="seasonalSay('${esc(l[0]).replace(/'/g,"\\'")}')">🔊</button></div>`).join('');
+  const qs=SEAS_Q.qs.map((q,i)=>`<div class="card"><b>${i+1}. ${ar?'يعني إيه':'What does'} <span dir="ltr">${esc(q.w[0])}</span>${ar?'؟':' mean?'}</b>${q.opts.map(op=>{const picked=SEAS_Q.ans[i]===op[0];const ok=op[0]===q.w[0];const st=picked?(ok?'background:#d7f5d0;border-color:#58cc02':'background:#ffdfe0;border-color:#ff4b4b'):'';return `<button class="btn" style="display:block;width:100%;margin-top:8px;${st}" onclick="SEAS_Q.ans[${i}]='${esc(op[0]).replace(/'/g,"\\'")}';render()">${esc(ar?op[1]:op[2])}${picked?(ok?' ✓':' ✗'):''}</button>`;}).join('')}</div>`).join('');
+  const score=SEAS_Q.qs.filter((q,i)=>SEAS_Q.ans[i]===q.w[0]).length;
+  return `<div class="hbanner" style="background:#0077ff"><div><b>${o.icon} <span dir="ltr">${esc(o.de)}</span></b><div>${esc(ar?o.ar:o.en)} · ${esc(o.greet)}</div></div></div>
+  <h3>${ar?'الكلمات':'Words'}</h3>${words}
+  <h3>${ar?'حوار قصير':'Short dialogue'}</h3>${dlg}
+  <h3>${ar?'تدريب':'Training'} · ${score}/5</h3>${qs}
+  <button class="btn" onclick="SEAS_Q=null;render()">${ar?'تدريب جديد':'New training'}</button>
+  <div class="spacer"></div>`;
+}
+
 /* ---------- router ---------- */
 let ROUTE={name:'home'};let AFTER=null;
 function go(hash){location.hash=hash;}
 function parseHash(){const h=location.hash.replace(/^#\/?/,'');const p=h.split('/').filter(Boolean);
   if(!p.length)return {name:'home'};
   if(p[0]==='unit')return {name:'unit',id:p[1],step:p[2]||null};
+  if(p[0]==='seasonal')return {name:'seasonal',id:p[1]};
   if(p[0]==='drill')return {name:'drill',station:p[1]||'letters'};
   if(p[0]==='lesen')return {name:'lesen',id:p[1]};
   if(p[0]==='review')return {name:'review'};
@@ -13779,7 +13872,7 @@ function parseHash(){const h=location.hash.replace(/^#\/?/,'');const p=h.split('
   return {name:'home'};
 }
 function render(){ROUTE=parseHash();const app=document.getElementById('app');
-  const v={home:viewHome,unit:viewUnit,drill:viewS0DrillPage,lesen:viewLesenPage,review:viewReview,dict:viewDict,settings:viewSettings,articles:viewArticles,placement:viewPlacement,progress:viewProgress,challenge:viewChallenge,exam:viewExam,sentences:viewSentences,voice:viewVoice,videos:viewVideos}[ROUTE.name]||viewHome;
+  const v={home:viewHome,seasonal:viewSeasonal,unit:viewUnit,drill:viewS0DrillPage,lesen:viewLesenPage,review:viewReview,dict:viewDict,settings:viewSettings,articles:viewArticles,placement:viewPlacement,progress:viewProgress,challenge:viewChallenge,exam:viewExam,sentences:viewSentences,voice:viewVoice,videos:viewVideos}[ROUTE.name]||viewHome;
   app.innerHTML=topBar()+v()+navBar();
   window.scrollTo(0,0);
   if(typeof vidHydrate==='function')setTimeout(vidHydrate,0);
@@ -13836,7 +13929,7 @@ function viewHome(){
     const dn=units.reduce((a,u)=>a+unitProgress(u).n,0),tt=units.reduce((a,u)=>a+unitProgress(u).total,0);
     const pct=tt?Math.round(100*dn/tt):0;
     let h=`<div class="hbanner ${sec.cls}"><div><b>${ar?sec.ar:sec.en}</b></div><span class="hpill">${pct}%</span></div><div class="pathwrap">`;
-    units.forEach((u,j)=>{const i=sec.from+j;h+=node(u,sec,i);if(j<units.length-1)h+=dots(i);});
+    units.forEach((u,j)=>{const i=sec.from+j;h+=node(u,sec,i);if(u.id===cur.id){seasonalActive().forEach((o,k)=>{h+=dots(i+k);h+=seasonalNodeHTML(o,offs[(i+k+1)%offs.length]);});}if(j<units.length-1)h+=dots(i);});
     return h+'</div>';
   }).join('');
   const heartSvg='<svg viewBox="0 0 24 24" width="24" height="24" fill="#ff4b4b" aria-hidden="true"><path d="M12 21s-7.5-4.9-10-9.3C.4 8.6 2.3 5 5.7 5c2 0 3.4 1.1 4.3 2.4h4c.9-1.3 2.3-2.4 4.3-2.4 3.4 0 5.3 3.6 3.7 6.7C19.5 16.1 12 21 12 21z" transform="scale(.92) translate(1,0)"/></svg>';
@@ -13896,7 +13989,8 @@ function viewUnit(){
   };
   const dots=(i)=>{const a=offs[i%offs.length],b=offs[(i+1)%offs.length];
     return `<div class="pdots" aria-hidden="true">${[0.33,0.66].map(f=>`<i style="left:50%;margin-left:${Math.round(a+(b-a)*f)}px;top:${Math.round(f*14)}px"></i>`).join('')}</div>`;};
-  const steps=disp.map((k,i)=>node(k,i)+(i<disp.length-1?dots(i):'')).join('');
+  const isCurUnit=(S.lastUnit?u.id===S.lastUnit:u.id==='s0');
+  const steps=disp.map((k,i)=>((isCurUnit&&i===Math.max(curAt,0))?seasonalActive().map((o,j)=>seasonalNodeHTML(o,offs[(i+j)%offs.length])+dots(i+j)).join(''):'')+node(k,i)+(i<disp.length-1?dots(i):'')).join('');
   const bannerTitle=u.id==='s0'?(ar?'محطات الأساسيات':'Foundation stations'):(ar?'محطات الوحدة':'Unit stations');
   return `<div class="top row" style="position:static;background:none;padding-inline:0">
       <button class="icobtn" onclick="go('#/')">${ar?'→':'←'}</button>
