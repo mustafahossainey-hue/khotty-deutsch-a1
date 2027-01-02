@@ -13672,7 +13672,7 @@ const UI={
   lesson:'الدرس', vocab:'الكلمات', gram:'القواعد', ex:'التدريبات',
   lesen:'القراءة · Lesen', schreiben:'محطة الكتابة · Schreiben', sprechen:'محطة الكتابة · Schreiben',
   lesenSub:'نص شامل لليونت كلها بكلماتها وقواعدها، كلمات الدرس بالأحمر، وأسئلة فهم', schreibenSub:'أسئلة ورا بعض، سؤال سؤال، بإجابات نموذجية', sprechenSub:'أسئلة ورا بعض: محادثة مع زميل وبعدها أسئلة كتابة، سؤال سؤال، بإجابات نموذجية',
-  dlg:'الدرس', alphabet:'الحروف', sounds:'قواعد النطق', numbers:'٣ · الأرقام', money:'٤ · الفلوس والسعر', time:'٥ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٦ · محادثة الأساسيات', training:'٧ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
+  dlg:'الدرس', alphabet:'الحروف', sounds:'قواعد النطق', sent:'٣ · الجملة والسؤال', art:'٤ · الأدوات والجنس', numbers:'٥ · الأرقام', money:'٦ · الفلوس والسعر', time:'٧ · الساعة والأيام', letters:'١ · الحروف والنطق والتهجئة', hello:'٢ · سلام وتعريف بسيط', gate:'٦ · حوار البوابة والاختبار', dialogue:'٨ · محادثة الأساسيات', training:'٩ · التدريب والاختبار', lettersSub:'حروف وأنماط نطق وتهجئة الاسم والإيميل', helloSub:'تحيات وتعريف بسيط بالنفس', sentSub:'مكان الفعل، السؤال، والنفي', artSub:'دير ودي وداس، والجمع والنفي', numbersSub:'أرقام ٠–١٠٠ وقاعدة ٢١–٩٩ وhundert', moneySub:'يورو وسنت وسعر ودفع بسيط', timeSub:'أيام الأسبوع والساعة وhalb', gateSub:'حوار يجمع اللي فات واختبار خفيف', dialogueSub:'حوار يجمع اللي فات، لوحده', trainingSub:'٢٤ تمرينًا بتصحيح فوري، لوحدهم',
   step1:'حوار قصير', step2:'كلمات بنطقها', step3:'القواعد في صفحة', step4:'تدريبات بتصحح نفسها',
   play:'اسمع', slow:'بالراحة', playAll:'شغّل الحوار كله',
   plural:'الجمع', meaning:'المعنى',
@@ -13933,7 +13933,7 @@ function markDone(uid,k){
 /* one canonical step order for every lesson: words, listen, grammar, dialogue, drills.
    the starter unit keeps its own order (alphabet, sounds, numbers first). */
 const STEP_ORDER=['vocab','lis','gram','conv','lesen','sprechen','ex']; /* 6 stations, no lesson/dialogue station in A1 units */
-const STEP_ORDER_S0=['letters','hello','numbers','money','time','dialogue','training'];
+const STEP_ORDER_S0=['letters','hello','sent','art','numbers','money','time','dialogue','training'];
 function unitSteps(u){const st=(u.steps||['vocab','gram','ex']).filter(k=>k!=='lis'&&(u.id==='s0'||k!=='dlg'))
   .filter(k=>k!=='schreiben'&&(k!=='lesen'||u.lesen)&&(k!=='sprechen'||u.sprechen));
   if(u.id!=='s0'&&st.indexOf('conv')<0&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id]))){const g=st.indexOf('gram');st.splice(g>=0?g+1:st.length,0,'conv');}
