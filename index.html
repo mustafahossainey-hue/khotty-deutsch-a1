@@ -14646,6 +14646,42 @@ function gcell(c){let str=String(c);if(S&&S.lang==='en'&&window.trEN)str=window.
   if(/[\u0600-\u06FF]/.test(str))return str;
   if(/[A-Za-z\u00C0-\u00FF]/.test(str))return '<span class="de" dir="ltr">'+str+'</span>';
   return str;}
+
+/* ===== Spektrum deeper-explanation embed (SAMPLE: u1 sein only) =====
+   YouTube embed (not download/rehost). Lazy facade: no iframe / no YouTube
+   request until the learner taps. start = teacher's sein explanation. */
+const SPEK_EMBED={'u1:0':{vid:'ilK0NIDlrEc',start:3842,
+  ar:'شرح أعمق من المستر — Spektrum A1، الدرس الأول',
+  en:'Deeper explanation from the teacher — Spektrum A1, lesson 1',
+  noteAr:'بيبدأ من شرح فعل sein عند 1:04:02. الفيديو بيشتغل هنا جوه التطبيق.',
+  noteEn:'Starts at the sein explanation (1:04:02). The video plays here inside the app.'}};
+function spekEmbed(u,idx){
+  const e=SPEK_EMBED[u.id+':'+idx]; if(!e)return '';
+  const ar=S.lang==='ar';
+  return `<div class="spek" style="margin:14px 0 4px;border:1.5px dashed var(--line,#cbd5e1);border-radius:16px;padding:12px">
+    <div style="font-weight:800;margin-bottom:2px">▶ ${ar?e.ar:e.en}</div>
+    <div style="font-size:.85em;opacity:.75;margin-bottom:10px">${ar?e.noteAr:e.noteEn}</div>
+    <button type="button" onclick="spekLoad(this,'${e.vid}',${e.start})" aria-label="${ar?'شغّل شرح المستر هنا':'Play the teacher explanation here'}"
+      style="position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;cursor:pointer;color:#fff;overflow:hidden;background:#0b3b8f;padding:0">
+      <span style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px">
+        <span style="display:inline-flex;width:62px;height:62px;border-radius:50%;background:#e62117;align-items:center;justify-content:center;font-size:26px">▶</span>
+        <span style="font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,.6)">${ar?'شغّل شرح المستر هنا':'Play the teacher explanation here'}</span>
+      </span>
+    </button>
+    <div style="font-size:.8em;opacity:.65;margin-top:8px">${ar?'المصدر: German Gate — إسلام طاهر على يوتيوب (تضمين رسمي، مش تنزيل)':'Source: German Gate on YouTube (official embed, not a download)'}
+      · <a href="https://www.youtube.com/watch?v=${e.vid}&t=${e.start}s" target="_blank" rel="noopener">${ar?'افتح على يوتيوب':'Open on YouTube'}</a></div>
+  </div>`;
+}
+function spekLoad(btn,vid,start){
+  const f=document.createElement('iframe');
+  f.src='https://www.youtube.com/embed/'+vid+'?start='+start+'&rel=0&autoplay=1';
+  f.title='Spektrum A1 — sein';
+  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+  f.referrerPolicy='strict-origin-when-cross-origin';
+  f.allowFullscreen=true;
+  f.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';
+  btn.replaceWith(f);
+}
 function gramSection(s){
   let out=`<div class="gsec"><h3>${mix(L(s.h))}</h3>`;
   out+=`<p>${mix(L(s.body))}</p>`;
@@ -14659,7 +14695,7 @@ function gramSection(s){
 function stepGram(u){
   const g=u.gram;
   return videoBlock('gram',u)+`<div class="card"><div class="row between" style="margin-bottom:8px"><b>${mix(L(g.title))}</b>
-    <span class="pill">A1</span></div>${g.sections.map(gramSection).join('')}</div>${finishBar(u,'gram')}`;
+    <span class="pill">A1</span></div>${g.sections.map((sec,i)=>gramSection(sec)+spekEmbed(u,i)).join('')}</div>${finishBar(u,'gram')}`;
 }
 
 
