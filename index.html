@@ -14647,7 +14647,7 @@ function gcell(c){let str=String(c);if(S&&S.lang==='en'&&window.trEN)str=window.
   if(/[A-Za-z\u00C0-\u00FF]/.test(str))return '<span class="de" dir="ltr">'+str+'</span>';
   return str;}
 
-/* ===== Spektrum deeper-explanation embeds (u1, one-link sequential) =====
+/* ===== Spektrum deeper-explanation embeds (u1-u22, one-link sequential per unit) =====
    YouTube embed only (not download/rehost). Lazy: no iframe / no YouTube
    request until the learner taps. start/end = only the required segment,
    caption-derived (Arabic auto-captions) so approximate by seconds.
@@ -14655,12 +14655,154 @@ function gcell(c){let str=String(c);if(S&&S.lang==='en'&&window.trEN)str=window.
    on ENDED it loads the next segment automatically. */
 const SPEK_SEGS={
  'u1':[
-  {vid:'ilK0NIDlrEc',start:1788,end:2100,ar:'الضمائر وdu / Sie',en:'Pronouns and du / Sie',from:'0:29:48',to:'0:35:00'},
-  {vid:'ilK0NIDlrEc',start:3842,end:4145,ar:'فعل sein (يكون)',en:'The verb sein',from:'1:04:02',to:'1:09:05'},
-  {vid:'G7ZdxXH02iw',start:78,end:128,ar:'أسئلة W',en:'W-questions',from:'0:01:18',to:'0:02:08'},
-  {vid:'G7ZdxXH02iw',start:128,end:446,ar:'سؤال أيوه/لأ: الفعل الأول',en:'Yes/no questions',from:'0:02:08',to:'0:07:26'},
-  {vid:'G7ZdxXH02iw',start:2760,end:3225,ar:'البلد والجنسية واللغة',en:'Country, nationality and language',from:'0:46:00',to:'0:53:45'}
- ]};
+  {vid:"ilK0NIDlrEc",start:1788,end:2100,ar:"الضمائر وdu / Sie",en:"Pronouns and du / Sie"},
+  {vid:"ilK0NIDlrEc",start:3842,end:4145,ar:"فعل sein (يكون)",en:"The verb sein"},
+  {vid:"G7ZdxXH02iw",start:78,end:128,ar:"أسئلة W",en:"W-questions"},
+  {vid:"G7ZdxXH02iw",start:128,end:446,ar:"سؤال أيوه/لأ: الفعل الأول",en:"Yes/no questions"},
+  {vid:"G7ZdxXH02iw",start:2760,end:3225,ar:"البلد والجنسية واللغة",en:"Country, nationality and language"},
+ ],
+ 'u2':[
+  {vid:"tC6VhfHwE3k",start:5781,end:5875,ar:"فعل haben",en:"The verb haben"},
+  {vid:"gxajW75dHn8",start:1522,end:1883,ar:"أدوات الملكية mein/dein/sein",en:"Possessives"},
+  {vid:"gxajW75dHn8",start:7424,end:7930,ar:"الجمع وأداته die",en:"Plurals take die"},
+  {vid:"gxajW75dHn8",start:12518,end:12695,ar:"الحالة الاجتماعية",en:"Marital status"},
+ ],
+ 'u3':[
+  {vid:"ioaTas7gQWM",start:6426,end:7134,ar:"حالة النصب Akkusativ",en:"The accusative"},
+  {vid:"ioaTas7gQWM",start:10342,end:10624,ar:"فعل möchten",en:"The verb möchten"},
+  {vid:"i7z3KX_jerk",start:20,end:522,ar:"النفي بـ kein و nicht",en:"Negation kein/nicht"},
+ ],
+ 'u4':[
+  {vid:"RJTPkvoBiZQ",start:1599,end:1730,ar:"تعبير es gibt",en:"es gibt"},
+  {vid:"Z67PNrXbvhc",start:2530,end:2888,ar:"in/an/auf مع Dativ",en:"in/an/auf + dative"},
+  {vid:"n7FSOJriGiY",start:117,end:286,ar:"الصفة بعد الفعل",en:"Adjective after verb"},
+  {vid:"RJTPkvoBiZQ",start:8802,end:8976,ar:"العنوان الألماني",en:"German address"},
+  {vid:"lVqUz95ZovY",start:9464,end:9684,ar:"الإيجار والمصاريف الإضافية",en:"Kaltmiete and Nebenkosten"},
+ ],
+ 'u5':[
+  {vid:"ilK0NIDlrEc",start:2084,end:2344,ar:"المضارع المنتظم",en:"Regular present"},
+  {vid:"-CAGGyUhVJQ",start:3353,end:3765,ar:"الأفعال المنفصلة",en:"Separable verbs"},
+  {vid:"KvX1vemFtr0",start:3262,end:3419,ar:"الساعة مع um",en:"Clock time with um"},
+  {vid:"KvX1vemFtr0",start:9894,end:10081,ar:"أوقات اليوم",en:"Times of day"},
+ ],
+ 'u6':[
+  {vid:"PfCrRfNQyVA",start:7431,end:7936,ar:"الأفعال المساعدة können/müssen/wollen",en:"Modal verbs"},
+  {vid:"-CAGGyUhVJQ",start:404,end:895,ar:"الفعل التاني في آخر الجملة",en:"Second verb at end"},
+  {vid:"-CAGGyUhVJQ",start:1724,end:1863,ar:"أسئلة وعروض بـ können",en:"Questions/offers with können"},
+ ],
+ 'u7':[
+  {vid:"ilK0NIDlrEc",start:10661,end:10802,ar:"gern: بحب أعمل",en:"gern"},
+  {vid:"tC6VhfHwE3k",start:1743,end:2130,ar:"الفعل في المكان التاني",en:"Verb second position"},
+  {vid:"414FizlTSn0",start:2268,end:2523,ar:"عبارات ثابتة: رياضة وسينما",en:"Fixed phrases"},
+  {vid:"-CAGGyUhVJQ",start:5287,end:5403,ar:"التكرار: دايمًا وأحيانًا",en:"Frequency"},
+ ],
+ 'u8':[
+  {vid:"Z67PNrXbvhc",start:9702,end:9783,ar:"gefallen: يعجبني",en:"gefallen"},
+  {vid:"lVqUz95ZovY",start:7046,end:7128,ar:"المقارنة بـ als",en:"Comparison -er + als"},
+  {vid:"n7FSOJriGiY",start:7129,end:8069,ar:"welcher / dieser",en:"welcher / dieser"},
+  {vid:"gxajW75dHn8",start:7023,end:7332,ar:"الأرقام الكبيرة والأسعار",en:"Large numbers and prices"},
+ ],
+ 'u9':[
+  {vid:"XJDUx1nxqYM",start:276,end:784,ar:"صيغة الأمر",en:"Imperative"},
+  {vid:"4ip35fz_47w",start:5548,end:5755,ar:"المواصلات بـ mit",en:"Transport mit + Dativ"},
+  {vid:"Z67PNrXbvhc",start:4150,end:4511,ar:"وصف الطريق",en:"Describing the way"},
+  {vid:"lVqUz95ZovY",start:6601,end:6778,ar:"الاتجاهات الأربعة",en:"Compass directions"},
+ ],
+ 'u10':[
+  {vid:"XJDUx1nxqYM",start:6538,end:7058,ar:"sollen: المفروض",en:"sollen"},
+  {vid:"414FizlTSn0",start:480,end:620,ar:"weh tun: بيوجعني",en:"weh tun"},
+  {vid:"yqfhlCp8vNA",start:2077,end:2184,ar:"seit: منذ",en:"seit"},
+  {vid:"XJDUx1nxqYM",start:5276,end:5456,ar:"عند الدكتور",en:"At the doctor"},
+ ],
+ 'u11':[
+  {vid:"yqfhlCp8vNA",start:701,end:902,ar:"تركيب الـ Perfekt",en:"Perfekt structure"},
+  {vid:"yqfhlCp8vNA",start:902,end:1234,ar:"تكوين التصريف التالت",en:"Partizip II"},
+  {vid:"yqfhlCp8vNA",start:3547,end:3980,ar:"sein ولا haben؟",en:"sein vs haben"},
+  {vid:"yqfhlCp8vNA",start:4594,end:4713,ar:"war / hatte",en:"war / hatte"},
+ ],
+ 'u12':[
+  {vid:"6Pq4JGZzyJg",start:3370,end:3568,ar:"التواريخ والشهور",en:"Dates and months"},
+  {vid:"KvX1vemFtr0",start:10574,end:10947,ar:"الدعوة والاتفاق على الوقت",en:"Inviting and agreeing a time"},
+  {vid:"yqfhlCp8vNA",start:260,end:411,ar:"المستقبل بالمضارع",en:"Future with present tense"},
+  {vid:"NGJ_KEu4nOU",start:9940,end:10638,ar:"الأعداد الترتيبية والتاريخ",en:"Ordinals and dates"},
+ ],
+ 'u13':[
+  {vid:"ioaTas7gQWM",start:10344,end:10957,ar:"möchten مع المفعول",en:"möchten + accusative"},
+  {vid:"i7z3KX_jerk",start:3261,end:3784,ar:"الكميات: كوباية وكيلو",en:"Quantities: glass/kilo"},
+  {vid:"06nGJ79AOVc",start:7667,end:8223,ar:"جمل المطعم اليومية",en:"Restaurant everyday sentences"},
+  {vid:"06nGJ79AOVc",start:214,end:662,ar:"أفعال الأكل والشرب",en:"Eating/drinking verbs"},
+  {vid:"06nGJ79AOVc",start:9140,end:9681,ar:"الجوع والطعم والحساب",en:"Hunger, taste, bill"},
+ ],
+ 'u14':[
+  {vid:"n7FSOJriGiY",start:123,end:800,ar:"نهاية الصفة قبل الاسم",en:"Adjective ending before noun"},
+  {vid:"n7FSOJriGiY",start:7133,end:7833,ar:"welcher وdieser",en:"welcher/dieser"},
+  {vid:"n7FSOJriGiY",start:6454,end:7102,ar:"المقاس والسعر",en:"Size and price"},
+  {vid:"n7FSOJriGiY",start:5794,end:6127,ar:"passen وstehen",en:"passen vs stehen"},
+  {vid:"PfCrRfNQyVA",start:5772,end:6122,ar:"الألوان والمقاس بالمتر",en:"Colours and size in metres"},
+ ],
+ 'u15':[
+  {vid:"Z67PNrXbvhc",start:370,end:853,ar:"حروف المكان مع الداتيف",en:"in/auf/unter/neben + dative"},
+  {vid:"Z67PNrXbvhc",start:977,end:1472,ar:"Wo أم Wohin؟",en:"Wo vs Wohin"},
+  {vid:"RJTPkvoBiZQ",start:10337,end:10593,ar:"es gibt مع المفعول",en:"es gibt + accusative"},
+  {vid:"Z67PNrXbvhc",start:3330,end:3777,ar:"اختصارات إعلان الشقة",en:"Flat advert abbreviations"},
+  {vid:"lVqUz95ZovY",start:9526,end:10100,ar:"العنوان والإيجار والتأمين",en:"Advert address/rent/deposit"},
+ ],
+ 'u16':[
+  {vid:"NGJ_KEu4nOU",start:165,end:419,ar:"arbeiten bei/als",en:"arbeiten bei/als"},
+  {vid:"-CAGGyUhVJQ",start:3397,end:4100,ar:"الأفعال المنفصلة",en:"Separable verbs"},
+  {vid:"KvX1vemFtr0",start:6200,end:6908,ar:"مواعيد وساعات الشغل",en:"Work times and schedules"},
+  {vid:"lHkR8E9tkTk",start:5706,end:6225,ar:"الإيميل الرسمي",en:"Formal email"},
+ ],
+ 'u17':[
+  {vid:"414FizlTSn0",start:480,end:645,ar:"وجع الجسم weh tun",en:"weh tun"},
+  {vid:"lHkR8E9tkTk",start:8490,end:8760,ar:"منذ seit + Dativ",en:"seit + dative"},
+  {vid:"XJDUx1nxqYM",start:6521,end:7124,ar:"sollen وmüssen",en:"sollen vs müssen"},
+  {vid:"XJDUx1nxqYM",start:4885,end:5281,ar:"جمل عند الدكتور",en:"Doctor sentences"},
+  {vid:"XJDUx1nxqYM",start:2480,end:2754,ar:"أوامر Sie والجرعة",en:"Sie commands / dose"},
+ ],
+ 'u18':[
+  {vid:"06nGJ79AOVc",start:870,end:1072,ar:"gern/lieber/am liebsten",en:"gern / lieber / am liebsten"},
+  {vid:"KvX1vemFtr0",start:10620,end:10983,ar:"عندك وقت؟ موعد",en:"Hast du Zeit?"},
+  {vid:"414FizlTSn0",start:2243,end:2601,ar:"ins/im/am للترفيه",en:"ins / im / am"},
+  {vid:"tC6VhfHwE3k",start:340,end:700,ar:"أفعال هوايات شاذة",en:"Irregular hobby verbs"},
+  {vid:"KvX1vemFtr0",start:11101,end:11466,ar:"ترتيب خروجة",en:"Arranging an outing"},
+ ],
+ 'u19':[
+  {vid:"6Pq4JGZzyJg",start:4802,end:5403,ar:"nach/aus/zu/in",en:"nach / aus / zu / in"},
+  {vid:"6Pq4JGZzyJg",start:1438,end:1682,ar:"أفعال سفر منفصلة",en:"Separable travel verbs"},
+  {vid:"4ip35fz_47w",start:5560,end:5800,ar:"أسئلة السفر",en:"Travel questions"},
+  {vid:"yqfhlCp8vNA",start:4521,end:4763,ar:"war وhatte",en:"war / hatte"},
+  {vid:"6Pq4JGZzyJg",start:362,end:843,ar:"المحطة والتوصيلة",en:"Station / Anschluss"},
+ ],
+ 'u20':[
+  {vid:"ioaTas7gQWM",start:691,end:963,ar:"طلب التوضيح",en:"Asking for clarification"},
+  {vid:"ilK0NIDlrEc",start:1950,end:2130,ar:"du وSie",en:"du vs Sie"},
+  {vid:"Z67PNrXbvhc",start:6791,end:7390,ar:"können/müssen/dürfen",en:"können / müssen / dürfen"},
+  {vid:"ilK0NIDlrEc",start:9050,end:9410,ar:"السؤال عن الكلمات",en:"Asking about words"},
+ ],
+ 'u21':[
+  {vid:"6Pq4JGZzyJg",start:3682,end:4042,ar:"es ist + صفة",en:"es ist + adjective"},
+  {vid:"6Pq4JGZzyJg",start:2961,end:3321,ar:"es regnet/schneit",en:"es regnet / schneit"},
+  {vid:"6Pq4JGZzyJg",start:3386,end:3682,ar:"im + فصول وشهور",en:"im + seasons/months"},
+ ],
+ 'u22':[
+  {vid:"XJDUx1nxqYM",start:270,end:650,ar:"أوامر Sie المهذبة",en:"Polite Sie commands"},
+  {vid:"G7ZdxXH02iw",start:1739,end:1971,ar:"كلمات الاستمارة",en:"Form words"},
+  {vid:"Z67PNrXbvhc",start:4150,end:4511,ar:"السؤال عن الطريق",en:"Asking the way"},
+  {vid:"RJTPkvoBiZQ",start:8591,end:9043,ar:"استمارة كاملة للتوقيع",en:"Whole form to signature"},
+ ],
+};
+const SPEK_GAPS={
+ 'u1':{ar:"قسم البيانات الشخصية مش في فيديوهات المستر، فمالوش مقطع.",en:"Personal-data section is not in the teacher videos."},
+ 'u2':{ar:"قسم كلمات الحوار مالوش مقطع عند المستر.",en:"Dialogue-words section has no teacher segment."},
+ 'u3':{ar:"المقاييس وكلمات الحوار مالهمش مقطع مخصوص عند المستر.",en:"Measures and dialogue words have no dedicated segment."},
+ 'u5':{ar:"قسم كلمات الحوار مالوش مقطع عند المستر.",en:"Dialogue-words section has no teacher segment."},
+ 'u6':{ar:"قسم المرتب وساعات الشغل مالوش مقطع مجمع عند المستر.",en:"Salary/working-hours section has no combined segment."},
+ 'u16':{ar:"قسم الإجازة والإبلاغ عن المرض مالوش مقطع عند المستر.",en:"Leave/sick-note section has no teacher segment."},
+ 'u20':{ar:"قسم أفعال تعليمات الامتحان مالوش مقطع عند المستر.",en:"Exam-instruction verbs have no teacher segment."},
+ 'u21':{ar:"قسمي الطقس كعائق وtrotzdem مالهمش مقطع عند المستر.",en:"Weather-obstacle and trotzdem sections have no segment."},
+ 'u22':{ar:"قسم anmelden/ausfüllen مالوش مقطع عند المستر.",en:"anmelden/ausfüllen section has no teacher segment."},
+};
 /* per-section card = first segment of that section (section 0 also has sein
    as the second sequential segment; its card plays pronouns+sein range via seq) */
 const SPEK_EMBED={
@@ -14705,7 +14847,7 @@ function spekSeqCard(u){
   const total=segs.reduce((a,x)=>a+(x.end-x.start),0);
   const mins=Math.round(total/60);
   return `<div class="spek-seq" style="margin:0 0 14px;border:1.5px solid #0ea5e9;border-radius:16px;padding:12px">
-    <div style="font-weight:800">▶ ${ar?'قواعد الوحدة الأولى كلها من المستر — لينك واحد':'All Unit 1 grammar from the teacher — one link'}</div>
+    <div style="font-weight:800">▶ ${ar?'قواعد الوحدة كلها من المستر — لينك واحد':'All unit grammar from the teacher — one link'}</div>
     <div style="font-size:.85em;opacity:.75;margin:4px 0 10px">${ar?segs.length+' مقاطع ورا بعض لوحدها، الحتة المطلوبة بس من كل قاعدة — حوالي '+mins+' دقيقة.':segs.length+' segments back-to-back automatically, only the required part of each rule — about '+mins+' minutes.'}</div>
     <div id="spekSeqBox">
       <button type="button" onclick="spekSeqPlay('${u.id}',0)"
@@ -14717,17 +14859,14 @@ function spekSeqCard(u){
       </button>
     </div>
     <div id="spekSeqNow" style="font-weight:700;margin-top:10px"></div>
-    <div>${segs.map((x,i)=>`<button type="button" id="spekSeg${i}" onclick="spekSeqPlay('${u.id}',${i})"
-      style="display:flex;gap:8px;align-items:center;width:100%;text-align:${ar?'right':'left'};background:transparent;color:inherit;border:1px solid var(--line,#cbd5e1);border-radius:12px;padding:9px 11px;margin:6px 0;cursor:pointer;font:inherit">
-      <b>${i+1}</b><span style="flex:1">${ar?x.ar:x.en}</span><span style="opacity:.7;font-size:.85em">${x.from} – ${x.to}</span></button>`).join('')}</div>
-    <div style="font-size:.8em;opacity:.65;margin-top:6px">${ar?'المصدر: German Gate — إسلام طاهر، Spektrum A1 الدرس الأول (تضمين رسمي). قسم البيانات الشخصية مش في فيديوهات الدرس الأول، فمالوش مقطع.':'Source: German Gate — Islam Taher, Spektrum A1 lesson 1 (official embed). Personal-data section is not in the lesson-1 videos, so it has no segment.'}</div>
+    <div style="font-size:.8em;opacity:.65;margin-top:6px">${(ar?'المصدر: German Gate — إسلام طاهر، Spektrum A1 (تضمين رسمي).':'Source: German Gate — Islam Taher, Spektrum A1 (official embed).')+(SPEK_GAPS[u.id]?(' '+(ar?SPEK_GAPS[u.id].ar:SPEK_GAPS[u.id].en)):'' )}</div>
   </div>`;
 }
 function spekSeqMark(){
   const segs=SPEK_SEGS[spekUnit]||[];const ar=S.lang==='ar';
   segs.forEach((x,i)=>{const el=document.getElementById('spekSeg'+i);if(el)el.style.borderColor=(i===spekCur?'#0ea5e9':'');});
   const now=document.getElementById('spekSeqNow');
-  if(now)now.textContent=spekCur<0?'':(spekCur>=segs.length?(ar?'خلصت قواعد الوحدة الأولى ✅':'Unit 1 grammar finished ✅'):(ar?'بيشتغل دلوقتي: ':'Now playing: ')+(ar?segs[spekCur].ar:segs[spekCur].en)+' ('+(spekCur+1)+'/'+segs.length+')');
+  if(now)now.textContent=spekCur<0?'':(spekCur>=segs.length?(ar?'خلصت قواعد الوحدة ✅':'Unit grammar finished ✅'):(ar?'بيشتغل دلوقتي: ':'Now playing: ')+(ar?segs[spekCur].ar:segs[spekCur].en)+' ('+(spekCur+1)+'/'+segs.length+')');
 }
 function spekSeqPlay(unit,i){
   spekUnit=unit;spekCur=i;spekSeqMark();
@@ -14755,19 +14894,16 @@ function spekSeqPlay(unit,i){
     const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);}
 }
 function gramSection(s){
-  let out=`<div class="gsec"><h3>${mix(L(s.h))}</h3>`;
-  out+=`<p>${mix(L(s.body))}</p>`;
-  if(s.table){const cols=(S&&S.lang==='en'&&window.trEN)?s.table.cols.map(window.trEN):s.table.cols;
-    out+=`<table class="g"><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
-    <tbody>${s.table.rows.map(r=>`<tr>${r.map(c=>`<td>${gcell(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
-  if(s.ex)out+=s.ex.map(e=>`<div class="ex"><span class="de" dir="ltr">${esc(e.de)}</span><span class="tr">${mix(S&&S.lang==='en'&&e.en?e.en:L(e))}</span></div>`).join('');
-  if(s.tip)out+=`<div class="tip"><b>${S.lang==='ar'?'خد بالك':'Watch out'}</b>${mix(L(s.tip))}</div>`;
-  return out+'</div>';
+  /* Written grammar explanation removed by request: heading only.
+     Body, table, examples and tip remain in data (PDFs unchanged), just not rendered here. */
+  return `<div class="gsec"><h3>${mix(L(s.h))}</h3></div>`;
 }
 function stepGram(u){
   const g=u.gram;
+  /* Our grammar explanation video restored; combined Spektrum kept;
+     separate per-rule Spektrum cards not rendered. Data kept, reversible. */
   return videoBlock('gram',u)+`<div class="card"><div class="row between" style="margin-bottom:8px"><b>${mix(L(g.title))}</b>
-    <span class="pill">A1</span></div>${spekSeqCard(u)}${g.sections.map((sec,i)=>gramSection(sec)+spekEmbed(u,i)).join('')}</div>${finishBar(u,'gram')}`;
+    <span class="pill">A1</span></div><button type="button" class="btn ghost" style="width:100%;margin-bottom:12px" onclick="openPdf('${pdfKey(u.id,'gram')}')">${S.lang==='ar'?'📄 شرح القواعد في الـPDF':'📄 Grammar explanation in the PDF'}</button>${spekSeqCard(u)}${g.sections.map(sec=>gramSection(sec)).join('')}</div>${finishBar(u,'gram')}`;
 }
 
 
