@@ -13937,6 +13937,7 @@ const STEP_ORDER_S0=['letters','hello','sent','art','numbers','money','time','di
 function unitSteps(u){const st=(u.steps||['vocab','gram','ex']).filter(k=>k!=='lis'&&(u.id==='s0'||k!=='dlg'))
   .filter(k=>k!=='schreiben'&&(k!=='lesen'||u.lesen)&&(k!=='sprechen'||u.sprechen));
   if(u.id!=='s0'&&st.indexOf('conv')<0&&((typeof CONV!=='undefined'&&CONV[u.id])||(typeof CONVOURS!=='undefined'&&CONVOURS[u.id]))){const g=st.indexOf('gram');st.splice(g>=0?g+1:st.length,0,'conv');}
+  if(S.lang==='en')st=st.filter(k=>k!=='sent'&&k!=='art'); /* English editions of these two stations are not published yet */
   const starter=u.id==='s0'||st.indexOf('letters')>=0;
   const ord=starter?STEP_ORDER_S0:STEP_ORDER;
   return st.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});}
