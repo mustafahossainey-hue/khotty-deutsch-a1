@@ -537,7 +537,7 @@ const COURSE={starter:null,units:[]};
 COURSE.starter={
   id:'s0',num:'0',de:'Die Grundlagen',
   title:{ar:'قبل ما تبدأ: الأساسيات الخفيفة',en:'Before you start: the light basics'},
-  sub:{ar:'سبع محطات قصيرة: حروف وتهجئة، سلام وتعريف، أرقام، فلوس وسعر، ساعة وأيام، حوار، وتدريب',en:'Seven short stations: letters and spelling, greetings and intro, numbers, money and prices, time and days, dialogue, and training'},
+  sub:{ar:'تسع محطات قصيرة: حروف وتهجئة، سلام وتعريف، جملة وسؤال، أدوات وجنس، أرقام، فلوس وسعر، ساعة وأيام، حوار، وتدريب',en:'Nine short stations: letters and spelling, greetings and intro, sentence and question, articles and gender, numbers, money and prices, time and days, dialogue, and training'},
   steps:['letters','hello','sent','art','numbers','money','time','dialogue','training'],
   sent:{title:{ar:'الجملة والسؤال',en:'Sentence and question'},intro:{ar:'مكان الفعل في الجملة، وإزاي تعمل سؤال، وإزاي تنفي.',en:'Where the verb goes, how to ask a question, how to negate.'},cards:[{de:'Ich lerne Deutsch.',p:'إش ليرنه دويتش',ar:'بتعلم ألماني.',en:''},
       {de:'ich · lerne · Deutsch',p:'',ar:'الفاعل أول، والفعل تاني، والباقي بعده.',en:''},
@@ -13940,7 +13940,7 @@ function unitSteps(u){const st=(u.steps||['vocab','gram','ex']).filter(k=>k!=='l
   const starter=u.id==='s0'||st.indexOf('letters')>=0;
   const ord=starter?STEP_ORDER_S0:STEP_ORDER;
   return st.sort((a,b)=>{const i=ord.indexOf(a),j=ord.indexOf(b);return (i<0?99:i)-(j<0?99:j);});}
-function stepName(k){const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),sent:(S.lang==='en'?'Sentence and question':'الجملة والسؤال'),art:(S.lang==='en'?'Articles and gender':'الأدوات والجنس'),gate:t('gate'),lesen:t('lesen'),schreiben:t('schreiben'),sprechen:t('sprechen'),conv:(S.lang==='en'?'Conversation':'المحادثة')};return names[k]||k;}
+function stepName(k){const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),sent:t('sent'),art:t('art'),gate:t('gate'),lesen:t('lesen'),schreiben:t('schreiben'),sprechen:t('sprechen'),conv:(S.lang==='en'?'Conversation':'المحادثة')};return names[k]||k;}
 function unitProgress(u){const st=unitSteps(u);const n=st.filter(k=>isDone(u.id,k)).length;return {n,total:st.length,pct:Math.round(100*n/st.length)};}
 function totalProgress(){const us=COURSE.units;let n=0,tot=0;us.forEach(u=>{const p=unitProgress(u);n+=p.n;tot+=p.total;});
   const s=unitProgress(COURSE.starter);n+=s.n;tot+=s.total;return {n,tot,pct:Math.round(100*n/tot)};}
@@ -14150,7 +14150,7 @@ function viewHome(){
 
 /* ---------- unit overview ---------- */
 const STEP_META={dlg:[icon('chat',20),'step1'],vocab:[icon('cards',20),'step2'],gram:[icon('abc',20),'step3'],ex:[icon('pencil',20),'step4'],lesen:[icon('book',20),'lesenSub'],schreiben:[icon('pencil',20),'schreibenSub'],sprechen:[icon('speaker',20),'sprechenSub'],
-  alphabet:[icon('abc',20),'alphabet'],sounds:[icon('speaker',20),'sounds'],numbers:[icon('hash',20),'numbersSub'],money:[icon('cards',20),'moneySub'],time:[icon('speaker',20),'timeSub'],letters:[icon('abc',20),'lettersSub'],hello:[icon('chat',20),'helloSub'],dialogue:[icon('chat',20),'dialogueSub'],training:[icon('pencil',20),'trainingSub'],gate:[icon('pencil',20),'gateSub'],
+  alphabet:[icon('abc',20),'alphabet'],sounds:[icon('speaker',20),'sounds'],numbers:[icon('hash',20),'numbersSub'],money:[icon('cards',20),'moneySub'],time:[icon('speaker',20),'timeSub'],letters:[icon('abc',20),'lettersSub'],hello:[icon('chat',20),'helloSub'],sent:[icon('chat',20),'sentSub'],art:[icon('cards',20),'artSub'],dialogue:[icon('chat',20),'dialogueSub'],training:[icon('pencil',20),'trainingSub'],gate:[icon('pencil',20),'gateSub'],
   conv:[icon('play',20),'convdesc']};
 function viewUnit(){
   const u=unitById(ROUTE.id);if(!u)return '<div class="card">Not found</div>';
@@ -14219,7 +14219,7 @@ function pdfKey(uid,step){
   return 's0a';
 }
 function renderStep(u,k){
-  const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),sent:(S.lang==='en'?'Sentence and question':'الجملة والسؤال'),art:(S.lang==='en'?'Articles and gender':'الأدوات والجنس'),gate:t('gate'),lesen:t('lesen'),schreiben:t('schreiben'),sprechen:t('sprechen'),conv:(S.lang==='en'?'Conversation':'المحادثة')};
+  const names={dlg:t('dlg'),vocab:t('vocab'),gram:t('gram'),ex:t('ex'),lis:t('listenTitle'),alphabet:t('alphabet'),sounds:t('sounds'),numbers:t('numbers'),money:t('money'),time:t('time'),letters:t('letters'),hello:t('hello'),dialogue:t('dialogue'),training:t('training'),sent:t('sent'),art:t('art'),gate:t('gate'),lesen:t('lesen'),schreiben:t('schreiben'),sprechen:t('sprechen'),conv:(S.lang==='en'?'Conversation':'المحادثة')};
   if(u.id==='s0'&&(k==='alphabet'||k==='sounds'))k='letters';
   if(u.id==='s0'&&k==='vocab')k='hello';
   if(u.id==='s0'&&k==='dlg')k='dialogue';
