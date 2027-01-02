@@ -14647,21 +14647,36 @@ function gcell(c){let str=String(c);if(S&&S.lang==='en'&&window.trEN)str=window.
   if(/[A-Za-z\u00C0-\u00FF]/.test(str))return '<span class="de" dir="ltr">'+str+'</span>';
   return str;}
 
-/* ===== Spektrum deeper-explanation embed (SAMPLE: u1 sein only) =====
-   YouTube embed (not download/rehost). Lazy facade: no iframe / no YouTube
-   request until the learner taps. start = teacher's sein explanation. */
-const SPEK_EMBED={'u1:0':{vid:'ilK0NIDlrEc',start:3842,
-  ar:'شرح أعمق من المستر — Spektrum A1، الدرس الأول',
-  en:'Deeper explanation from the teacher — Spektrum A1, lesson 1',
-  noteAr:'بيبدأ من شرح فعل sein عند 1:04:02. الفيديو بيشتغل هنا جوه التطبيق.',
-  noteEn:'Starts at the sein explanation (1:04:02). The video plays here inside the app.'}};
+/* ===== Spektrum deeper-explanation embeds (u1, one-link sequential) =====
+   YouTube embed only (not download/rehost). Lazy: no iframe / no YouTube
+   request until the learner taps. start/end = only the required segment,
+   caption-derived (Arabic auto-captions) so approximate by seconds.
+   Sequential card plays all u1 segments back-to-back via the IFrame API:
+   on ENDED it loads the next segment automatically. */
+const SPEK_SEGS={
+ 'u1':[
+  {vid:'ilK0NIDlrEc',start:1788,end:2100,ar:'الضمائر وdu / Sie',en:'Pronouns and du / Sie',from:'0:29:48',to:'0:35:00'},
+  {vid:'ilK0NIDlrEc',start:3842,end:4145,ar:'فعل sein (يكون)',en:'The verb sein',from:'1:04:02',to:'1:09:05'},
+  {vid:'G7ZdxXH02iw',start:78,end:128,ar:'أسئلة W',en:'W-questions',from:'0:01:18',to:'0:02:08'},
+  {vid:'G7ZdxXH02iw',start:128,end:446,ar:'سؤال أيوه/لأ: الفعل الأول',en:'Yes/no questions',from:'0:02:08',to:'0:07:26'},
+  {vid:'G7ZdxXH02iw',start:2760,end:3225,ar:'البلد والجنسية واللغة',en:'Country, nationality and language',from:'0:46:00',to:'0:53:45'}
+ ]};
+/* per-section card = first segment of that section (section 0 also has sein
+   as the second sequential segment; its card plays pronouns+sein range via seq) */
+const SPEK_EMBED={
+ 'u1:0':{vid:'ilK0NIDlrEc',start:3842,end:4145,ar:'شرح أعمق من المستر — فعل sein',en:'Deeper explanation — sein',noteAr:'الحتة المطلوبة بس: من 1:04:02 لحد 1:09:05 وبيقف لوحده.',noteEn:'Only the required part: 1:04:02 to 1:09:05, stops by itself.'},
+ 'u1:1':{vid:'G7ZdxXH02iw',start:78,end:128,ar:'شرح أعمق من المستر — أسئلة W',en:'Deeper explanation — W-questions',noteAr:'الحتة المطلوبة بس: من 0:01:18 لحد 0:02:08 وبيقف لوحده.',noteEn:'Only the required part: 0:01:18 to 0:02:08, stops by itself.'},
+ 'u1:2':{vid:'G7ZdxXH02iw',start:128,end:446,ar:'شرح أعمق من المستر — سؤال أيوه/لأ',en:'Deeper explanation — yes/no questions',noteAr:'الحتة المطلوبة بس: من 0:02:08 لحد 0:07:26 وبيقف لوحده.',noteEn:'Only the required part: 0:02:08 to 0:07:26, stops by itself.'},
+ 'u1:3':{vid:'G7ZdxXH02iw',start:2760,end:3225,ar:'شرح أعمق من المستر — البلد والجنسية واللغة',en:'Deeper explanation — country and language',noteAr:'الحتة المطلوبة بس: من 0:46:00 لحد 0:53:45 وبيقف لوحده.',noteEn:'Only the required part: 0:46:00 to 0:53:45, stops by itself.'}
+ /* u1:4 personal data: not in Kapitel 1 videos, no segment (honest gap) */
+};
 function spekEmbed(u,idx){
   const e=SPEK_EMBED[u.id+':'+idx]; if(!e)return '';
   const ar=S.lang==='ar';
   return `<div class="spek" style="margin:14px 0 4px;border:1.5px dashed var(--line,#cbd5e1);border-radius:16px;padding:12px">
     <div style="font-weight:800;margin-bottom:2px">▶ ${ar?e.ar:e.en}</div>
     <div style="font-size:.85em;opacity:.75;margin-bottom:10px">${ar?e.noteAr:e.noteEn}</div>
-    <button type="button" onclick="spekLoad(this,'${e.vid}',${e.start})" aria-label="${ar?'شغّل شرح المستر هنا':'Play the teacher explanation here'}"
+    <button type="button" onclick="spekLoad(this,'${e.vid}',${e.start},${e.end})" aria-label="${ar?'شغّل شرح المستر هنا':'Play the teacher explanation here'}"
       style="position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;cursor:pointer;color:#fff;overflow:hidden;background:#0b3b8f;padding:0">
       <span style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px">
         <span style="display:inline-flex;width:62px;height:62px;border-radius:50%;background:#e62117;align-items:center;justify-content:center;font-size:26px">▶</span>
@@ -14672,15 +14687,72 @@ function spekEmbed(u,idx){
       · <a href="https://www.youtube.com/watch?v=${e.vid}&t=${e.start}s" target="_blank" rel="noopener">${ar?'افتح على يوتيوب':'Open on YouTube'}</a></div>
   </div>`;
 }
-function spekLoad(btn,vid,start){
+function spekLoad(btn,vid,start,end){
   const f=document.createElement('iframe');
-  f.src='https://www.youtube.com/embed/'+vid+'?start='+start+'&rel=0&autoplay=1';
-  f.title='Spektrum A1 — sein';
+  f.src='https://www.youtube.com/embed/'+vid+'?start='+start+(end?'&end='+end:'')+'&rel=0&autoplay=1';
+  f.title='Spektrum A1 — teacher explanation';
   f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
   f.referrerPolicy='strict-origin-when-cross-origin';
   f.allowFullscreen=true;
   f.style.cssText='display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#000';
   btn.replaceWith(f);
+}
+/* ---- one-link sequential player: all segments back-to-back ---- */
+let spekPlayer=null,spekCur=-1,spekUnit=null;
+function spekSeqCard(u){
+  const segs=SPEK_SEGS[u.id]; if(!segs)return '';
+  const ar=S.lang==='ar';
+  const total=segs.reduce((a,x)=>a+(x.end-x.start),0);
+  const mins=Math.round(total/60);
+  return `<div class="spek-seq" style="margin:0 0 14px;border:1.5px solid #0ea5e9;border-radius:16px;padding:12px">
+    <div style="font-weight:800">▶ ${ar?'قواعد الوحدة الأولى كلها من المستر — لينك واحد':'All Unit 1 grammar from the teacher — one link'}</div>
+    <div style="font-size:.85em;opacity:.75;margin:4px 0 10px">${ar?segs.length+' مقاطع ورا بعض لوحدها، الحتة المطلوبة بس من كل قاعدة — حوالي '+mins+' دقيقة.':segs.length+' segments back-to-back automatically, only the required part of each rule — about '+mins+' minutes.'}</div>
+    <div id="spekSeqBox">
+      <button type="button" onclick="spekSeqPlay('${u.id}',0)"
+        style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;cursor:pointer;color:#fff;background:#0b3b8f;padding:0">
+        <span style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px">
+          <span style="display:inline-flex;width:62px;height:62px;border-radius:50%;background:#e62117;align-items:center;justify-content:center;font-size:26px">▶</span>
+          <span style="font-weight:700">${ar?'شغّل الكل من الأول':'Play all from the start'}</span>
+        </span>
+      </button>
+    </div>
+    <div id="spekSeqNow" style="font-weight:700;margin-top:10px"></div>
+    <div>${segs.map((x,i)=>`<button type="button" id="spekSeg${i}" onclick="spekSeqPlay('${u.id}',${i})"
+      style="display:flex;gap:8px;align-items:center;width:100%;text-align:${ar?'right':'left'};background:transparent;color:inherit;border:1px solid var(--line,#cbd5e1);border-radius:12px;padding:9px 11px;margin:6px 0;cursor:pointer;font:inherit">
+      <b>${i+1}</b><span style="flex:1">${ar?x.ar:x.en}</span><span style="opacity:.7;font-size:.85em">${x.from} – ${x.to}</span></button>`).join('')}</div>
+    <div style="font-size:.8em;opacity:.65;margin-top:6px">${ar?'المصدر: German Gate — إسلام طاهر، Spektrum A1 الدرس الأول (تضمين رسمي). قسم البيانات الشخصية مش في فيديوهات الدرس الأول، فمالوش مقطع.':'Source: German Gate — Islam Taher, Spektrum A1 lesson 1 (official embed). Personal-data section is not in the lesson-1 videos, so it has no segment.'}</div>
+  </div>`;
+}
+function spekSeqMark(){
+  const segs=SPEK_SEGS[spekUnit]||[];const ar=S.lang==='ar';
+  segs.forEach((x,i)=>{const el=document.getElementById('spekSeg'+i);if(el)el.style.borderColor=(i===spekCur?'#0ea5e9':'');});
+  const now=document.getElementById('spekSeqNow');
+  if(now)now.textContent=spekCur<0?'':(spekCur>=segs.length?(ar?'خلصت قواعد الوحدة الأولى ✅':'Unit 1 grammar finished ✅'):(ar?'بيشتغل دلوقتي: ':'Now playing: ')+(ar?segs[spekCur].ar:segs[spekCur].en)+' ('+(spekCur+1)+'/'+segs.length+')');
+}
+function spekSeqPlay(unit,i){
+  spekUnit=unit;spekCur=i;spekSeqMark();
+  const seg=SPEK_SEGS[unit][i];
+  const box=document.getElementById('spekSeqBox'); if(!box)return;
+  if(spekPlayer&&spekPlayer.loadVideoById){
+    spekPlayer.loadVideoById({videoId:seg.vid,startSeconds:seg.start,endSeconds:seg.end});
+    return;
+  }
+  box.innerHTML='<div id="spekSeqYt" style="width:100%;aspect-ratio:16/9"></div>';
+  const make=()=>{
+    spekPlayer=new YT.Player('spekSeqYt',{width:'100%',height:'100%',videoId:seg.vid,
+      playerVars:{start:seg.start,end:seg.end,autoplay:1,rel:0,playsinline:1},
+      events:{onReady:e=>e.target.playVideo(),
+              onStateChange:e=>{
+                if(e.data===YT.PlayerState.ENDED){
+                  const segs=SPEK_SEGS[spekUnit];
+                  if(spekCur+1<segs.length)spekSeqPlay(spekUnit,spekCur+1);
+                  else{spekCur=segs.length;spekSeqMark();}
+                }
+              }}});
+  };
+  if(window.YT&&window.YT.Player)make();
+  else{window.onYouTubeIframeAPIReady=make;
+    const t=document.createElement('script');t.src='https://www.youtube.com/iframe_api';document.head.appendChild(t);}
 }
 function gramSection(s){
   let out=`<div class="gsec"><h3>${mix(L(s.h))}</h3>`;
@@ -14695,7 +14767,7 @@ function gramSection(s){
 function stepGram(u){
   const g=u.gram;
   return videoBlock('gram',u)+`<div class="card"><div class="row between" style="margin-bottom:8px"><b>${mix(L(g.title))}</b>
-    <span class="pill">A1</span></div>${g.sections.map((sec,i)=>gramSection(sec)+spekEmbed(u,i)).join('')}</div>${finishBar(u,'gram')}`;
+    <span class="pill">A1</span></div>${spekSeqCard(u)}${g.sections.map((sec,i)=>gramSection(sec)+spekEmbed(u,i)).join('')}</div>${finishBar(u,'gram')}`;
 }
 
 
